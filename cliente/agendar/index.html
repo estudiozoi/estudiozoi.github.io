@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar uma conversa · ZOÍ</title>
+<meta name="description" content="Marque uma conversa com a equipe ZOÍ: podcast ou projetos e conexões. Online ou no estúdio, em Vitória, ES.">
+<meta name="theme-color" content="#0E1C2F">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Display:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0E1C2F;--noite2:#152844;--linha:rgba(244,241,234,.14);--marmore:#F4F1EA;--areia:#DED8CC;--muted:#A9B3C2;
+--ciclades:#1F45C9;--azul:#8FA8FF;--coral:#FF4D2E;--serif:'Noto Serif Display',Georgia,serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noite);color:var(--marmore);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(70% 45% at 85% 0%,rgba(31,69,201,.32),transparent 70%)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header.top{padding-top:calc(18px + env(safe-area-inset-top))}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{width:74px;height:auto;display:block}
+header.top a.voltar{color:var(--areia);font-size:14px;text-decoration:none}
+header.top a.voltar:hover{color:var(--marmore)}
+.hero{padding-block:34px 10px}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--areia);display:flex;align-items:center;gap:10px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px 2px rgba(255,77,46,.55)}
+h1{font:400 clamp(36px,8.4vw,54px)/1.04 var(--serif);margin:12px 0 10px;text-wrap:balance}
+.lede{color:var(--areia);margin:0;max-width:52ch}
+.plano-int{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:16px 0 0;padding:9px 14px;border:1px solid rgba(143,168,255,.45);border-radius:999px;background:rgba(31,69,201,.18);font-size:14px}
+.plano-int span{color:var(--muted)}.plano-int b{color:var(--marmore);font-weight:600}.plano-int a{color:var(--azul)}
+.passo{padding-block:30px 6px;transition:opacity .35s}
+.passo.off{opacity:.28;pointer-events:none}
+.num{font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--azul);margin-bottom:12px}
+h2{font:400 26px/1.15 var(--serif);margin:0 0 16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--linha);border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0));transition:border-color .2s,transform .2s,background .2s}
+.card:hover{border-color:rgba(244,241,234,.4);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.card svg{width:34px;height:34px}
+.card b{font:400 22px/1.15 var(--serif)}
+.card span{color:var(--muted);font-size:14px}
+.card.on{border-color:var(--marmore);background:linear-gradient(160deg,rgba(31,69,201,.45),rgba(31,69,201,.12))}
+.card.on span{color:var(--areia)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg .card{padding:16px 18px;flex-direction:row;align-items:center;gap:14px}
+.seg .card svg{width:26px;height:26px;flex:none}
+.seg .card b{font:600 15px var(--sans);display:block}
+.seg .card span{font-size:13px}
+@media (max-width:420px){.seg{grid-template-columns:1fr}}
+.cal{border:1px solid var(--linha);border-radius:14px;padding:16px;background:rgba(255,255,255,.02)}
+.calcab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calcab b{font:400 20px var(--serif);text-transform:capitalize}
+.calcab button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linha)}
+.calcab button:disabled{opacity:.25;cursor:default}
+.calcab button:focus-visible{outline:2px solid var(--azul)}
+.sem,.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.sem span{font:600 11px var(--sans);letter-spacing:.08em;color:var(--muted);padding-bottom:6px}
+.dia{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:500 15px var(--sans);font-variant-numeric:tabular-nums;color:rgba(244,241,234,.28);position:relative}
+.dia.livre{color:var(--marmore);cursor:pointer;background:rgba(143,168,255,.08)}
+.dia.livre::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--azul)}
+.dia.livre:hover{background:rgba(143,168,255,.2)}
+.dia.on{background:var(--marmore)!important;color:var(--noite)}
+.dia.on::after{background:var(--coral)}
+.dia:focus-visible{outline:2px solid var(--azul);outline-offset:1px}
+.horas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hora{all:unset;cursor:pointer;padding:11px 16px;border:1px solid var(--linha);border-radius:999px;font:600 15px var(--sans);font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+.hora:hover{border-color:rgba(244,241,234,.45)}
+.hora.on{background:var(--marmore);color:var(--noite);border-color:var(--marmore)}
+.hora:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.vazio{color:var(--muted);font-size:14px;margin:14px 0 0}
+.carregando{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.spin{width:16px;height:16px;border:2px solid rgba(244,241,234,.2);border-top-color:var(--marmore);border-radius:50%;animation:g 0.8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font:500 13px var(--sans);color:var(--areia)}
+input,textarea{font:16px var(--sans);color:var(--marmore);background:rgba(255,255,255,.04);border:1px solid var(--linha);border-radius:10px;padding:13px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--azul);background:rgba(143,168,255,.06)}
+textarea{min-height:84px;resize:vertical}
+.duplo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.duplo{grid-template-columns:1fr}}
+.resumo{border-left:2px solid var(--coral);padding:4px 0 4px 14px;color:var(--areia);font-size:15px;margin-bottom:6px}
+.resumo b{color:var(--marmore);font-weight:600}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:var(--marmore);color:var(--noite);font:600 16px var(--sans);padding:17px 20px;border-radius:12px;margin-top:6px;transition:transform .15s,background .2s}
+.cta:hover{background:#fff}
+.cta:active{transform:scale(.99)}
+.cta:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.cta[disabled]{opacity:.6;cursor:wait}
+.erro{color:#ffb4a6;font-size:14px;margin:0}
+.miudo{color:var(--muted);font-size:13px;margin:0}
+/* confirmação */
+#ok{padding-block:40px 30px}
+.selo{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--marmore);color:var(--noite);margin-bottom:18px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.ficha{border:1px solid var(--linha);border-radius:14px;margin-top:22px;overflow:hidden}
+.ficha div{padding:14px 18px;border-top:1px solid var(--linha)}
+.ficha div:first-child{border-top:0}
+.ficha small{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--azul);margin-bottom:3px}
+.ficha p{margin:0;font-size:16px}
+.acoes{display:grid;gap:10px;margin-top:18px}
+.btn2{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:1px solid rgba(244,241,234,.4);border-radius:12px;padding:15px;font:600 15px var(--sans)}
+.btn2:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+footer{padding-block:40px calc(30px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/" aria-label="ZOÍ, página inicial"><svg class="logo" viewBox="20 -70 424 300" role="img" aria-label="ZOÍ"><g fill="none" stroke="#F4F1EA" stroke-width="13"><path d="M40 64.5H150L40 215.5H150"/><path d="M186 215.5H232A77 77 0 1 1 284 215.5H330"/><path d="M366 60V220"/></g><path fill="#FF4D2E" d="M354 52L421 -55L440 -42Z"/></svg></a>
+  <a class="voltar" href="/">Voltar ao site</a>
+</div></header>
+
+<main class="wrap" id="fluxo">
+  <section class="hero">
+    <div class="eyebrow"><i></i>Agenda ZOÍ</div>
+    <h1>Vamos conversar?</h1>
+    <p class="lede" id="lede">Escolha o assunto, o dia e o horário. A equipe ZOÍ confirma pelo seu e-mail.</p>
+    <p class="plano-int" id="planoInt" hidden><span>Plano de interesse</span><b id="planoNome"></b><a href="/planos/">ver planos</a></p>
+  </section>
+
+  <p class="erro" id="falhaGeral" hidden>A agenda não carregou agora. Tente de novo em instantes ou chame a equipe no WhatsApp (27) 99706-5496.</p>
+
+  <section class="passo" id="p1">
+    <div class="num">1 · Assunto</div>
+    <h2>Sobre o que vamos conversar?</h2>
+    <div class="cards">
+      <button class="card" type="button" data-pub="podcast" id="c-podcast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="1.5" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5M8.5 21.5h7"/></svg>
+        <b>Quero gravar meu podcast</b>
+        <span>Uma conversa rápida para conhecer o estúdio e montar o seu programa. Depois, você recebe o seu link para marcar as gravações.</span>
+      </button>
+      <button class="card" type="button" data-pub="negocios" id="c-negocios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 8.4l2.6 7.4M15.8 8.4l-2.6 7.4M8.5 7h7"/></svg>
+        <b>Outros negócios</b>
+        <span>Projetos, eventos, parcerias e conexões empresariais.</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="passo off" id="p2">
+    <div class="num">2 · Formato</div>
+    <h2>Como prefere?</h2>
+    <div class="seg">
+      <button class="card" type="button" data-place="online" id="f-online">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
+        <div><b>Online</b><span>Pelo Google Meet</span></div>
+      </button>
+      <button class="card" type="button" data-place="presencial" id="f-presencial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="1.5" stroke-linecap="round"><path d="M12 21.5s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <div><b>No estúdio</b><span>Sala 211, Santa Luíza, Vitória</span></div>
+      </button>
+    </div>
+  </section>
+
+  <section class="passo off" id="p3">
+    <div class="num">3 · Dia e horário</div>
+    <h2>Escolha quando</h2>
+    <div class="cal">
+      <div class="calcab"><button type="button" id="ant" aria-label="Mês anterior">‹</button><b id="mes"></b><button type="button" id="prox" aria-label="Próximo mês">›</button></div>
+      <div class="sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+      <div class="dias" id="dias"></div>
+      <div class="carregando" id="carregando" hidden><div class="spin"></div>Buscando horários livres…</div>
+      <p class="vazio" id="semDias" hidden>Sem horários livres neste mês. Veja o próximo.</p>
+    </div>
+    <div class="horas" id="horas"></div>
+    <p class="miudo" id="duracao" style="margin-top:12px" hidden></p>
+  </section>
+
+  <section class="passo off" id="p4">
+    <div class="num">4 · Seus dados</div>
+    <h2>Para quem é o convite?</h2>
+    <p class="resumo" id="resumo"></p>
+    <form id="form" novalidate>
+      <label>Nome<input id="nome" name="nome" autocomplete="name" required></label>
+      <div class="duplo">
+        <label>WhatsApp<input id="fone" name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999" required></label>
+        <label>E-mail<input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></label>
+      </div>
+      <label>Quer adiantar algo? (opcional)<textarea id="obs" name="obs" maxlength="600" placeholder="Ex.: é um podcast sobre negócios, com dois apresentadores."></textarea></label>
+      <p class="erro" id="erro" hidden></p>
+      <button class="cta" type="submit" id="enviar">Enviar pedido</button>
+      <p class="miudo">O horário fica reservado para você enquanto a equipe confirma. Seus dados servem só para este agendamento.</p>
+    </form>
+  </section>
+</main>
+
+<main class="wrap" id="ok" hidden>
+  <div class="selo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E1C2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <div class="eyebrow"><i></i>Pedido recebido</div>
+  <h1 id="okTitulo">Pedido recebido.</h1>
+  <p class="lede" id="okTexto">O horário já está reservado para você. A equipe ZOÍ confirma em breve, e a confirmação chega no seu e-mail.</p>
+  <div class="ficha">
+    <div><small>Assunto</small><p id="okAssunto"></p></div>
+    <div><small>Quando</small><p id="okQuando"></p></div>
+    <div><small>Onde</small><p id="okOnde"></p></div>
+  </div>
+  <div class="acoes">
+    <a class="cta" id="okMeet" href="#" target="_blank" rel="noopener" hidden>Entrar no Google Meet</a>
+    <div class="carregando" id="okGerando" hidden><div class="spin"></div>Gerando o link do Google Meet…</div>
+    <a class="btn2" id="okAgenda" href="#" target="_blank" rel="noopener" hidden>Adicionar à minha agenda</a>
+    <a class="btn2" href="/">Voltar ao site</a>
+  </div>
+</main>
+
+<footer>ZOÍ · Vida em movimento · estudiozoi.com.br</footer>
+
+<script src="../../assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(() => {
+const C = window.ZOI_CONFIG || {}, $ = id => document.getElementById(id);
+const DIAS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const pad = n => String(n).padStart(2,'0'), ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const extenso = s => { const [y,m,d] = s.split('-').map(Number); const dt = new Date(y,m-1,d); return `${DIAS[dt.getDay()]}, ${d} de ${MESES[m-1]}`; };
+let db; try { db = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey); } catch (e) { $('falhaGeral').hidden = false; return; }
+
+const CONVITE = new URLSearchParams(location.search).get('c') || null;
+// plano escolhido na página estudiozoi.com.br/planos (ou no link enviado pela Assistente ZOÍ): ?plano=ritmo-semanal
+const PLANOS = { 'start': 'ZOÍ Start', 'start-gravacao': 'ZOÍ Start · só gravação', 'start-edicao': 'ZOÍ Start · com edição completa',
+  'ritmo': 'ZOÍ Ritmo', 'ritmo-quinzenal': 'ZOÍ Ritmo Quinzenal', 'ritmo-semanal': 'ZOÍ Ritmo Semanal', '360': 'ZOÍ 360°',
+  'signature': 'ZOÍ Signature', 'diaria': 'Diária de estúdio' };
+const PLANO = PLANOS[(new URLSearchParams(location.search).get('plano') || '').toLowerCase()] || null;
+if (PLANO) { $('planoNome').textContent = PLANO; $('planoInt').hidden = false; }
+if (CONVITE) db.rpc('convite_info', { p_token: CONVITE }).then(({ data }) => {
+  if (!data) return;
+  const primeiro = (data.nome || '').split(' ')[0];
+  if (primeiro) { document.querySelector('.hero h1').textContent = `Olá, ${primeiro}. Vamos conversar?`; }
+  if (data.escolhidos) $('lede').textContent = `${data.conduz ? data.conduz + ', da ZOÍ, separou' : 'A ZOÍ separou'} alguns horários para você. Escolha o assunto, o formato e um dos horários.`;
+  else if (data.conduz) $('lede').textContent = `Escolha o assunto, o dia e o horário da sua conversa com ${data.conduz}, da ZOÍ.`;
+  if (data.nome) $('nome').value = data.nome; if (data.telefone) $('fone').value = data.telefone; if (data.email) $('email').value = data.email;
+});
+const st = { pub: null, place: null, tipo: null, mes: null, livres: {}, dia: null, hora: null };
+let opcoes = [];
+
+function ativa(n) { for (let i = 1; i <= 4; i++) $('p'+i).classList.toggle('off', i > n); }
+function rola(id) { setTimeout(() => $(id).scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }
+
+// opções vindas do banco (assunto × formato)
+db.rpc('opcoes_publicas').then(({ data, error }) => { if (error || !data) { $('falhaGeral').hidden = false; return; } opcoes = data;
+  if (PLANO && PLANO !== 'Diária de estúdio') $('c-podcast').click();   // veio de um plano: o assunto já é podcast/videocast
+});
+
+document.querySelectorAll('[data-pub]').forEach(b => b.addEventListener('click', () => {
+  st.pub = b.dataset.pub; document.querySelectorAll('[data-pub]').forEach(x => x.classList.toggle('on', x === b));
+  limpaData(); if (st.place) escolheTipo(); else { ativa(2); rola('p2'); }
+}));
+document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => {
+  st.place = b.dataset.place; document.querySelectorAll('[data-place]').forEach(x => x.classList.toggle('on', x === b));
+  limpaData(); escolheTipo();
+}));
+
+function escolheTipo() {
+  const t = opcoes.find(o => o.publico === st.pub && (st.place === 'online' ? o.place === 'online' : o.place !== 'online'));
+  if (!t) { $('falhaGeral').hidden = false; return; }
+  st.tipo = t; $('duracao').textContent = `Conversa de ${t.duration_min} minutos.`; $('duracao').hidden = false;
+  const h = new Date(); st.mes = new Date(h.getFullYear(), h.getMonth(), 1);
+  ativa(3); rola('p3'); carregaMes();
+}
+function limpaData() { st.dia = null; st.hora = null; $('horas').innerHTML = ''; }
+
+$('ant').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth()-1, 1); limpaData(); carregaMes(); });
+$('prox').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth()+1, 1); limpaData(); carregaMes(); });
+
+async function carregaMes() {
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const m = st.mes, ini = new Date(Math.max(m, hoje)), fim = new Date(m.getFullYear(), m.getMonth()+1, 0);
+  $('mes').textContent = `${MESES[m.getMonth()]} ${m.getFullYear()}`;
+  $('ant').disabled = m <= new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+  $('prox').disabled = m >= new Date(hoje.getFullYear(), hoje.getMonth()+2, 1);
+  st.livres = {}; desenhaMes(); $('carregando').hidden = false; $('semDias').hidden = true;
+  const pedido = `${st.tipo.id}|${ymd(m)}`; carregaMes.ult = pedido;
+  const { data, error } = ini > fim ? { data: [] }
+    : CONVITE ? await db.rpc('horarios_convite', { p_token: CONVITE, p_type: st.tipo.id, p_from: ymd(ini), p_to: ymd(fim) })
+    : await db.rpc('free_slots', { p_from: ymd(ini), p_to: ymd(fim), p_kind: 'reuniao', p_type: st.tipo.id });
+  if (carregaMes.ult !== pedido) return;
+  $('carregando').hidden = true;
+  if (error) { $('falhaGeral').hidden = false; return; }
+  (data || []).forEach(r => (st.livres[r.day] = st.livres[r.day] || []).push(r.start_min));
+  $('semDias').hidden = Object.keys(st.livres).length > 0;
+  desenhaMes();
+}
+function desenhaMes() {
+  const m = st.mes, n = new Date(m.getFullYear(), m.getMonth()+1, 0).getDate();
+  let h = ''; for (let i = 0; i < m.getDay(); i++) h += '<span></span>';
+  for (let d = 1; d <= n; d++) {
+    const k = `${m.getFullYear()}-${pad(m.getMonth()+1)}-${pad(d)}`, livre = !!st.livres[k];
+    h += `<button type="button" class="dia${livre ? ' livre' : ''}${st.dia === k ? ' on' : ''}" ${livre ? `data-d="${k}" aria-label="${extenso(k)}"` : 'disabled tabindex="-1"'}>${d}</button>`;
+  }
+  $('dias').innerHTML = h;
+  $('dias').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { st.dia = b.dataset.d; st.hora = null; desenhaMes(); desenhaHoras(); }));
+}
+function desenhaHoras() {
+  const hs = st.livres[st.dia] || [];
+  $('horas').innerHTML = hs.map(t => `<button type="button" class="hora${st.hora === t ? ' on' : ''}" data-t="${t}">${hm(t)}</button>`).join('');
+  $('horas').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
+    st.hora = +b.dataset.t; desenhaHoras();
+    $('resumo').innerHTML = `<b>${st.tipo.name}</b><br>${extenso(st.dia)}, às ${hm(st.hora)}`;
+    ativa(4); rola('p4'); setTimeout(() => $('nome').focus({ preventScroll: true }), 500);
+  }));
+}
+
+// telefone formatado enquanto digita: (27) 99999-9999
+$('fone').addEventListener('input', () => {
+  let d = $('fone').value.replace(/\D/g, ''); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0, 11);
+  $('fone').value = d.length <= 2 ? (d ? `(${d}` : '') : d.length <= 6 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d.length <= 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+});
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); $('erro').hidden = true;
+  const nome = $('nome').value.trim(), fone = $('fone').value.trim(), email = $('email').value.trim();
+  const falta = !nome ? 'Informe o seu nome.' : fone.replace(/\D/g,'').length < 10 ? 'O WhatsApp precisa ter DDD e número.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'O e-mail parece incompleto.' : '';
+  if (falta) { $('erro').textContent = falta; $('erro').hidden = false; return; }
+  $('enviar').disabled = true; $('enviar').textContent = 'Reservando o seu horário…';
+  const { data: id, error } = await db.rpc('agendar', { p_type: st.tipo.id, p_day: st.dia, p_start: st.hora, p_name: nome, p_phone: fone, p_email: email, p_notes: ([PLANO ? 'Interesse: ' + PLANO : '', $('obs').value.trim()].filter(Boolean).join(' · ').slice(0, 600)) || null, p_convite: CONVITE });
+  $('enviar').disabled = false; $('enviar').textContent = 'Enviar pedido';
+  if (error) {
+    $('erro').textContent = (error.message || 'Não deu para agendar agora. Tente de novo.').replace(/^.*?: /, '');
+    $('erro').hidden = false;
+    if (/reservado/.test(error.message || '')) { limpaData(); carregaMes(); }
+    return;
+  }
+  confirma(id, nome);
+});
+
+function confirma(id, nome) {
+  const t = st.tipo, online = t.place === 'online';
+  $('fluxo').hidden = true; $('ok').hidden = false; window.scrollTo(0, 0);
+  $('okTitulo').textContent = `Pedido recebido, ${nome.split(' ')[0]}.`;
+  $('okAssunto').textContent = t.name;
+  $('okQuando').textContent = `${extenso(st.dia)}, às ${hm(st.hora)}`;
+  $('okOnde').textContent = online ? 'Online, pelo Google Meet' : 'Estúdio ZOÍ · R. da Grécia, 320A, Sala 211, Santa Luíza, Vitória - ES';
+  const [y,mo,d] = st.dia.split('-'), ini = `${y}${mo}${d}T${hm(st.hora).replace(':','')}00`, fimMin = st.hora + t.duration_min, fim = `${y}${mo}${d}T${hm(fimMin).replace(':','')}00`;
+  $('okAgenda').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.name + ' · ZOÍ')}&dates=${ini}/${fim}&ctz=America/Sao_Paulo&location=${encodeURIComponent(online ? 'Google Meet' : 'R. da Grécia, 320A, Sala 211, Vitória - ES')}`;
+  // avisa o robô na hora: a equipe recebe o pedido e o cliente recebe o e-mail "pedido recebido"
+  if (C.roboUrl) fetch(C.roboUrl, { mode: 'no-cors' }).catch(() => {});
+  $('okOnde').textContent = online ? 'Online, pelo Google Meet (o link vai na confirmação)' : $('okOnde').textContent;
+}
+})();
+</script>
+</body>
+</html>

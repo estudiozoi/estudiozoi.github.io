@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar gravação · Estúdio ZOÍ</title>
+<meta name="description" content="Link pessoal de gravação do Estúdio ZOÍ.">
+<meta name="theme-color" content="#0E1C2F">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Display:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0E1C2F;--noite2:#152844;--linha:rgba(244,241,234,.14);--marmore:#F4F1EA;--areia:#DED8CC;--muted:#A9B3C2;
+--ciclades:#1F45C9;--azul:#8FA8FF;--coral:#FF4D2E;--serif:'Noto Serif Display',Georgia,serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noite);color:var(--marmore);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(70% 45% at 85% 0%,rgba(31,69,201,.32),transparent 70%)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header.top{padding-top:calc(18px + env(safe-area-inset-top))}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{width:74px;height:auto;display:block}
+header.top a.voltar{color:var(--areia);font-size:14px;text-decoration:none}
+header.top a.voltar:hover{color:var(--marmore)}
+.hero{padding-block:34px 10px}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--areia);display:flex;align-items:center;gap:10px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px 2px rgba(255,77,46,.55)}
+h1{font:400 clamp(36px,8.4vw,54px)/1.04 var(--serif);margin:12px 0 10px;text-wrap:balance}
+.lede{color:var(--areia);margin:0;max-width:52ch}
+.passo{padding-block:30px 6px;transition:opacity .35s}
+.passo.off{opacity:.28;pointer-events:none}
+.num{font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--azul);margin-bottom:12px}
+h2{font:400 26px/1.15 var(--serif);margin:0 0 16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--linha);border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0));transition:border-color .2s,transform .2s,background .2s}
+.card:hover{border-color:rgba(244,241,234,.4);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.card svg{width:34px;height:34px}
+.card b{font:400 22px/1.15 var(--serif)}
+.card span{color:var(--muted);font-size:14px}
+.card.on{border-color:var(--marmore);background:linear-gradient(160deg,rgba(31,69,201,.45),rgba(31,69,201,.12))}
+.card.on span{color:var(--areia)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg .card{padding:16px 18px;flex-direction:row;align-items:center;gap:14px}
+.seg .card svg{width:26px;height:26px;flex:none}
+.seg .card b{font:600 15px var(--sans);display:block}
+.seg .card span{font-size:13px}
+@media (max-width:420px){.seg{grid-template-columns:1fr}}
+.cal{border:1px solid var(--linha);border-radius:14px;padding:16px;background:rgba(255,255,255,.02)}
+.calcab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calcab b{font:400 20px var(--serif);text-transform:capitalize}
+.calcab button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linha)}
+.calcab button:disabled{opacity:.25;cursor:default}
+.calcab button:focus-visible{outline:2px solid var(--azul)}
+.sem,.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.sem span{font:600 11px var(--sans);letter-spacing:.08em;color:var(--muted);padding-bottom:6px}
+.dia{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:500 15px var(--sans);font-variant-numeric:tabular-nums;color:rgba(244,241,234,.28);position:relative}
+.dia.livre{color:var(--marmore);cursor:pointer;background:rgba(143,168,255,.08)}
+.dia.livre::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--azul)}
+.dia.livre:hover{background:rgba(143,168,255,.2)}
+.dia.on{background:var(--marmore)!important;color:var(--noite)}
+.dia.on::after{background:var(--coral)}
+.dia:focus-visible{outline:2px solid var(--azul);outline-offset:1px}
+.horas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hora{all:unset;cursor:pointer;padding:11px 16px;border:1px solid var(--linha);border-radius:999px;font:600 15px var(--sans);font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+.hora:hover{border-color:rgba(244,241,234,.45)}
+.hora.on{background:var(--marmore);color:var(--noite);border-color:var(--marmore)}
+.hora:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.vazio{color:var(--muted);font-size:14px;margin:14px 0 0}
+.carregando{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.spin{width:16px;height:16px;border:2px solid rgba(244,241,234,.2);border-top-color:var(--marmore);border-radius:50%;animation:g 0.8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font:500 13px var(--sans);color:var(--areia)}
+input,textarea{font:16px var(--sans);color:var(--marmore);background:rgba(255,255,255,.04);border:1px solid var(--linha);border-radius:10px;padding:13px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--azul);background:rgba(143,168,255,.06)}
+textarea{min-height:84px;resize:vertical}
+.duplo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.duplo{grid-template-columns:1fr}}
+.resumo{border-left:2px solid var(--coral);padding:4px 0 4px 14px;color:var(--areia);font-size:15px;margin-bottom:6px}
+.resumo b{color:var(--marmore);font-weight:600}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:var(--marmore);color:var(--noite);font:600 16px var(--sans);padding:17px 20px;border-radius:12px;margin-top:6px;transition:transform .15s,background .2s}
+.cta:hover{background:#fff}
+.cta:active{transform:scale(.99)}
+.cta:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.cta[disabled]{opacity:.6;cursor:wait}
+.erro{color:#ffb4a6;font-size:14px;margin:0}
+.miudo{color:var(--muted);font-size:13px;margin:0}
+/* confirmação */
+#ok{padding-block:40px 30px}
+.selo{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--marmore);color:var(--noite);margin-bottom:18px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.ficha{border:1px solid var(--linha);border-radius:14px;margin-top:22px;overflow:hidden}
+.ficha div{padding:14px 18px;border-top:1px solid var(--linha)}
+.ficha div:first-child{border-top:0}
+.ficha small{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--azul);margin-bottom:3px}
+.ficha p{margin:0;font-size:16px}
+.acoes{display:grid;gap:10px;margin-top:18px}
+.btn2{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:1px solid rgba(244,241,234,.4);border-radius:12px;padding:15px;font:600 15px var(--sans)}
+.btn2:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+footer{padding-block:40px calc(30px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/" aria-label="ZOÍ, página inicial"><svg class="logo" viewBox="20 -70 424 300" role="img" aria-label="ZOÍ"><g fill="none" stroke="#F4F1EA" stroke-width="13"><path d="M40 64.5H150L40 215.5H150"/><path d="M186 215.5H232A77 77 0 1 1 284 215.5H330"/><path d="M366 60V220"/></g><path fill="#FF4D2E" d="M354 52L421 -55L440 -42Z"/></svg></a>
+  <a class="voltar" href="/">Site da ZOÍ</a>
+</div></header>
+
+<main class="wrap" id="fluxo">
+  <section class="hero">
+    <div class="eyebrow"><i></i>Estúdio ZOÍ · Gravação</div>
+    <h1 id="titulo">Vamos gravar?</h1>
+    <p class="lede" id="lede">Escolha o dia e o horário do estúdio. A equipe ZOÍ confirma pelo seu e-mail.</p>
+  </section>
+
+  <p class="erro" id="falhaGeral" hidden>Este link de gravação não está ativo. Fale com a equipe ZOÍ pelo WhatsApp (27) 99706-5496.</p>
+  <p class="erro" id="esgotado" hidden></p>
+
+  <section class="passo" id="p1">
+    <div class="num">1 · Dia e horário do estúdio</div>
+    <h2 id="durTxt">Escolha quando</h2>
+    <div class="cal">
+      <div class="calcab"><button type="button" id="ant" aria-label="Mês anterior">‹</button><b id="mes"></b><button type="button" id="prox" aria-label="Próximo mês">›</button></div>
+      <div class="sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+      <div class="dias" id="dias"></div>
+      <div class="carregando" id="carregando" hidden><div class="spin"></div>Buscando horários livres do estúdio…</div>
+      <p class="vazio" id="semDias" hidden>Sem horários livres neste mês. Veja o próximo.</p>
+    </div>
+    <div class="horas" id="horas"></div>
+  </section>
+
+  <section class="passo off" id="p2">
+    <div class="num">2 · Sobre o episódio</div>
+    <h2>Conte o que vamos gravar</h2>
+    <p class="resumo" id="resumo"></p>
+    <form id="form" novalidate>
+      <label>Tema ou título do episódio (opcional)<input id="tit" name="tit" maxlength="120" placeholder="Ex.: Como abrir uma empresa sem dor de cabeça"></label>
+      <label>Convidados, pauta e pedidos para o dia (opcional)<textarea id="obs" name="obs" maxlength="800" placeholder="Ex.: 1 convidado, cenário com a TV na nossa arte, luz azul."></textarea></label>
+      <p class="erro" id="erro" hidden></p>
+      <button class="cta" type="submit" id="enviar">Pedir esta gravação</button>
+      <p class="miudo">O horário do estúdio fica reservado para você enquanto a equipe confirma.</p>
+    </form>
+  </section>
+</main>
+
+<main class="wrap" id="ok" hidden>
+  <div class="selo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E1C2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <div class="eyebrow"><i></i>Pedido de gravação recebido</div>
+  <h1 id="okTitulo">Pedido recebido.</h1>
+  <p class="lede">O horário do estúdio está reservado para você. A equipe ZOÍ confirma em breve, e a confirmação chega no seu e-mail com o que levar no dia.</p>
+  <div class="ficha">
+    <div><small>Gravação</small><p id="okAssunto"></p></div>
+    <div><small>Quando</small><p id="okQuando"></p></div>
+    <div><small>Onde</small><p>Estúdio ZOÍ · R. da Grécia, 320A, Sala 211, Santa Luíza, Vitória - ES</p></div>
+  </div>
+  <div class="acoes"><a class="btn2" href="/">Site da ZOÍ</a></div>
+</main>
+
+<footer>ZOÍ · Vida em movimento · estudiozoi.com.br</footer>
+
+<script src="../../assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(() => {
+const C = window.ZOI_CONFIG || {}, $ = id => document.getElementById(id);
+const DIAS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const pad = n => String(n).padStart(2,'0'), ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const extenso = s => { const [y,m,d] = s.split('-').map(Number); const dt = new Date(y,m-1,d); return `${DIAS[dt.getDay()]}, ${d} de ${MESES[m-1]}`; };
+const durTxt = m => m % 60 ? `${Math.floor(m/60)}h${pad(m%60)}` : `${m/60} ${m === 60 ? 'hora' : 'horas'}`;
+const TOKEN = new URLSearchParams(location.search).get('g');
+let db; try { db = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey); } catch (e) { $('falhaGeral').hidden = false; return; }
+if (!TOKEN) { $('falhaGeral').hidden = false; $('p1').hidden = true; $('p2').hidden = true; return; }
+const st = { info: null, mes: null, livres: {}, dia: null, hora: null };
+
+db.rpc('gravacao_info', { p_token: TOKEN }).then(({ data }) => {
+  if (!data || !data.ativo) { $('falhaGeral').hidden = false; $('p1').hidden = true; $('p2').hidden = true; return; }
+  st.info = data;
+  const ep = `episódio ${data.proximo}${data.episodios ? ' de ' + data.episodios : ''}`;
+  $('titulo').textContent = `Olá, ${data.nome}. Vamos gravar?`;
+  $('lede').textContent = `${data.programa ? data.programa + ' · ' : ''}${ep}. Escolha o dia e o horário do estúdio; a equipe ZOÍ confirma pelo seu e-mail.`;
+  $('durTxt').textContent = `Escolha quando (${durTxt(data.duracao)} de estúdio)`;
+  if (data.episodios && data.usadas >= data.episodios) {
+    $('esgotado').textContent = 'Todas as gravações do seu pacote já estão marcadas. Para incluir mais episódios, fale com a equipe ZOÍ pelo WhatsApp (27) 99706-5496.';
+    $('esgotado').hidden = false; $('p1').hidden = true; $('p2').hidden = true; return;
+  }
+  const h = new Date(); st.mes = new Date(h.getFullYear(), h.getMonth(), 1); carregaMes();
+});
+
+$('ant').onclick = () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth()-1, 1); st.dia = null; $('horas').innerHTML = ''; carregaMes(); };
+$('prox').onclick = () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth()+1, 1); st.dia = null; $('horas').innerHTML = ''; carregaMes(); };
+
+async function carregaMes(){
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const m = st.mes, ini = new Date(Math.max(m, hoje)), fim = new Date(m.getFullYear(), m.getMonth()+1, 0);
+  $('mes').textContent = `${MESES[m.getMonth()]} ${m.getFullYear()}`;
+  $('ant').disabled = m <= new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+  $('prox').disabled = m >= new Date(hoje.getFullYear(), hoje.getMonth()+2, 1);
+  st.livres = {}; desenhaMes(); $('carregando').hidden = false; $('semDias').hidden = true;
+  const chave = ymd(m); carregaMes.ult = chave;
+  const { data, error } = ini > fim ? { data: [] } : await db.rpc('horarios_gravacao', { p_token: TOKEN, p_from: ymd(ini), p_to: ymd(fim) });
+  if (carregaMes.ult !== chave) return;
+  $('carregando').hidden = true;
+  if (error) { $('falhaGeral').hidden = false; return; }
+  (data || []).forEach(r => (st.livres[r.day] = st.livres[r.day] || []).push(r.start_min));
+  $('semDias').hidden = Object.keys(st.livres).length > 0; desenhaMes();
+}
+function desenhaMes(){
+  const m = st.mes, n = new Date(m.getFullYear(), m.getMonth()+1, 0).getDate();
+  let h = ''; for (let i = 0; i < m.getDay(); i++) h += '<span></span>';
+  for (let d = 1; d <= n; d++) {
+    const k = `${m.getFullYear()}-${pad(m.getMonth()+1)}-${pad(d)}`, livre = !!st.livres[k];
+    h += `<button type="button" class="dia${livre ? ' livre' : ''}${st.dia === k ? ' on' : ''}" ${livre ? `data-d="${k}" aria-label="${extenso(k)}"` : 'disabled tabindex="-1"'}>${d}</button>`;
+  }
+  $('dias').innerHTML = h;
+  $('dias').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { st.dia = b.dataset.d; st.hora = null; desenhaMes(); desenhaHoras(); });
+}
+function desenhaHoras(){
+  $('horas').innerHTML = (st.livres[st.dia] || []).map(t => `<button type="button" class="hora${st.hora === t ? ' on' : ''}" data-t="${t}">${hm(t)} às ${hm(t + st.info.duracao)}</button>`).join('');
+  $('horas').querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+    st.hora = +b.dataset.t; desenhaHoras();
+    $('resumo').innerHTML = `<b>${extenso(st.dia)}</b>, das ${hm(st.hora)} às ${hm(st.hora + st.info.duracao)}`;
+    $('p2').classList.remove('off'); setTimeout(() => $('p2').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  });
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); $('erro').hidden = true;
+  if (!st.dia || st.hora == null) { $('erro').textContent = 'Escolha o dia e o horário.'; $('erro').hidden = false; return; }
+  $('enviar').disabled = true; $('enviar').textContent = 'Reservando o estúdio…';
+  const { error } = await db.rpc('pedir_gravacao', { p_token: TOKEN, p_day: st.dia, p_start: st.hora, p_titulo: $('tit').value.trim() || null, p_notes: $('obs').value.trim() || null });
+  $('enviar').disabled = false; $('enviar').textContent = 'Pedir esta gravação';
+  if (error) {
+    $('erro').textContent = (error.message || 'Não deu para pedir agora. Tente de novo.').replace(/^.*?: /, ''); $('erro').hidden = false;
+    if (/reservado/.test(error.message || '')) { st.dia = null; $('horas').innerHTML = ''; carregaMes(); }
+    return;
+  }
+  if (C.roboUrl) fetch(C.roboUrl, { mode: 'no-cors' }).catch(() => {});
+  $('fluxo').hidden = true; $('ok').hidden = false; window.scrollTo(0, 0);
+  $('okTitulo').textContent = `Pedido recebido, ${st.info.nome}.`;
+  $('okAssunto').textContent = `${st.info.programa ? st.info.programa + ' · ' : ''}episódio ${st.info.proximo}${st.info.episodios ? ' de ' + st.info.episodios : ''}${$('tit').value.trim() ? ' · ' + $('tit').value.trim() : ''}`;
+  $('okQuando').textContent = `${extenso(st.dia)}, das ${hm(st.hora)} às ${hm(st.hora + st.info.duracao)}`;
+});
+})();
+</script>
+</body>
+</html>

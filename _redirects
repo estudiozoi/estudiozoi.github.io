@@ -1,0 +1,2 @@
+/valores    /planos/    301
+/valores/*  /planos/:splat    301

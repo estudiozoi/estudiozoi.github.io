@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZOÍ · WhatsApp</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Fale com a ZOÍ no WhatsApp">
+<meta property="og:description" content="Estúdio de gravação em Vitória (ES).">
+<meta property="og:image" content="https://estudiozoi.com.br/og.png">
+<style>
+  :root { --noite:#0E1C2F; --marmore:#F4F1EA; --coral:#FF4D2E; }
+  html,body { margin:0; height:100%; background:var(--noite); color:var(--marmore);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+    padding:24px; text-align:center; box-sizing:border-box; }
+  h1 { font-family:"Noto Serif Display", Georgia, serif; font-weight:400; font-size:28px; margin:0; letter-spacing:.02em; }
+  p { margin:0; opacity:.8; font-size:15px; }
+  a.btn { display:inline-block; background:var(--marmore); color:var(--noite); text-decoration:none; font-weight:600;
+    padding:14px 22px; border-radius:999px; font-size:15px; }
+  .tonos { width:28px; height:3px; background:var(--coral); transform:rotate(-55deg); }
+</style>
+</head>
+<body>
+<main>
+  <div class="tonos" aria-hidden="true"></div>
+  <h1>ZOÍ</h1>
+  <p>Abrindo o WhatsApp da ZOÍ…</p>
+  <a class="btn" id="ir" href="https://wa.me/5527997065496">Abrir o WhatsApp</a>
+</main>
+<script>
+  // Botões do site: a mensagem pronta marca a origem "Site" no atendimento da ZOÍ.
+  // Abre direto no APP do WhatsApp (Android: intent; iPhone: whatsapp://; computador: WhatsApp Web).
+  var fone = '5527997065496', msg = 'Olá! Vim pelo site da ZOÍ.', t = encodeURIComponent(msg);
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  var reserva = 'https://wa.me/' + fone + '?text=' + t;
+  var app = android ? 'intent://send?phone=' + fone + '&text=' + t + '#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=' + encodeURIComponent(reserva) + ';end'
+          : ios ? 'whatsapp://send?phone=' + fone + '&text=' + t
+          : 'https://web.whatsapp.com/send?phone=' + fone + '&text=' + t;
+  document.getElementById('ir').href = app;
+  location.href = app;
+  // se o app não abriu (ex.: WhatsApp Business no Android), tenta o link normal
+  if (android || ios) setTimeout(function () { if (!document.hidden) location.href = reserva; }, 1500);
+</script>
+</body>
+</html>

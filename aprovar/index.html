@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprovar pedido · ZOÍ</title>
+<meta name="description" content="Aprovar ou recusar um pedido da agenda da ZOÍ.">
+<meta name="theme-color" content="#0E1C2F">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Pedido para aprovar · ZOÍ">
+<meta property="og:description" content="Veja o pedido e decida em um toque.">
+<meta property="og:image" content="https://estudiozoi.com.br/aprovar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Display:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0E1C2F;--linha:rgba(244,241,234,.14);--marmore:#F4F1EA;--areia:#DED8CC;--muted:#A9B3C2;--azul:#8FA8FF;
+--coral:#FF4D2E;--verde:#5FD3A0;--serif:'Noto Serif Display',Georgia,serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--noite);color:var(--marmore);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(70% 45% at 85% 0%,rgba(31,69,201,.32),transparent 70%)}
+.wrap{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left))}
+.logo{width:66px;height:auto;display:block}
+.eyebrow{margin-top:34px;font:600 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--areia);display:flex;align-items:center;gap:10px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px 2px rgba(255,77,46,.55)}
+h1{font:400 clamp(32px,9vw,44px)/1.06 var(--serif);margin:12px 0 6px;text-wrap:balance}
+.sub{color:var(--areia);margin:0}
+.card{margin-top:24px;border:1px solid var(--linha);border-radius:16px;padding:6px 18px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,0))}
+.row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--linha)}
+.row:last-child{border-bottom:0}
+.row b{flex:0 0 82px;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.row a{color:var(--azul)}
+.acoes{display:grid;gap:12px;margin-top:26px}
+button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:17px 18px;border-radius:999px;font:600 17px var(--sans);transition:transform .15s,opacity .2s}
+button:active{transform:scale(.98)}
+button[disabled]{opacity:.45;pointer-events:none}
+.sim{background:var(--marmore);color:var(--noite)}
+.nao{border:1px solid rgba(255,77,46,.55);color:#FF8A73}
+.nao.arm{background:#BA3318;border-color:#BA3318;color:var(--marmore)}
+.aviso{margin-top:26px;padding:20px;border-radius:16px;border:1px solid var(--linha);text-align:center}
+.aviso .ic{font-size:34px;line-height:1}
+.aviso h2{font:400 26px/1.15 var(--serif);margin:10px 0 6px}
+.aviso p{margin:0;color:var(--areia)}
+.ok{border-color:rgba(95,211,160,.5);background:rgba(95,211,160,.08)}
+.rodape{margin-top:30px;text-align:center;font-size:14px}
+.rodape a{color:var(--areia)}
+.carregando{margin-top:60px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <svg class="logo" viewBox="20 -70 424 300" role="img" aria-label="ZOÍ"><g fill="none" stroke="#F4F1EA" stroke-width="13"><path d="M40 64.5H150L40 215.5H150"/><path d="M186 215.5H232A77 77 0 1 1 284 215.5H330"/><path d="M366 60V220"/></g><path fill="#FF4D2E" d="M354 52L421 -55L440 -42Z"/></svg>
+
+  <p class="carregando" id="carregando">Abrindo o pedido…</p>
+
+  <section id="pedido" hidden>
+    <div class="eyebrow"><i></i><span id="olaEu">Pedido para aprovar</span></div>
+    <h1 id="cliente"></h1>
+    <p class="sub" id="empresa"></p>
+    <div class="card" id="dados"></div>
+    <div class="acoes" id="acoes">
+      <button class="sim" id="btSim">Aprovar</button>
+      <button class="nao" id="btNao">Recusar</button>
+    </div>
+    <div class="aviso" id="resultado" hidden></div>
+  </section>
+
+  <div class="aviso" id="erro" hidden></div>
+
+  <p class="rodape"><a href="/equipe/">Abrir o painel da equipe</a></p>
+</main>
+
+<script src="../assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  const C = window.ZOI_CONFIG || {}, $ = id => document.getElementById(id);
+  const token = (new URLSearchParams(location.search).get('t') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const DIAS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const extenso = ymd => { const [y, m, d] = ymd.split('-').map(Number); const dt = new Date(y, m - 1, d); const s = `${DIAS[dt.getDay()]}, ${d} de ${MESES[m - 1]}`; return s.charAt(0).toUpperCase() + s.slice(1); };
+  const fone = p => { const d = String(p || '').replace(/\D/g, ''); return d.length <= 11 ? '55' + d : d; };
+  const fmtFone = p => { const d = String(p || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : p; };
+
+  function erro(ic, titulo, texto){
+    $('carregando').hidden = true; $('pedido').hidden = true;
+    $('erro').innerHTML = `<div class="ic">${ic}</div><h2>${esc(titulo)}</h2><p>${esc(texto)}</p>`; $('erro').hidden = false;
+  }
+  function decidido(info){
+    const quem = info.decidido_por && info.decidido_por !== 'Site' ? info.decidido_por : 'alguém da equipe';
+    $('acoes').hidden = true; $('olaEu').textContent = 'Pedido já tratado';
+    const r = $('resultado'); r.className = 'aviso' + (info.status === 'confirmada' ? ' ok' : ''); r.hidden = false;
+    r.innerHTML = info.status === 'confirmada'
+      ? `<div class="ic">✅</div><h2>Já está aprovado</h2><p>${esc(quem)} aprovou este pedido. O cliente já recebeu a confirmação.</p>`
+      : info.status === 'cancelada'
+        ? `<div class="ic">✖️</div><h2>Pedido recusado</h2><p>${esc(quem)} recusou este pedido. O horário voltou para a agenda.</p>`
+        : `<div class="ic">ℹ️</div><h2>Pedido já tratado</h2><p>Veja os detalhes no painel da equipe.</p>`;
+  }
+
+  if (!token) return erro('🔗', 'Link incompleto', 'Abra o link direto da mensagem do WhatsApp.');
+  let db; try { db = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey); } catch (e) { return erro('⚠️', 'Não abriu', 'Tente de novo em instantes ou use o painel.'); }
+
+  async function carregar(){
+    const { data: info, error } = await db.rpc('aprovacao_info', { p_token: token });
+    if (error || !info) return erro('⚠️', 'Não abriu', 'Verifique a internet e tente de novo, ou use o painel.');
+    if (!info.ok) return erro('🔗', 'Link inválido ou vencido', 'Este link não vale mais. Use o painel da equipe.');
+    $('carregando').hidden = true; $('pedido').hidden = false;
+    $('olaEu').textContent = info.eu ? `${info.eu}, pedido para aprovar` : 'Pedido para aprovar';
+    $('cliente').textContent = info.cliente || 'Cliente';
+    $('empresa').textContent = info.empresa || '';
+    $('empresa').hidden = !info.empresa;
+    const linhas = [
+      ['O quê', /est[uú]dio|online/i.test(info.oque || '') ? esc(info.oque) : `${esc(info.oque)} · ${info.online ? 'online' : 'no estúdio'}`],
+      ['Quando', `${esc(extenso(info.dia))}<br>${hm(info.inicio)} às ${hm(info.fim)}`],
+      info.telefone ? ['WhatsApp', `<a href="https://wa.me/${fone(info.telefone)}">${esc(fmtFone(info.telefone))}</a>`] : null,
+      info.notas ? ['Recado', esc(info.notas)] : null
+    ].filter(Boolean);
+    $('dados').innerHTML = linhas.map(([b, s]) => `<div class="row"><b>${b}</b><span>${s}</span></div>`).join('');
+    if (info.status !== 'pendente' && info.status !== 'aguardando') return decidido(info);
+    if (info.passou) { $('acoes').hidden = true; const r = $('resultado'); r.hidden = false; r.innerHTML = '<div class="ic">⌛</div><h2>Esse dia já passou</h2><p>Trate este pedido pelo painel.</p>'; }
+  }
+
+  let armado = false;
+  async function decidir(acao){
+    if (acao === 'recusar' && !armado) { armado = true; $('btNao').classList.add('arm'); $('btNao').textContent = 'Toque de novo para recusar'; return; }
+    $('btSim').disabled = $('btNao').disabled = true;
+    const { data: r, error } = await db.rpc('aprovacao_decidir', { p_token: token, p_acao: acao });
+    if (error || !r) { $('btSim').disabled = $('btNao').disabled = false; return alert('Não deu certo. Verifique a internet e tente de novo.'); }
+    if (!r.ok && r.motivo === 'ja') return decidido(r);
+    if (!r.ok) return erro('⚠️', r.motivo === 'passou' ? 'Esse dia já passou' : 'Não deu certo', 'Trate este pedido pelo painel da equipe.');
+    // acorda o robô na hora: confirmação para o cliente, evento na Agenda e aviso para as outras sócias
+    if (C.roboUrl) fetch(C.roboUrl, { mode: 'no-cors' }).catch(() => {});
+    $('acoes').hidden = true;
+    const box = $('resultado'); box.hidden = false;
+    if (r.status === 'confirmada') { box.className = 'aviso ok'; box.innerHTML = '<div class="ic">✅</div><h2>Aprovado!</h2><p>O cliente recebe a confirmação em instantes, e as outras sócias ficam sabendo.</p>'; }
+    else { box.className = 'aviso'; box.innerHTML = '<div class="ic">✖️</div><h2>Recusado</h2><p>O horário voltou para a agenda. Se quiser, avise o cliente pelo WhatsApp.</p>'; }
+  }
+  $('btSim').addEventListener('click', () => decidir('aprovar'));
+  $('btNao').addEventListener('click', () => decidir('recusar'));
+  carregar();
+})();
+</script>
+</body>
+</html>

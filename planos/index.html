@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planos · Estúdio ZOÍ</title>
+<meta name="description" content="Planos do Estúdio ZOÍ: gravação de podcast e videocast com estúdio completo e equipe na operação. Vitória, ES.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planos · Estúdio ZOÍ">
+<meta property="og:description" content="Podcast e videocast com estúdio completo e a nossa equipe na operação. A partir de R$ 450. Veja os planos e agende.">
+<meta property="og:image" content="https://estudiozoi.com.br/planos/img/og-valores.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://estudiozoi.com.br/planos/">
+<meta name="theme-color" content="#0E1C2F">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Display:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/estudio-azul.webp">
+<style>
+:root{
+  --noite:#0E1C2F; --noite2:#16263D; --noite3:#1E3150; --marmore:#F4F1EA; --ciclades:#1F45C9; --ciclades2:#3D60E0;
+  --areia:#DED8CC; --coral:#FF4D2E; --coralA:#BA3318; --suave:#55606E; --linha:#DDD6C9;
+  --serif:"Noto Serif Display", Georgia, "Times New Roman", serif;
+  --sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --wrap:1080px; --gut:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; font-family:var(--sans); font-size:18px; line-height:1.55; color:var(--noite); background:var(--marmore); -webkit-font-smoothing:antialiased}
+img{max-width:100%; display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 var(--gut)}
+section{position:relative; padding:clamp(72px,10vw,120px) 0}
+.eyebrow{font-size:14px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ciclades); margin:0 0 14px}
+.escuro .eyebrow{color:var(--areia)}
+h1,h2,h3{font-family:var(--serif); font-weight:400; margin:0; letter-spacing:-.01em}
+h2{font-size:clamp(36px,7.4vw,58px); line-height:1.06; margin-bottom:16px}
+.lead{font-size:clamp(18px,2.4vw,21px); color:var(--suave); max-width:640px; margin:0 0 36px}
+.escuro{background:var(--noite); color:var(--marmore)}
+.escuro .lead{color:#B9C4D4}
+.azul{color:var(--ciclades)}
+
+/* ===== barra superior ===== */
+.topo{position:fixed; inset:0 0 auto 0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:14px var(--gut); transition:background .35s, box-shadow .35s, padding .35s}
+.topo.solida{background:rgba(14,28,47,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 rgba(255,255,255,.06); padding:10px var(--gut)}
+.topo .marca svg{height:34px; width:auto; display:block}
+.pill{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:600; font-size:15px; padding:10px 16px; border-radius:999px; background:var(--marmore); color:var(--noite)}
+.pill svg{width:18px; height:18px}
+
+/* ===== hero ===== */
+.hero{min-height:100svh; padding:0; display:flex; align-items:flex-end; overflow:hidden; background:var(--noite); color:var(--marmore)}
+.hero .bg{position:absolute; left:0; right:0; top:0; height:64%; background:url(img/estudio-azul.webp) center 42%/cover no-repeat; transform:scale(1.12); transform-origin:center 40%; animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero .veu{position:absolute; left:0; right:0; top:0; height:74%; background:linear-gradient(180deg, rgba(14,28,47,.75) 0%, rgba(14,28,47,.05) 22%, rgba(14,28,47,.2) 50%, var(--noite) 80%, var(--noite) 100%)}
+.hero .eyebrow{color:var(--areia)}
+.hero .wrap{position:relative; width:100%; padding-bottom:clamp(40px,8vh,90px)}
+.tonos{width:56px; height:3px; background:var(--coral); margin-bottom:20px}
+.hero h1{font-size:clamp(46px,11vw,92px); line-height:1.02; margin-bottom:18px}
+.hero .lead{color:#D5DDEA; margin-bottom:28px}
+.botoes{display:flex; flex-wrap:wrap; gap:12px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-weight:700; font-size:17px; padding:17px 26px; border-radius:14px; transition:transform .2s, box-shadow .2s, background .2s; border:0; cursor:pointer; font-family:var(--sans)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px; height:20px}
+.btn.prim{background:var(--marmore); color:var(--noite)}
+.btn.azul{background:var(--ciclades); color:#fff}
+.btn.azul:hover{background:var(--ciclades2)}
+.btn.cont{border:2px solid rgba(244,241,234,.7); color:var(--marmore); background:transparent}
+.desce{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); width:26px; height:42px; border:2px solid rgba(244,241,234,.5); border-radius:14px}
+.desce::after{content:""; position:absolute; left:50%; top:8px; width:4px; height:8px; border-radius:2px; background:var(--marmore); transform:translateX(-50%); animation:desce 1.8s infinite}
+@keyframes desce{0%{opacity:0; top:6px}40%{opacity:1}100%{opacity:0; top:22px}}
+
+/* ===== momento ===== */
+.escolhas{display:grid; gap:12px}
+.esc{display:grid; grid-template-columns:1fr auto; align-items:end; column-gap:12px; background:#fff; border-radius:18px; padding:20px 22px; text-decoration:none; box-shadow:0 1px 0 var(--linha); transition:transform .25s, box-shadow .25s}
+.esc:hover{transform:translateY(-2px); box-shadow:0 12px 30px -18px rgba(14,28,47,.45)}
+.esc .q{font-size:16px; color:var(--suave); line-height:1.35}
+.esc .n{font-size:22px; font-weight:700; margin-top:4px}
+.esc > div:first-child{grid-column:1 / -1; margin-bottom:10px}
+.esc .pr{white-space:nowrap; display:flex; align-items:baseline; gap:10px}
+.esc .de{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--suave)}
+.esc .seta{align-self:center}
+.esc .vv{font-size:24px; font-weight:700; color:var(--ciclades)}
+.esc .vv small{font-size:14px; font-weight:500; color:var(--suave)}
+.esc.dest{outline:3px solid var(--ciclades)}
+.seta{flex:0 0 auto; width:22px; height:22px; color:var(--ciclades)}
+
+/* ===== estúdio / equipamentos ===== */
+.veste{position:relative; border-radius:22px; overflow:hidden; aspect-ratio:3/4; max-height:640px; margin:0 0 18px; background:#000}
+.veste img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.veste .b{animation:troca 9s ease-in-out infinite}
+@keyframes troca{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+.veste .rot{position:absolute; left:16px; right:16px; bottom:16px; background:rgba(14,28,47,.78); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:14px; padding:14px 16px; font-size:16px; line-height:1.4}
+.veste .rot b{display:block; font-size:18px; margin-bottom:2px}
+.cores{display:flex; gap:6px; margin-top:8px}
+.cores i{width:22px; height:6px; border-radius:3px; display:block}
+.equip-grid{display:grid; gap:16px; margin-top:28px}
+.eq{background:var(--noite2); border-radius:22px; overflow:hidden; position:relative}
+.eq .foto{background:radial-gradient(120% 90% at 50% 100%, #24406e 0%, var(--noite2) 70%); display:flex; align-items:center; justify-content:center; padding:24px 20px 4px; min-height:200px}
+.eq .foto img{max-height:220px; width:auto; filter:drop-shadow(0 24px 30px rgba(0,0,0,.55)); transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.eq:hover .foto img{transform:translateY(-6px) scale(1.03)}
+.eq .foto.cheia{padding:0}
+.eq .foto.cheia img{max-height:none; width:100%; height:230px; object-fit:cover; filter:none}
+.eq .tx{padding:18px 22px 22px}
+.eq .tipo{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#8FA3C4; font-weight:600}
+.eq h3{font-family:var(--sans); font-weight:700; font-size:22px; margin:4px 0 6px; letter-spacing:0}
+.eq p{margin:0; font-size:16.5px; color:#B9C4D4}
+.eq.grande .foto{min-height:260px; padding-top:34px}
+.eq.grande .foto img{max-height:300px}
+.mini{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+.mini div{background:var(--noite2); border-radius:16px; padding:16px}
+.mini b{display:block; font-size:17px; margin-bottom:2px}
+.mini span{font-size:15px; color:#B9C4D4; line-height:1.4; display:block}
+
+/* ===== planos ===== */
+.alterna{display:inline-flex; background:#fff; border-radius:999px; padding:5px; box-shadow:inset 0 0 0 1px var(--linha); margin-bottom:26px; position:relative}
+.alterna button{position:relative; z-index:1; border:0; background:transparent; font:600 15.5px var(--sans); white-space:nowrap; padding:11px 16px; border-radius:999px; color:var(--suave); cursor:pointer; transition:color .25s}
+.alterna button[aria-pressed="true"]{color:#fff}
+.alterna .bola{position:absolute; z-index:0; top:5px; bottom:5px; left:5px; border-radius:999px; background:var(--ciclades); transition:transform .35s cubic-bezier(.2,.7,.2,1), width .35s}
+.planos{display:grid; gap:18px}
+.plano{background:#fff; border-radius:22px; padding:26px 24px 24px; position:relative; box-shadow:0 1px 0 var(--linha)}
+.plano.dest{background:var(--noite); color:var(--marmore)}
+.plano .selo{position:absolute; top:-12px; right:20px; background:var(--coral); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:999px}
+.plano .tipo{font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--ciclades)}
+.plano.dest .tipo{color:var(--areia)}
+.plano h3{font-size:34px; margin:6px 0 6px}
+.plano .para{font-size:16.5px; color:var(--suave); margin:0 0 18px}
+.plano.dest .para{color:#B9C4D4}
+.valor{display:flex; align-items:baseline; gap:6px; margin-bottom:4px}
+.valor .rs{font-size:20px; font-weight:600}
+.valor .num{font-size:52px; font-weight:700; letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums}
+.valor .per{font-size:17px; color:var(--suave)}
+.plano.dest .valor .per{color:#B9C4D4}
+.plano .sub{font-size:15.5px; color:var(--suave); margin-bottom:18px; min-height:24px}
+.plano.dest .sub{color:#B9C4D4}
+.plano .num.azul{color:var(--ciclades)}
+ul.ck{list-style:none; padding:0; margin:0 0 22px}
+ul.ck li{position:relative; padding-left:30px; margin-bottom:10px; font-size:16.5px; line-height:1.45}
+ul.ck li::before{content:""; position:absolute; left:3px; top:8px; width:13px; height:7px; border-left:3px solid var(--ciclades); border-bottom:3px solid var(--ciclades); transform:rotate(-45deg)}
+.escuro ul.ck li::before, .plano.dest ul.ck li::before{border-color:var(--marmore)}
+ul.ck li b{font-weight:600}
+.plano .btn{width:100%}
+.plano .ag{display:block; text-align:center; margin-top:12px; font-size:15px; font-weight:600; color:var(--ciclades); text-decoration:underline; text-underline-offset:3px}
+.plano.dest .ag{color:var(--marmore)}
+.plano .obs{font-size:14.5px; color:var(--suave); margin:14px 0 0; line-height:1.45}
+.plano.dest .obs{color:#9FB0C8}
+.opcoes{display:grid; gap:10px; margin:4px 0 20px}
+.op{display:grid; grid-template-columns:1fr auto; column-gap:12px; align-items:center; background:var(--marmore); border-radius:14px; padding:14px 16px}
+.op.dest-op{background:#EDF1FC; box-shadow:inset 0 0 0 2px var(--ciclades)}
+.op-n{font-weight:700; font-size:18px}
+.op-d{grid-column:1; font-size:15px; color:var(--suave); line-height:1.4; margin-top:2px}
+.op-v{grid-column:2; grid-row:1 / span 2; font-size:28px; font-weight:700; color:var(--ciclades); white-space:nowrap}
+.troca-num{transition:opacity .2s}
+
+/* ===== comparativo ===== */
+.tabela{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:18px; background:#fff; box-shadow:0 1px 0 var(--linha)}
+table{border-collapse:collapse; width:100%; font-size:15px; table-layout:fixed}
+th,td{padding:12px 4px; text-align:center; border-bottom:1px solid #EEE9DF; line-height:1.3}
+th{font-size:14px; font-weight:700; background:var(--noite); color:var(--marmore)}
+th.h360{background:var(--ciclades)}
+td:first-child, th:first-child{text-align:left; background:#fff; width:31%; font-weight:500; padding-left:12px; padding-right:6px}
+table{font-size:13.5px}
+th{font-size:13px}
+td{hyphens:auto; -webkit-hyphens:auto}
+@media (min-width:760px){ table{font-size:16px} th{font-size:15px} th,td{padding:14px 10px} td:first-child, th:first-child{width:34%} }
+/* ===== entrega bruta x editada ===== */
+.base{background:var(--noite); color:var(--marmore); border-radius:22px; padding:22px 22px 8px; margin-bottom:18px}
+.base > b{display:block; font-size:18px; margin-bottom:14px}
+.base ul.ck li::before{border-color:var(--marmore)}
+.entregas{display:grid; gap:18px}
+.ent{background:#fff; border-radius:22px; padding:24px 22px 20px; box-shadow:0 1px 0 var(--linha)}
+.ent.dest{box-shadow:inset 0 0 0 3px var(--ciclades)}
+.ent-t{font-family:var(--serif); font-size:30px; line-height:1.1}
+.ent-s{font-size:15px; color:var(--ciclades); font-weight:600; margin:6px 0 18px}
+.ent ul.ck{margin-bottom:14px}
+.ent-p{margin:0; font-size:15.5px; color:var(--suave)}
+@media (min-width:760px){ .entregas{grid-template-columns:1fr 1fr} .base ul.ck{columns:2; column-gap:32px} }
+th:first-child{background:var(--noite)}
+td.c360{background:#EDF1FC}
+.ok{color:var(--ciclades); font-weight:700; font-size:20px}
+.no{color:#B3BAC4}
+tr.pr td{font-weight:700; color:var(--ciclades); font-size:17px; border-bottom:0}
+.dica{font-size:14px; color:var(--suave); margin-top:10px}
+
+/* ===== adicionais ===== */
+.adds{display:grid; gap:12px}
+.add{background:#fff; border-radius:18px; padding:20px 22px; box-shadow:0 1px 0 var(--linha)}
+.add .top{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+.add .n{font-size:20px; font-weight:700}
+.add .vv{font-size:23px; font-weight:700; color:var(--ciclades); white-space:nowrap}
+.add .vv small{font-size:14px; color:var(--suave); font-weight:500}
+.add p{margin:6px 0 0; font-size:16px; color:var(--suave)}
+
+/* ===== como funciona ===== */
+.passos{display:grid; gap:14px; counter-reset:p}
+.passo{display:flex; gap:16px; align-items:flex-start; background:var(--noite2); border-radius:18px; padding:20px}
+.passo::before{counter-increment:p; content:counter(p); flex:0 0 42px; height:42px; border-radius:50%; background:var(--ciclades); color:#fff; font-weight:700; font-size:19px; display:flex; align-items:center; justify-content:center}
+.passo b{display:block; font-size:18px; margin-bottom:2px}
+.passo span{font-size:16px; color:#B9C4D4}
+
+/* ===== dúvidas ===== */
+details{background:#fff; border-radius:16px; margin-bottom:10px; box-shadow:0 1px 0 var(--linha)}
+summary{list-style:none; cursor:pointer; padding:18px 52px 18px 20px; font-weight:600; font-size:17.5px; position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:26px; font-weight:400; color:var(--ciclades); transition:transform .25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{margin:0; padding:0 20px 18px; font-size:16.5px; color:var(--suave)}
+
+/* ===== contato ===== */
+.final{background:var(--ciclades); color:#fff}
+.final .eyebrow{color:#DCE3F7}
+.final .lead{color:#DCE3F7}
+.final .btn{width:100%; margin-bottom:12px}
+.info{font-size:16.5px; line-height:1.7; color:#DCE3F7; margin-top:18px}
+.info b{color:#fff}
+.info a{color:#fff}
+footer{background:var(--noite); color:#9FB0C8; font-size:14px; padding:28px 0 calc(100px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+footer svg{height:30px; width:auto}
+
+/* ===== barra fixa (celular) ===== */
+.fixa{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:60; display:flex; gap:10px; transform:translateY(140%); transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.fixa.on{transform:none}
+.fixa .btn{flex:1; padding:15px 12px; font-size:16px; box-shadow:0 14px 30px -10px rgba(14,28,47,.55)}
+.fixa .btn.verde{background:#1FAF5A; color:#fff}
+
+/* ===== aparecer ao rolar ===== */
+.rv{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1; transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ===== telas maiores ===== */
+@media (min-width:760px){
+  body{font-size:18.5px}
+  .escolhas{grid-template-columns:1fr 1fr}
+  .escolhas .esc:last-child{grid-column:1/-1}
+  .equip-grid{grid-template-columns:1fr 1fr}
+  .eq.grande{grid-column:1/-1}
+  .estudio-top{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center}
+  .veste{margin:0}
+  .mini{grid-template-columns:repeat(4,1fr)}
+  .planos{grid-template-columns:1fr 1fr}
+  .adds{grid-template-columns:1fr 1fr}
+  .passos{grid-template-columns:1fr 1fr}
+  .fixa{display:none}
+  .hero{align-items:center}
+  .hero .bg{left:auto; right:var(--gut); top:96px; bottom:56px; height:auto; width:min(40vw,520px); border-radius:26px; background-position:center 40%; box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+  .hero .veu{display:none}
+  .hero .wrap{padding-bottom:0}
+  .hero .wrap > *{max-width:min(52vw,600px)}
+  .hero h1{font-size:clamp(56px,6.4vw,88px)}
+  .final .btn{width:auto}
+  .final .botoes{flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} .rv{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="zoi"><g fill="none" stroke="currentColor" stroke-width="9" stroke-miterlimit="4"><path d="M40 64.5H150L40 215.5H150"/><path d="M186 215.5H232A77 77 0 1 1 284 215.5H330"/><path d="M366 60V220"/></g><path fill="#FF4D2E" d="M356 52L424 -58L437 -49Z"/></g>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  </defs>
+</svg>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Estúdio ZOÍ"><svg viewBox="20 -80 424 300" style="color:#F4F1EA"><use href="#zoi"/></svg></a>
+  <a class="pill js-whats" href="https://wa.me/5527997065496"><svg><use href="#wa"/></svg>WhatsApp</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="bg" role="img" aria-label="Estúdio ZOÍ com luz azul, mesa, dois microfones e a TV com a marca"></div>
+  <div class="veu"></div>
+  <div class="wrap">
+    <div class="tonos"></div>
+    <p class="eyebrow">Planos · 2026</p>
+    <h1>Grave no<br>Estúdio ZOÍ.</h1>
+    <p class="lead">Podcast e videocast com estúdio completo e a nossa equipe na operação. Escolha o plano e agende.</p>
+    <div class="botoes">
+      <a class="btn prim" href="#planos">Ver os planos</a>
+      <a class="btn cont js-whats" href="https://wa.me/5527997065496"><svg><use href="#wa"/></svg>Falar no WhatsApp</a>
+    </div>
+  </div>
+  <span class="desce" aria-hidden="true"></span>
+</section>
+
+<!-- MOMENTO -->
+<section id="momento">
+  <div class="wrap">
+    <p class="eyebrow rv">Por onde começar</p>
+    <h2 class="rv">Qual é o seu momento?</h2>
+    <p class="lead rv">Toque na opção que mais combina com você.</p>
+    <div class="escolhas">
+      <a class="esc rv" href="#p-start"><div><div class="q">Gravar um episódio avulso, só a gravação ou já editado</div><div class="n">ZOÍ Start</div></div><div class="pr"><div class="de">a partir de</div><div class="vv">R$ 450</div></div><svg class="seta"><use href="#seta"/></svg></a>
+      <a class="esc rv d1" href="#p-ritmo"><div><div class="q">Publicar a cada 15 dias ou toda semana, com o episódio editado</div><div class="n">ZOÍ Ritmo</div></div><div class="pr"><div class="de">a partir de</div><div class="vv">R$ 897<small>/mês</small></div></div><svg class="seta"><use href="#seta"/></svg></a>
+      <a class="esc dest rv d2" href="#p-360"><div><div class="q">Episódio editado toda semana, com capas e cortes para as redes</div><div class="n">ZOÍ 360°</div></div><div class="pr"><div class="de">4 episódios</div><div class="vv">R$ 2.297<small>/mês</small></div></div><svg class="seta"><use href="#seta"/></svg></a>
+      <a class="esc rv d3" href="#p-signature"><div><div class="q">Empresa que quer tudo resolvido, da gravação à publicação</div><div class="n">ZOÍ Signature</div></div><div class="pr"><div class="de">4 episódios</div><div class="vv">R$ 3.997<small>/mês</small></div></div><svg class="seta"><use href="#seta"/></svg></a>
+      <a class="esc rv d4" href="#adicionais"><div><div class="q">Só o espaço, para gravar com a sua própria equipe</div><div class="n">Diária de estúdio</div></div><div class="pr"><div class="de">8 horas</div><div class="vv">R$ 1.000</div></div><svg class="seta"><use href="#seta"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ESTÚDIO E EQUIPAMENTOS -->
+<section class="escuro" id="estudio">
+  <div class="wrap">
+    <div class="estudio-top">
+      <div>
+        <p class="eyebrow rv">O estúdio</p>
+        <h2 class="rv">Você chega, senta e grava.</h2>
+        <p class="lead rv">Equipamento de nível profissional e uma equipe que cuida da parte técnica do começo ao fim.</p>
+      </div>
+      <div class="veste rv">
+        <img src="img/estudio-vermelho.webp" alt="Estúdio ZOÍ com luz vermelha" loading="lazy">
+        <img class="b" src="img/estudio-azul.webp" alt="Estúdio ZOÍ com luz azul" loading="lazy">
+        <div class="rot"><b>O estúdio veste a sua marca</b>A luz de LED muda para as cores do seu programa e a TV ao fundo mostra a sua arte.
+          <div class="cores" aria-hidden="true"><i style="background:#FF3B30"></i><i style="background:#1F45C9"></i><i style="background:#F5B400"></i><i style="background:#1FAF5A"></i><i style="background:#B14CE0"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="equip-grid">
+      <article class="eq grande rv">
+        <div class="foto"><img src="img/rodecaster.webp" alt="Mesa de áudio RØDECaster Pro II" loading="lazy"></div>
+        <div class="tx"><div class="tipo">Áudio</div><h3>RØDECaster Pro II</h3><p>A mesa de produção de podcast da RØDE: canais independentes para cada voz, processamento de áudio de estúdio e gravação multipista, para cada pessoa sair limpa no seu próprio canal.</p></div>
+      </article>
+      <article class="eq rv d1">
+        <div class="foto cheia"><img src="img/podmic.webp" alt="Microfone RØDE PodMic" loading="lazy"></div>
+        <div class="tx"><div class="tipo">Microfones</div><h3>RØDE PodMic</h3><p>Microfone dinâmico feito para podcast: voz encorpada, próxima e sem o eco da sala.</p></div>
+      </article>
+      <article class="eq rv d2">
+        <div class="foto cheia"><img src="img/atem.webp" alt="Mesa de corte Blackmagic ATEM Mini Pro ISO" loading="lazy" style="object-fit:contain;background:#000"></div>
+        <div class="tx"><div class="tipo">Vídeo</div><h3>Blackmagic ATEM Mini Pro ISO</h3><p>Corte entre as câmeras ao vivo, durante a gravação, com cada ângulo gravado separado.</p></div>
+      </article>
+    </div>
+    <div class="mini">
+      <div class="rv"><b>Câmeras Sony</b><span>Várias câmeras em alta definição</span></div>
+      <div class="rv d1"><b>Softboxes com colmeia</b><span>Luz suave e profissional no rosto</span></div>
+      <div class="rv d2"><b>LED RGB</b><span>Cenário nas cores da sua marca</span></div>
+      <div class="rv d3"><b>TV ao fundo</b><span>Com a arte do seu programa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGA: BRUTA x EDITADA -->
+<section id="entrega">
+  <div class="wrap">
+    <p class="eyebrow rv">O que você recebe</p>
+    <h2 class="rv">Só gravação ou com edição</h2>
+    <p class="lead rv">Todo plano parte da mesma gravação. A diferença está no que chega para você depois.</p>
+    <div class="base rv">
+      <b>Em toda gravação, em qualquer plano</b>
+      <ul class="ck">
+        <li>Até 1 hora de gravação por episódio</li>
+        <li>Estúdio com operação técnica da equipe ZOÍ</li>
+        <li>Várias câmeras em alta definição, com corte ao vivo entre elas</li>
+        <li>Áudio multipista, com cada voz no seu próprio canal</li>
+        <li>Luz de LED nas cores da sua marca e TV ao fundo com a arte do seu programa</li>
+        <li>Acompanhamento da sua pauta ou roteiro no set</li>
+      </ul>
+    </div>
+    <div class="entregas">
+      <div class="ent rv">
+        <div class="ent-t">Só gravação</div>
+        <div class="ent-s">Entrega bruta · no Start a R$ 450</div>
+        <ul class="ck">
+          <li>Arquivos brutos entregues na hora</li>
+          <li>Vídeo e áudio separados</li>
+          <li>Sem edição: o material sai como foi gravado</li>
+        </ul>
+        <p class="ent-p">Para quem tem editor próprio.</p>
+      </div>
+      <div class="ent dest rv d1">
+        <div class="ent-t">Com edição completa</div>
+        <div class="ent-s">No Start a R$ 597 e em todos os planos mensais</div>
+        <ul class="ck">
+          <li>Corte dinâmico entre as câmeras</li>
+          <li>Cortes no episódio e transições</li>
+          <li>Tratamento e nivelamento do áudio</li>
+          <li>A sua vinheta de abertura e encerramento</li>
+          <li>Legendas</li>
+          <li>GC: nome de quem fala na tela</li>
+          <li>Episódio finalizado, pronto para o YouTube e as plataformas de áudio</li>
+        </ul>
+        <p class="ent-p">Para quem quer receber pronto para publicar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Planos</p>
+    <h2 class="rv">Escolha o seu plano</h2>
+    <p class="lead rv">Do episódio avulso a quatro episódios por mês. Cada plano diz exatamente o que entrega.</p>
+
+    <div class="planos">
+      <article class="plano rv" id="p-start">
+        <div class="tipo">Avulso · sem fidelidade</div>
+        <h3>ZOÍ Start</h3>
+        <p class="para">Para gravar um episódio, sem compromisso.</p>
+        <div class="opcoes">
+          <div class="op"><div class="op-n">Só gravação</div><div class="op-d">1 episódio · arquivos brutos na hora</div><div class="op-v">R$ 450</div></div>
+          <div class="op dest-op"><div class="op-n">Com edição completa</div><div class="op-d">1 episódio · finalizado para publicar</div><div class="op-v">R$ 597</div></div>
+        </div>
+        <ul class="ck">
+          <li><b>1 gravação</b> de até 1 hora</li>
+          <li><b>Só gravação:</b> arquivos brutos entregues na hora, vídeo e áudio separados, sem edição</li>
+          <li><b>Com edição completa:</b> corte dinâmico entre câmeras, cortes, transições, áudio tratado, a sua vinheta, legendas e GC</li>
+        </ul>
+        <a class="btn azul js-whats" data-plano="ZOÍ Start" href="https://wa.me/5527997065496">Quero o Start</a>
+        <a class="ag" href="/cliente/agendar/?plano=start">ou agende uma conversa sobre este plano</a>
+      </article>
+
+      <article class="plano rv d1" id="p-ritmo">
+        <div class="tipo">Plano mensal · episódio editado</div>
+        <h3>ZOÍ Ritmo</h3>
+        <p class="para">Para publicar com constância. Você escolhe quantos episódios por mês.</p>
+        <div class="opcoes">
+          <div class="op"><div class="op-n">Quinzenal</div><div class="op-d">2 episódios/mês · R$ 448,50 cada</div><div class="op-v">R$ 897</div></div>
+          <div class="op dest-op"><div class="op-n">Semanal</div><div class="op-d">4 episódios/mês · R$ 399,25 cada</div><div class="op-v">R$ 1.597</div></div>
+        </div>
+        <ul class="ck">
+          <li><b>2 ou 4 gravações por mês</b>, de até 1 hora cada</li>
+          <li><b>Edição completa</b> em todos os episódios: corte dinâmico entre câmeras, cortes, transições, áudio tratado, a sua vinheta, legendas e GC</li>
+          <li><b>Entrega:</b> episódios finalizados, prontos para o YouTube e as plataformas de áudio</li>
+        </ul>
+        <p class="obs">Valor por mês, com renovação automática.</p>
+        <a class="btn azul js-whats" data-plano="ZOÍ Ritmo" href="https://wa.me/5527997065496">Quero o Ritmo</a>
+        <a class="ag" href="/cliente/agendar/?plano=ritmo">ou agende uma conversa sobre este plano</a>
+      </article>
+
+      <article class="plano dest rv d2" id="p-360">
+        <span class="selo">Episódio + redes sociais</span>
+        <div class="tipo">Plano mensal · 4 episódios</div>
+        <h3>ZOÍ 360°</h3>
+        <p class="para">Para publicar toda semana e estar também nas redes sociais.</p>
+        <div class="valor"><span class="rs">R$</span><span class="num">2.297</span><span class="per">/mês</span></div>
+        <div class="sub">4 episódios · 8 cortes por mês</div>
+        <ul class="ck">
+          <li><b>4 gravações por mês</b>, de até 1 hora cada</li>
+          <li><b>Edição completa</b> em todos os episódios, igual ao Ritmo</li>
+          <li><b>Capa de cada episódio</b></li>
+          <li><b>8 cortes verticais legendados por mês</b> (2 por episódio), em 9:16, para Reels, Shorts e TikTok</li>
+        </ul>
+        <p class="obs">Valor por mês, com renovação automática.</p>
+        <a class="btn prim js-whats" data-plano="ZOÍ 360°" href="https://wa.me/5527997065496">Quero o 360°</a>
+        <a class="ag" href="/cliente/agendar/?plano=360">ou agende uma conversa sobre este plano</a>
+      </article>
+
+      <article class="plano rv d3" id="p-signature">
+        <div class="tipo">Corporativo · contrato trimestral</div>
+        <h3>ZOÍ Signature</h3>
+        <p class="para">Para empresas que querem tudo resolvido, da gravação à publicação.</p>
+        <div class="valor"><span class="rs">R$</span><span class="num azul">3.997</span><span class="per">/mês</span></div>
+        <div class="sub">4 episódios · 20 cortes por mês</div>
+        <ul class="ck">
+          <li><b>4 gravações por mês</b>, de até 1 hora cada</li>
+          <li><b>Edição avançada:</b> tudo da edição completa, mais imagens de apoio, elementos gráficos e trilha sonora</li>
+          <li><b>Capa de cada episódio</b></li>
+          <li><b>20 cortes verticais legendados por mês</b> (5 por episódio), em 9:16</li>
+          <li><b>Publicação completa</b> no YouTube e no Spotify</li>
+          <li><b>Atendimento executivo:</b> reunião mensal de cronograma, recepção dos convidados e acompanhamento da pauta no set</li>
+        </ul>
+        <p class="obs">Valor por mês, em contrato de 3 meses.</p>
+        <a class="btn azul js-whats" data-plano="ZOÍ Signature" href="https://wa.me/5527997065496">Quero o Signature</a>
+        <a class="ag" href="/cliente/agendar/?plano=signature">ou agende uma conversa sobre este plano</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section id="comparar" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Lado a lado</p>
+    <h2 class="rv">Compare os planos</h2>
+    <div class="tabela rv">
+      <table>
+        <thead><tr><th>Inclui</th><th>Start</th><th>Ritmo</th><th class="h360">360°</th><th>Signa­ture</th></tr></thead>
+        <tbody>
+          <tr><td>Episódios</td><td>1 avulso</td><td>2 ou 4 por mês</td><td class="c360">4 por mês</td><td>4 por mês</td></tr>
+          <tr><td>Gravação com operação e várias câmeras</td><td class="ok">✓</td><td class="ok">✓</td><td class="c360 ok">✓</td><td class="ok">✓</td></tr>
+          <tr><td>Luz e TV com a sua marca</td><td class="ok">✓</td><td class="ok">✓</td><td class="c360 ok">✓</td><td class="ok">✓</td></tr>
+          <tr><td>Edição completa</td><td>com edição</td><td class="ok">✓</td><td class="c360 ok">✓</td><td>avan­çada</td></tr>
+          <tr><td>Imagens de apoio, grafismos e trilha</td><td class="no">—</td><td class="no">—</td><td class="c360 no">—</td><td class="ok">✓</td></tr>
+          <tr><td>Capa de cada episódio</td><td class="no">—</td><td class="no">—</td><td class="c360 ok">✓</td><td class="ok">✓</td></tr>
+          <tr><td>Cortes verticais legendados</td><td>adicio­nal</td><td>adicio­nal</td><td class="c360"><b>8</b> por mês</td><td><b>20</b> por mês</td></tr>
+          <tr><td>Publicação no YouTube e Spotify</td><td class="no">—</td><td class="no">—</td><td class="c360 no">—</td><td class="ok">✓</td></tr>
+          <tr><td>Reunião mensal e recepção de convidados</td><td class="no">—</td><td class="no">—</td><td class="c360 no">—</td><td class="ok">✓</td></tr>
+          <tr><td>Compromisso</td><td>nenhum</td><td>mensal</td><td class="c360">mensal</td><td>3 meses</td></tr>
+          <tr class="pr"><td>Valor</td><td>R$ 450 ou R$ 597</td><td>R$ 897 ou R$ 1.597</td><td class="c360">R$ 2.297</td><td>R$ 3.997</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="dica rv">Valores dos planos por mês. Cada episódio tem até 1 hora de gravação.</p>
+  </div>
+</section>
+
+<!-- ADICIONAIS -->
+<section id="adicionais" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Adicionais</p>
+    <h2 class="rv">Para completar</h2>
+    <div class="adds">
+      <div class="add rv"><div class="top"><div class="n">Hora extra de estúdio</div><div class="vv">R$ 297<small>/h</small></div></div><p>Quando a gravação passa do tempo contratado.</p></div>
+      <div class="add rv d1"><div class="top"><div class="n">+5 cortes verticais</div><div class="vv">R$ 347</div></div><p>Legendados, em 9:16, para Reels, Shorts e TikTok. Para qualquer plano, inclusive o Start.</p></div>
+      <div class="add rv d2"><div class="top"><div class="n">ZOÍ Impulso</div><div class="vv">R$ 397<small> única</small></div></div><p>Implantação do canal no YouTube e do perfil no Spotify para quem começa do zero. Contratado junto com um plano mensal.</p></div>
+      <div class="add rv d3"><div class="top"><div class="n">Diária de estúdio · 8 h</div><div class="vv">R$ 1.000</div></div><p>Estúdio só seu por 8 horas, para gravar com a sua própria equipe. Não inclui operação, captação nem edição.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="escuro" id="como">
+  <div class="wrap">
+    <p class="eyebrow rv">Como funciona</p>
+    <h2 class="rv">Do primeiro contato ao episódio no ar</h2>
+    <div class="passos">
+      <div class="passo rv"><div><b>Fale com a gente</b><span>Pelo WhatsApp, para escolher o plano certo para você.</span></div></div>
+      <div class="passo rv d1"><div><b>Agende a gravação</b><span>Pelo link da agenda ZOÍ, no dia e horário que preferir.</span></div></div>
+      <div class="passo rv d2"><div><b>Envie a pauta</b><span>Mande a pauta ou o roteiro antes; a equipe acompanha você no set.</span></div></div>
+      <div class="passo rv d3"><div><b>Grave e receba</b><span>No Start só gravação, os arquivos saem na hora. Com edição e nos planos, o episódio chega editado.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section id="duvidas">
+  <div class="wrap">
+    <p class="eyebrow rv">Dúvidas</p>
+    <h2 class="rv">Perguntas frequentes</h2>
+    <div class="rv">
+      <details><summary>E se a gravação passar de 1 hora?</summary><p>Cada episódio considera até 1 hora de gravação. O tempo que passar é cobrado como hora extra de estúdio, a R$ 297 por hora.</p></details>
+      <details><summary>Qual a diferença entre só gravação e com edição?</summary><p>Na só gravação você recebe os arquivos brutos na hora, com vídeo e áudio separados e sem edição, ideal para quem tem editor próprio. Com edição, o episódio chega finalizado: corte dinâmico entre câmeras, cortes, transições, áudio tratado, a sua vinheta, legendas e GC, pronto para publicar.</p></details>
+      <details><summary>Qual a diferença entre o Ritmo e o 360°?</summary><p>Os dois entregam o episódio com edição completa. O Ritmo é só o episódio, com 2 ou 4 por mês. O 360° tem 4 episódios por mês e soma a capa de cada episódio e 8 cortes verticais legendados para as redes sociais.</p></details>
+      <details><summary>Os episódios que eu não usar acumulam?</summary><p>Não. Nos planos mensais, os episódios não utilizados no mês não passam para o mês seguinte.</p></details>
+      <details><summary>Os planos têm renovação automática?</summary><p>Sim. Ritmo e 360° são mensais com renovação automática. O Signature é um contrato trimestral.</p></details>
+      <details><summary>Como faço o pagamento?</summary><p>Por Pix ou boleto.</p></details>
+      <details><summary>Tenho minha própria equipe. Posso só alugar o estúdio?</summary><p>Pode. A diária de estúdio reserva o espaço só para você por 8 horas, por R$ 1.000. Ela não inclui operação, captação nem edição.</p></details>
+      <details><summary>Preciso levar alguma coisa?</summary><p>Envie antes a arte para a TV do estúdio e o material que você quer usar na hora da gravação, junto com a pauta ou o roteiro. O estúdio, as câmeras, os microfones e a operação ficam com a gente.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="final" id="contato">
+  <div class="wrap">
+    <p class="eyebrow rv">Vamos gravar?</p>
+    <h2 class="rv">O estúdio está pronto.<br>Falta a sua voz.</h2>
+    <p class="lead rv">Fale com a gente ou agende direto pela agenda ZOÍ.</p>
+    <div class="botoes rv">
+      <a class="btn prim js-whats" href="https://wa.me/5527997065496"><svg><use href="#wa"/></svg>Falar no WhatsApp</a>
+      <a class="btn cont" href="/cliente/agendar/"><svg><use href="#cal"/></svg>Agendar</a>
+    </div>
+    <div class="info rv">
+      <b>R. da Grécia, 320A, Sala 211</b> · Santa Luíza, Vitória - ES<br>
+      Segunda a sexta, das 9h às 18h<br>
+      <a href="https://instagram.com/estudiozoi">@estudiozoi</a> · <a href="https://estudiozoi.com.br">estudiozoi.com.br</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg viewBox="20 -80 424 300" style="color:#F4F1EA" aria-label="ZOÍ"><use href="#zoi"/></svg>
+    <span>Planos de novembro de 2026 · Vida em movimento.</span>
+  </div>
+</footer>
+
+<div class="fixa" id="fixa">
+  <a class="btn verde js-whats" href="https://wa.me/5527997065496"><svg><use href="#wa"/></svg>WhatsApp</a>
+  <a class="btn azul" href="/cliente/agendar/"><svg><use href="#cal"/></svg>Agendar</a>
+</div>
+
+<script>
+(function(){
+  // WhatsApp: abre o app direto. A mensagem contém "site da ZOÍ" para o atendimento marcar a origem Site.
+  var fone='5527997065496', ua=navigator.userAgent||'';
+  var android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua);
+  function link(msg){
+    var t=encodeURIComponent(msg), web='https://wa.me/'+fone+'?text='+t;
+    if(android) return 'intent://send?phone='+fone+'&text='+t+'#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(web)+';end';
+    if(ios) return 'whatsapp://send?phone='+fone+'&text='+t;
+    return web;
+  }
+  document.querySelectorAll('.js-whats').forEach(function(a){
+    var plano=a.getAttribute('data-plano');
+    var msg = plano ? 'Olá! Vi os planos no site da ZOÍ e tenho interesse no plano '+plano+'.' : 'Olá! Vi os planos no site da ZOÍ.';
+    a.href='https://wa.me/'+fone+'?text='+encodeURIComponent(msg);
+    a.addEventListener('click',function(e){
+      if(android||ios){ e.preventDefault(); var app=link(msg), web=a.href; window.location.href=app; if(ios) setTimeout(function(){ if(!document.hidden) window.location.href=web; },1500); }
+    });
+  });
+
+  // Barra do topo e barra fixa
+  var topo=document.getElementById('topo'), fixa=document.getElementById('fixa'), hero=document.getElementById('inicio'), fim=document.getElementById('contato');
+  function rolar(){
+    var y=window.scrollY, h=hero.offsetHeight;
+    topo.classList.toggle('solida', y>60);
+    var perto=fim.getBoundingClientRect().top < window.innerHeight*0.9;
+    fixa.classList.toggle('on', y>h*0.7 && !perto);
+  }
+  window.addEventListener('scroll',rolar,{passive:true}); rolar();
+
+  // Aparecer ao rolar
+  var io=('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px', threshold:.08}) : null;
+  document.querySelectorAll('.rv').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
