@@ -638,12 +638,14 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       <div class="field full"><span class="flabel">Participantes (convidados, sócios do cliente…). Quem tiver e-mail recebe o convite da Agenda do Google.</span>
         <div data-f="parts" class="stack" style="gap:8px"></div>
         <button type="button" class="linkbtn" data-f="addp" style="align-self:flex-start">+ Adicionar participante</button></div>
+      <div class="field full"><span class="flabel">Equipe na reunião. Quem for marcado recebe o aviso no WhatsApp e o convite na Agenda do Google.</span>
+        <div data-f="equipe" class="row" style="gap:16px;flex-wrap:wrap"></div></div>
       <div class="field full"><label>Observações internas</label><input type="text" data-f="notes"></div>
       <div class="row full"><button class="btn sm" data-f="save">${isNew ? 'Criar' : 'Salvar'}</button>${isNew ? '' : '<button class="btn ghost sm" data-f="close">Fechar</button>'}</div>`;
     const g = k => f.querySelector(`[data-f="${k}"]`);
     g('meet').value = cur.meet_link || ''; g('notes').value = cur.notes || '';
     const key0 = b ? b.id : 'new';
-    S.draftParts = S.draftParts && S.draftParts.key === key0 ? S.draftParts : { key: key0, list: (b ? (S.parts[b.id] || []) : []).map(p => ({ name: p.name, phone: p.phone || '', email: p.email || '' })) };
+    S.draftParts = S.draftParts && S.draftParts.key === key0 ? S.draftParts : { key: key0, list: (b ? (S.parts[b.id] || []) : []).filter(p => p.role !== 'equipe').map(p => ({ name: p.name, phone: p.phone || '', email: p.email || '' })) };
     const plist = S.draftParts.list;
     const renderParts = () => {
       const box = g('parts'); box.innerHTML = '';
@@ -658,6 +660,15 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     };
     g('addp').onclick = () => { plist.push({ name: '', phone: '', email: '' }); renderParts(); };
     renderParts();
+    // equipe na reunião: uma caixinha por pessoa da equipe
+    const eqAntes = (b ? (S.parts[b.id] || []) : []).filter(p => p.role === 'equipe');
+    const eqBox = g('equipe');
+    (S.team || []).forEach(t => {
+      const l = document.createElement('label'); l.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.email = t.email;
+      cb.checked = eqAntes.some(p => (p.email || '').toLowerCase() === (t.email || '').toLowerCase());
+      l.appendChild(cb); l.appendChild(document.createTextNode(t.name)); eqBox.appendChild(l);
+    });
     const syncNc = () => f.querySelectorAll('.nc').forEach(e => e.hidden = !!g('client').value);
     g('client').onchange = syncNc; syncNc();
     g('kind').onchange = () => {
@@ -690,12 +701,20 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       const r = isNew ? await db.from('bookings').insert({ ...v, source: 'equipe' }).select().single() : await db.from('bookings').update(v).eq('id', b.id).select().single();
       if (r.error) return toast('Não salvou: ' + r.error.message);
       const bid = r.data.id, rows = plist.filter(p => p.name.trim().length > 1).map(p => ({ booking_id: bid, name: p.name.trim(), phone: p.phone.trim() || null, email: p.email.trim().toLowerCase() || null }));
-      const old = isNew ? [] : (S.parts[bid] || []);
+      const old = isNew ? [] : (S.parts[bid] || []).filter(p => p.role !== 'equipe');
       const changed = JSON.stringify(old.map(p => [p.name, p.phone || null, p.email || null])) !== JSON.stringify(rows.map(p => [p.name, p.phone, p.email]));
       if (changed) {
-        if (!isNew) await db.from('booking_participants').delete().eq('booking_id', bid);
+        if (!isNew) await db.from('booking_participants').delete().eq('booking_id', bid).neq('role', 'equipe');
         if (rows.length) { const pr = await db.from('booking_participants').insert(rows); if (pr.error) toast('Participantes não salvos: ' + pr.error.message); }
       }
+      // equipe na reunião: entra quem foi marcado agora, sai quem foi desmarcado (quem já estava não é avisado de novo)
+      const marcados = [...g('equipe').querySelectorAll('input:checked')].map(cb => cb.dataset.email.toLowerCase());
+      const eqOld = isNew ? [] : (S.parts[bid] || []).filter(p => p.role === 'equipe');
+      const sair = eqOld.filter(p => !marcados.includes((p.email || '').toLowerCase())).map(p => p.id);
+      const entrar = (S.team || []).filter(t => marcados.includes(t.email.toLowerCase()) && !eqOld.some(p => (p.email || '').toLowerCase() === t.email.toLowerCase()))
+        .map(t => ({ booking_id: bid, name: t.name, email: t.email.toLowerCase(), phone: t.whatsapp || null, role: 'equipe' }));
+      if (sair.length) await db.from('booking_participants').delete().in('id', sair);
+      if (entrar.length) { const er = await db.from('booking_participants').insert(entrar); if (er.error) toast('Equipe não salva: ' + er.error.message); }
       S.draftParts = null; S.editing = null; S.newOpen = false;
       toast(isNew ? (v.exclusiva ? 'Estúdio reservado com exclusividade.' : kind === 'gravacao' ? 'Gravação criada.' : 'Reunião criada.') : 'Atualizada.');
       if (v.day !== ymd(S.day)) S.day = fromYmd(v.day);
