@@ -301,7 +301,8 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
   const C = window.ZOI_CONFIG, $ = id => document.getElementById(id);
   const WD = ['dom','seg','ter','qua','qui','sex','sáb'], WDF = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
   const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  const PLACES = {estudio:'No estúdio', sala:'Presencial, na sala de reunião', online:'Online, por Google Meet'};
+  const PLACES = {estudio:'No estúdio', sala:'Presencial, na sala de reunião', online:'Online, por Google Meet', externo:'Fora do estúdio (agenda externa)', evento:'Evento'};
+  const FORA = p => p === 'externo' || p === 'evento';   // agenda externa e eventos: não ocupam o estúdio, têm endereço próprio
   const STATUS = {pendente:['wait','A confirmar'], confirmada:['ok','Confirmada'], aguardando:['wait','Aguardando materiais'], cancelada:['bad','Cancelada']};
   const PROB = {fechado:'O estúdio está fechado neste dia.', indisponivel:'Esse horário não está liberado na agenda.', fora_do_horario:'Fica fora do horário de funcionamento.',
     ocupado:'Bate com outra reserva ou reunião.', intervalo:'Fica dentro do intervalo de arrumação de outra gravação.', tipo_invalido:'Tipo de reunião inválido.'};
@@ -432,7 +433,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
   // ---------- agenda ----------
   const typeOf = b => S.types.find(t => t.id === b.meeting_type_id);
   const blocks = b => b.kind === 'gravacao' || !!(typeOf(b) || {}).blocks_studio;
-  const clientOf = id => S.clients.find(c => c.id === id) || { name: 'Cliente removido' };
+  const clientOf = id => !id ? { name: 'Compromisso da equipe' } : (S.clients.find(c => c.id === id) || { name: 'Cliente removido' });
 
   async function loadDay(){
     const d = ymd(S.day);
@@ -554,7 +555,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     el.innerHTML = `<div class="bkhead">
         <div><div class="bktime">${hm(b.start_min)}</div><div class="bksub">${showDate ? brDate(b.day) + ' · ' : ''}até ${hm(b.start_min + b.duration_min)}</div></div>
         <div><div class="who"><span class="cn"></span> ${pillStatus(b)}</div>
-          <div class="bksub">${b.kind === 'gravacao' ? (b.exclusiva ? '🔒 Reserva exclusiva do estúdio' : 'Gravação no estúdio') : 'Reunião · ' + esc(t ? t.name : 'tipo removido')}${t ? ' · ' + PLACES[t.place] : ''}${b.source === 'site' ? (b.origem === 'link' ? ' · pelo link enviado' : ' · pedido pelo site') : ''}</div>
+          <div class="bksub">${b.kind === 'gravacao' ? (b.exclusiva ? '🔒 Reserva exclusiva do estúdio' : 'Gravação no estúdio') : t && t.place === 'evento' ? '🎤 Evento' : t && t.place === 'externo' ? '📍 Agenda externa' : 'Reunião · ' + esc(t ? t.name : 'tipo removido')}${t && !FORA(t.place) ? ' · ' + PLACES[t.place] : ''}${b.local ? ' · ' + esc(b.local) : ''}${b.source === 'site' ? (b.origem === 'link' ? ' · pelo link enviado' : ' · pedido pelo site') : ''}</div>
           <div class="bksub resp">${b.kind === 'reuniao' ? (b.responsavel ? 'Responsável: <b>' + esc(nomeResp(b.responsavel)) + '</b>' : 'Sem responsável ainda') : ''}</div>
           <div class="bksub ct"></div>
           <div class="bksub pp"></div>
@@ -624,8 +625,8 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     const f = document.createElement('div'); f.className = 'editor';
     const kindVal = cur.kind === 'gravacao' ? (cur.exclusiva ? 'reserva' : 'gravacao') : cur.meeting_type_id;
     f.innerHTML = `
-      <div class="field"><label>Tipo</label><select data-f="kind"><option value="gravacao" ${kindVal === 'gravacao' ? 'selected' : ''}>Gravação no estúdio</option><option value="reserva" ${kindVal === 'reserva' ? 'selected' : ''}>Reserva do estúdio (exclusiva · dia alugado)</option>${S.types.map(t => `<option value="${t.id}" ${t.id === kindVal ? 'selected' : ''}>Reunião · ${esc(t.name)}</option>`).join('')}</select></div>
-      <div class="field"><label>Cliente</label><select data-f="client"><option value="">Novo cliente…</option>${S.clients.filter(c => !c.archived).map(c => `<option value="${c.id}" ${c.id === cur.client_id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>Tipo</label><select data-f="kind"><option value="gravacao" ${kindVal === 'gravacao' ? 'selected' : ''}>Gravação no estúdio</option><option value="reserva" ${kindVal === 'reserva' ? 'selected' : ''}>Reserva do estúdio (exclusiva · dia alugado)</option>${S.types.map(t => `<option value="${t.id}" ${t.id === kindVal ? 'selected' : ''}>${t.place === 'evento' ? '🎤 ' : t.place === 'externo' ? '📍 ' : 'Reunião · '}${esc(t.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>Cliente</label><select data-f="client"><option value="">Novo cliente…</option><option value="-" ${b && !b.client_id ? 'selected' : ''}>Sem cliente (compromisso da equipe)</option>${S.clients.filter(c => !c.archived).map(c => `<option value="${c.id}" ${c.id === cur.client_id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
       <div class="field nc"><label>Nome do novo cliente</label><input type="text" data-f="ncName"></div>
       <div class="field nc"><label>WhatsApp</label><input type="tel" data-f="ncPhone"></div>
       <div class="field nc"><label>E-mail</label><input type="email" data-f="ncMail"></div>
@@ -635,6 +636,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       <div class="field"><label>Responsável</label><select data-f="resp"><option value="">Equipe (sem responsável)</option>${(S.team || []).map(t => `<option value="${t.email}" ${t.email === (b ? b.responsavel : S.me.email) ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div>
       <div class="field"><label>Situação</label><select data-f="status">${Object.keys(STATUS).map(k => `<option value="${k}" ${k === cur.status ? 'selected' : ''}>${STATUS[k][1]}</option>`).join('')}</select></div>
       <div class="field"><label>Link do Google Meet</label><input type="text" data-f="meet" placeholder="meet.google.com/…"></div>
+      <div class="field full" data-f="localbox" hidden><label>Local / endereço</label><input type="text" data-f="local" maxlength="200" placeholder="Ex.: Clínica Bem-Estar · Av. Reta da Penha, 1000, Vitória"></div>
       <div class="field full"><span class="flabel">Participantes (convidados, sócios do cliente…). Quem tiver e-mail recebe o convite da Agenda do Google.</span>
         <div data-f="parts" class="stack" style="gap:8px"></div>
         <button type="button" class="linkbtn" data-f="addp" style="align-self:flex-start">+ Adicionar participante</button></div>
@@ -643,7 +645,8 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       <div class="field full"><label>Observações internas</label><input type="text" data-f="notes"></div>
       <div class="row full"><button class="btn sm" data-f="save">${isNew ? 'Criar' : 'Salvar'}</button>${isNew ? '' : '<button class="btn ghost sm" data-f="close">Fechar</button>'}</div>`;
     const g = k => f.querySelector(`[data-f="${k}"]`);
-    g('meet').value = cur.meet_link || ''; g('notes').value = cur.notes || '';
+    g('meet').value = cur.meet_link || ''; g('notes').value = cur.notes || ''; g('local').value = cur.local || '';
+    const syncLocal = () => { const t = S.types.find(x => x.id === g('kind').value); g('localbox').hidden = !(t && FORA(t.place)); };
     const key0 = b ? b.id : 'new';
     S.draftParts = S.draftParts && S.draftParts.key === key0 ? S.draftParts : { key: key0, list: (b ? (S.parts[b.id] || []) : []).filter(p => p.role !== 'equipe').map(p => ({ name: p.name, phone: p.phone || '', email: p.email || '' })) };
     const plist = S.draftParts.list;
@@ -673,15 +676,18 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     g('client').onchange = syncNc; syncNc();
     g('kind').onchange = () => {
       if (g('kind').value === 'reserva') { g('start').value = String(9 * 60); g('dur').value = '540'; return; }
-      const t = S.types.find(x => x.id === g('kind').value); if (t) g('dur').value = String(t.duration_min); };
+      const t = S.types.find(x => x.id === g('kind').value); if (t) g('dur').value = String(t.duration_min); syncLocal(); };
+    syncLocal();
     if (!isNew) g('close').onclick = () => { S.editing = null; S.force = null; S.draftParts = null; renderAgenda(); };
     if (S.force && S.force.key === (b ? b.id : 'new')) { const w = document.createElement('p'); w.className = 'warn'; w.textContent = S.force.msg + ' Clique de novo para salvar mesmo assim.'; f.prepend(w); g('save').textContent = isNew ? 'Criar mesmo assim' : 'Salvar mesmo assim'; }
     g('save').onclick = async () => {
       const kind = ['gravacao', 'reserva'].includes(g('kind').value) ? 'gravacao' : 'reuniao', type = kind === 'reuniao' ? g('kind').value : null;
       const v = { kind, meeting_type_id: type, day: g('day').value, start_min: +g('start').value, duration_min: +g('dur').value, status: g('status').value, meet_link: g('meet').value.trim() || null, notes: g('notes').value.trim() || null, exclusiva: g('kind').value === 'reserva', responsavel: kind === 'reuniao' ? (g('resp').value || null) : null };
+      const tSel = S.types.find(x => x.id === type); v.local = tSel && FORA(tSel.place) ? (g('local').value.trim() || null) : null;
       if (!v.day) return toast('Escolha a data.');
       let cid = g('client').value;
-      if (!cid) {
+      if (cid === '-') cid = null;
+      else if (!cid) {
         const nc = { name: g('ncName').value.trim(), phone: g('ncPhone').value.trim() || null, email: g('ncMail').value.trim().toLowerCase() || null, origin: 'Equipe' };
         if (nc.name.length < 2) return toast('Informe o nome do novo cliente.');
         const { data, error } = await db.from('clients').insert(nc).select().single();
@@ -1426,7 +1432,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
         } else {
           const t = typeOf(b);
           el.className = 'sreu' + (b.status === 'pendente' ? ' pend' : '');
-          el.innerHTML = `<b>${hm(b.start_min)}</b> <span class="sgc"></span><span class="srt">${t && t.place === 'online' ? 'online' : 'presencial'}${b.responsavel ? ' · ' + esc(nomeResp(b.responsavel)) : ''}</span>${faseChip(b) || presChip(b)}`;
+          el.innerHTML = `<b>${hm(b.start_min)}</b> <span class="sgc"></span><span class="srt">${t && t.place === 'online' ? 'online' : t && t.place === 'evento' ? 'evento' : t && t.place === 'externo' ? 'externa' : 'presencial'}${b.responsavel ? ' · ' + esc(nomeResp(b.responsavel)) : ''}</span>${faseChip(b) || presChip(b)}`;
           el.querySelector('.sgc').textContent = c.name.split(' ')[0];
         }
         el.onclick = () => b.client_id ? abrirFicha(b.client_id) : (S.day = fromYmd(b.day), document.querySelector('[data-tab="agenda"]').click(), loadDay());
