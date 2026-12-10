@@ -221,7 +221,8 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
           </div>
           <div class="setgroup">
             <h3>Gravações</h3>
-            <div class="field"><label for="cfGap">Intervalo de arrumação entre gravações</label><select id="cfGap"><option value="0">Sem intervalo</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option></select></div>
+            <div class="field"><label for="cfGap">Intervalo de arrumação (quando há gravação)</label><select id="cfGap"><option value="0">Sem intervalo</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option><option value="150">2h30</option><option value="180">3 horas</option></select></div>
+            <div class="field"><label for="cfGapR">Intervalo entre reuniões da mesma pessoa</label><select id="cfGapR"><option value="0">Sem intervalo</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option></select></div>
             <div class="field"><span class="flabel">Durações oferecidas</span><div class="checks" id="cfDurs"></div></div>
             <div class="two">
               <div class="field"><label for="cfStep">Horários começam de</label><select id="cfStep"><option value="60">1 em 1 hora</option><option value="30">30 em 30 min</option></select></div>
@@ -305,7 +306,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
   const FORA = p => p === 'externo' || p === 'evento';   // agenda externa e eventos: não ocupam o estúdio, têm endereço próprio
   const STATUS = {pendente:['wait','A confirmar'], confirmada:['ok','Confirmada'], aguardando:['wait','Aguardando materiais'], cancelada:['bad','Cancelada']};
   const PROB = {fechado:'O estúdio está fechado neste dia.', indisponivel:'Esse horário não está liberado na agenda.', fora_do_horario:'Fica fora do horário de funcionamento.',
-    ocupado:'Bate com outra reserva ou reunião.', intervalo:'Fica dentro do intervalo de arrumação de outra gravação.', tipo_invalido:'Tipo de reunião inválido.'};
+    ocupado:'Bate com outra reserva ou reunião.', intervalo:'Fica dentro do intervalo de outra gravação ou reunião.', tipo_invalido:'Tipo de reunião inválido.'};
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const fromYmd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
@@ -734,7 +735,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     fora_do_horario: ['Fora do horário de funcionamento', v => `${brDia(v.day)}, das ${hm(v.start_min)} às ${hm(v.start_min + v.duration_min)}, fica fora do horário normal do estúdio (${S.settings.open_hour}h às ${S.settings.close_hour}h).`, 'Para dias especiais, como um dia alugado, pode seguir normalmente.'],
     fechado: ['Dia fechado', v => `${brDia(v.day)} está marcado como dia sem atendimento.`, 'Vale para aberturas especiais. O site continua sem oferecer esse dia aos clientes.'],
     ocupado: ['Horário já ocupado', v => `Já existe outra reserva ou reunião entre ${hm(v.start_min)} e ${hm(v.start_min + v.duration_min)} em ${brDia(v.day)}.`, 'Confira a agenda do dia antes de marcar dois compromissos no mesmo horário.'],
-    intervalo: ['Sem tempo de arrumação', v => `Fica dentro do intervalo de arrumação de outra gravação em ${brDia(v.day)}.`, 'A equipe terá menos tempo para preparar o estúdio entre uma gravação e outra.'],
+    intervalo: ['Sem intervalo', v => `Fica dentro do intervalo de outra gravação ou reunião em ${brDia(v.day)}.`, 'Vai ficar sem o respiro entre um compromisso e outro (arrumação do estúdio ou descanso entre reuniões).'],
   };
   const brDia = ymdS => { const d = fromYmd(ymdS), t = `${WDF[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}`; return t.charAt(0).toUpperCase() + t.slice(1); };
   function confirmarHorario(prob, v, isNew){
@@ -1245,7 +1246,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     $('cfOpen').innerHTML = hopt(6, 12, D.s.open_hour); $('cfClose').innerHTML = hopt(14, 23, D.s.close_hour);
     $('cfDays').innerHTML = [1,2,3,4,5,6,0].map(d => `<label><input type="checkbox" value="${d}" ${D.s.days.includes(d) ? 'checked' : ''}>${WD[d]}</label>`).join('');
     $('cfDurs').innerHTML = [30,60,90,120,180,240,300,360].map(m => `<label><input type="checkbox" value="${m}" ${D.s.durations_min.includes(m) ? 'checked' : ''}>${durTxt(m)}</label>`).join('');
-    $('cfGap').value = D.s.gap_min; $('cfStep').value = D.s.step_min; $('cfNotice').value = D.s.notice_hours;
+    $('cfGap').value = D.s.gap_min; $('cfGapR').value = D.s.gap_reuniao_min ?? 60; $('cfStep').value = D.s.step_min; $('cfNotice').value = D.s.notice_hours;
     $('cfAgr').value = String(D.s.agradecimento_min == null ? 60 : D.s.agradecimento_min);
     { const M = D.s.msg_textos || {}; $('cfMsgPedido').value = M.pedido || ''; $('cfMsgConfirmacao').value = M.confirmacao || ''; $('cfMsgLembrete').value = M.lembrete || ''; $('cfMsgFaltaPouco').value = M.falta_pouco || ''; $('cfMsgCancelamento').value = M.cancelamento || ''; }
     { const T = D.s.msg_agradecimento || {}; $('cfTxtGravacao').value = T.gravacao || ''; $('cfTxtOnline').value = T.online || ''; $('cfTxtVisita').value = T.visita || ''; $('cfTxtReserva').value = T.reserva || ''; }
@@ -1303,7 +1304,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
   $('cfSave').onclick = async () => {
     const days = [...$('cfDays').querySelectorAll('input:checked')].map(i => +i.value), durs = [...$('cfDurs').querySelectorAll('input:checked')].map(i => +i.value).sort((a, b) => a - b);
     if (!days.length) return toast('Marque pelo menos um dia.'); if (!durs.length) return toast('Marque pelo menos uma duração.');
-    const s = { open_hour: +$('cfOpen').value, close_hour: +$('cfClose').value, days, durations_min: durs, gap_min: +$('cfGap').value, step_min: +$('cfStep').value,
+    const s = { open_hour: +$('cfOpen').value, close_hour: +$('cfClose').value, days, durations_min: durs, gap_min: +$('cfGap').value, gap_reuniao_min: +$('cfGapR').value, step_min: +$('cfStep').value,
       notice_hours: +$('cfNotice').value,
       agradecimento_min: +$('cfAgr').value,
       msg_textos: { pedido: $('cfMsgPedido').value.trim(), confirmacao: $('cfMsgConfirmacao').value.trim(), lembrete: $('cfMsgLembrete').value.trim(), falta_pouco: $('cfMsgFaltaPouco').value.trim(), cancelamento: $('cfMsgCancelamento').value.trim() },
