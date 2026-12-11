@@ -823,6 +823,13 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     const list = $('dayList'); list.innerHTML = '';
     if (!S.dayBk.length && !(S.google || []).some(g => googleNoDia(g, ymd(S.day)))) list.innerHTML = '<p class="empty">Nada marcado neste dia.</p>';
     S.dayBk.filter(minha).forEach(b => list.appendChild(bkCard(b, false)));
+    const escondidas = S.dayBk.filter(b => !minha(b) && b.status !== 'cancelada').length;
+    if (escondidas) {
+      const n = document.createElement('p'); n.className = 'warn';
+      n.innerHTML = `Mostrando só a sua agenda: ${escondidas === 1 ? '1 horário de outra pessoa está escondido' : escondidas + ' horários de outras pessoas estão escondidos'}. <button type="button" class="linkbtn">Mostrar todas</button>`;
+      n.querySelector('button').onclick = () => { S.filtro = 'todas'; try { localStorage.setItem('zoi-equipe-filtro', 'todas'); } catch (e) {} marcaFiltro(); renderAgenda(); if (typeof renderInicio === 'function' && !$('t-inicio').hidden) renderInicio(); };
+      list.prepend(n);
+    }
     const gdia = (S.google || []).filter(g => googleNoDia(g, ymd(S.day)));
     if (gdia.length) { const h = document.createElement('div'); h.className = 'gdia'; h.innerHTML = '<span class="hint">Da Agenda do Google da ZOÍ</span>'; gdia.forEach(g => h.appendChild(chipGoogle(g))); list.appendChild(h); }
     const nb = $('newBox'); nb.hidden = !S.newOpen; nb.innerHTML = ''; if (S.newOpen) nb.appendChild(editor(null));
