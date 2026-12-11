@@ -46,7 +46,7 @@ a{color:var(--accent)}
   .tabs button{flex-direction:column;gap:3px;font-size:11px;padding:7px 2px}
   .tabs button svg{width:22px;height:22px}
   /* espaço para a barra de abas fixa + a área do gesto do celular + folga para rolar até o fim com conforto */
-  main{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+  main.wrap{padding-bottom:calc(180px + env(safe-area-inset-bottom))}   /* main.wrap: a regra .wrap do site zerava o espaço */
   .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
