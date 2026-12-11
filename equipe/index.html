@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="zoi-versao" content="2026-12-11-1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel da equipe · ZOÍ</title>
@@ -1775,6 +1776,24 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     ab.hidden = false;
     setTimeout(() => ab.classList.add('sai'), 2300);
     setTimeout(() => { ab.hidden = true; }, 3000);
+  })();
+  // ---------- atualização automática (11/12/2026): o app do celular guarda uma cópia; aqui ele confere se há versão nova ----------
+  // Cada publicação troca o <meta name="zoi-versao">. Se a versão do servidor for outra, recarrega (sem atrapalhar quem está editando).
+  (() => {
+    const minha = (document.querySelector('meta[name="zoi-versao"]') || {}).content || '';
+    let aguardando = false;
+    const ocupado = () => S.editing || S.remarcando || S.newOpen || ['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName);
+    const atualiza = () => { if (ocupado()) { aguardando = true; return; } location.replace('/equipe/?v=' + Date.now()); };
+    const confere = async () => {
+      try {
+        const t = await fetch('/equipe/?nv=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '');
+        const v = (t.match(/<meta name="zoi-versao" content="([^"]+)"/) || [])[1];
+        if (v && minha && v !== minha) { toast('Nova versão do painel. Atualizando…'); setTimeout(atualiza, 1200); }
+      } catch (e) {}
+    };
+    confere();
+    setInterval(confere, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (aguardando) atualiza(); else confere(); } });
   })();
   start();
 })();
