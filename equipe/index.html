@@ -567,6 +567,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
           ${(fase(b) || {}).k === 'fin' || (fase(b) || {}).k === 'live' ? '<button class="btn sm verde" data-a="concluir">✓ Concluir</button>' : ''}
           ${(fase(b) || {}).k === 'done' && (S.pres[b.id] || {}).agradecer === false && !(S.pres[b.id] || {}).agradecido_em && (b.client_id && (clientOf(b.client_id).phone || '')) ? '<button class="btn ghost sm" data-a="agradecer">💬 Enviar agradecimento</button>' : ''}
           ${b.kind === 'reuniao' && b.status !== 'cancelada' && b.responsavel !== S.me.email ? '<button class="btn ghost sm" data-a="assumir">Assumir</button>' : ''}
+          ${b.status !== 'cancelada' ? `<button class="btn ${(S.pres[b.id] || {}).resposta === 'remarcar' ? '' : 'ghost '}sm" data-a="remarcar" title="Mudar dia ou horário, vendo só os horários livres">↻ Remarcar</button>` : ''}
           <button class="btn ghost sm" data-a="edit">Editar</button>
           ${b.status !== 'cancelada' ? `<button class="btn danger sm ${S.armed === b.id ? 'arm' : ''}" data-a="cancel">${S.armed === b.id ? 'Confirmar' : (b.status === 'pendente' ? 'Recusar' : 'Cancelar')}</button>`
             : `<button class="btn danger sm ${S.armed === b.id ? 'arm' : ''}" data-a="del">${S.armed === b.id ? 'Confirmar exclusão' : 'Excluir'}</button>`}
@@ -586,6 +587,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     });
     el.querySelectorAll('[data-a]').forEach(btn => btn.onclick = () => act(b, btn.dataset.a));
     if (S.editing === b.id) el.appendChild(editor(b));
+    if (S.remarcando === b.id) el.appendChild(remarcarBox(b));
     return el;
   }
 
@@ -599,7 +601,13 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       if (C.roboUrl) fetch(C.roboUrl, { mode: 'no-cors' }).catch(() => {});
       await loadDay(); if (!$('t-inicio').hidden) await loadInicio(); return;
     }
+    if (a === 'remarcar') {
+      S.remarcando = S.remarcando === b.id ? null : b.id; S.editing = null; S.armed = null;
+      if (!$('t-inicio').hidden) { S.day = fromYmd(b.day); document.querySelector('[data-tab="agenda"]').click(); return loadDay(); }
+      return renderAgenda();
+    }
     if (a === 'edit') {
+      S.remarcando = null;
       S.editing = S.editing === b.id ? null : b.id; S.force = null; S.armed = null; S.draftParts = null;
       if (!$('t-inicio').hidden) { S.day = fromYmd(b.day); document.querySelector('[data-tab="agenda"]').click(); return loadDay(); }
       return renderAgenda();
@@ -620,6 +628,51 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
   async function save(q, msg){ const { error } = await q; if (error) { toast('Não salvou: ' + error.message); return false; } toast(msg); await loadDay(); if (!$('t-inicio').hidden) await loadInicio(); return true; }
 
   function startOpts(sel){ let o = ''; for (let m = 7 * 60; m <= 21 * 60; m += 30) o += `<option value="${m}" ${m === sel ? 'selected' : ''}>${hm(m)}</option>`; return o; }
+
+  // ↻ Remarcar (032): escolhe outro dia e um horário livre; o cliente recebe o novo horário no WhatsApp
+  function remarcarBox(b){
+    const c = clientOf(b.client_id), temFone = (c.phone || '').replace(/\D/g, '').length >= 10;
+    const f = document.createElement('div'); f.className = 'editor';
+    f.innerHTML = `
+      <p class="full" style="margin:0"><b>↻ Remarcar</b> · ${esc(c.name || 'compromisso')} · hoje está em ${brDate(b.day)}, ${hm(b.start_min)} (${durTxt(b.duration_min)})</p>
+      <div class="field"><label>Novo dia</label><input type="date" data-r="day" value="${b.day}" min="${ymd(new Date())}"></div>
+      <div class="field full"><span class="flabel">Horários livres nesse dia (mesma duração)</span><div class="avgrid" data-r="slots"><p class="hint">Procurando…</p></div></div>
+      ${temFone ? '<label class="full" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-r="avisar" checked> Avisar o cliente no WhatsApp com o novo horário</label>' : '<p class="hint full">O cliente não tem WhatsApp no cadastro: avise por outro meio.</p>'}
+      <div class="row full"><button class="btn sm" data-r="save" disabled>Salvar novo horário</button><button class="btn ghost sm" data-r="close">Fechar</button></div>`;
+    const g = k => f.querySelector(`[data-r="${k}"]`);
+    let escolhido = null;
+    const buscar = async () => {
+      const dia = g('day').value, box = g('slots'); escolhido = null; g('save').disabled = true;
+      if (!dia) { box.innerHTML = ''; return; }
+      box.innerHTML = '<p class="hint">Procurando…</p>';
+      const st = S.settings, passo = st.step_min || 60, agora = new Date(), lista = [];
+      for (let m = st.open_hour * 60; m + b.duration_min <= st.close_hour * 60; m += passo) {
+        const d = fromYmd(dia); d.setMinutes(m); if (d > agora && !(dia === b.day && m === b.start_min)) lista.push(m);
+      }
+      const res = await Promise.all(lista.map(m => db.rpc('slot_problem', { p_day: dia, p_start: m, p_dur: b.duration_min, p_kind: b.kind,
+        p_type: b.kind === 'reuniao' ? b.meeting_type_id : null, p_except: b.id, p_check_notice: false, p_resp: b.kind === 'reuniao' ? b.responsavel : null })));
+      const livres = lista.filter((m, i) => !res[i].error && !res[i].data);
+      if (g('day').value !== dia) return;
+      box.innerHTML = livres.length ? '' : '<p class="hint">Nenhum horário livre nesse dia. Tente outro dia ou use "Editar" para marcar mesmo assim.</p>';
+      livres.forEach(m => {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'av';
+        bt.innerHTML = `${hm(m)}<small>até ${hm(m + b.duration_min)}</small>`;
+        bt.onclick = () => { box.querySelectorAll('.av').forEach(x => x.classList.remove('on')); bt.classList.add('on'); escolhido = m; g('save').disabled = false; };
+        box.appendChild(bt);
+      });
+    };
+    g('day').onchange = buscar; buscar();
+    g('close').onclick = () => { S.remarcando = null; renderAgenda(); };
+    g('save').onclick = async () => {
+      if (escolhido === null) return;
+      const avisar = temFone ? g('avisar').checked : false, dia = g('day').value;
+      g('save').disabled = true;
+      const ok = await save(db.from('bookings').update({ day: dia, start_min: escolhido, avisar_remarcacao: avisar }).eq('id', b.id),
+        `Remarcado para ${brDate(dia)}, ${hm(escolhido)}.` + (avisar && b.status === 'confirmada' ? ' O cliente recebe o novo horário no WhatsApp em até 1 minuto.' : ''));
+      if (ok) { S.remarcando = null; S.day = fromYmd(dia); if (C.roboUrl) fetch(C.roboUrl, { mode: 'no-cors' }).catch(() => {}); await loadDay(); }
+    };
+    return f;
+  }
 
   function editor(b){
     const isNew = !b, cur = b || { kind: 'gravacao', meeting_type_id: null, client_id: '', day: ymd(S.day), start_min: S.settings.open_hour * 60, duration_min: S.settings.durations_min[0], status: 'confirmada', meet_link: '', notes: '' };
