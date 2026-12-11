@@ -45,7 +45,9 @@ a{color:var(--accent)}
         display:grid!important;grid-template-columns:repeat(4,1fr);overflow:visible}
   .tabs button{flex-direction:column;gap:3px;font-size:11px;padding:7px 2px}
   .tabs button svg{width:22px;height:22px}
-  main{padding-bottom:110px}
+  /* espaço para a barra de abas fixa + a área do gesto do celular + folga para rolar até o fim com conforto */
+  main{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
 /* números do dia */
