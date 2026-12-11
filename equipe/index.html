@@ -50,6 +50,7 @@
 .av.on{background:var(--accent);border-color:var(--accent);color:#fff}.av.on small{color:#fff;opacity:.85}
 .av.bk2{background:var(--noite);border-color:var(--noite);color:var(--marmore);cursor:default}.av.bk2 small{color:var(--areia)}
 .av:disabled{cursor:default}
+.av.itv{background:transparent;border-style:dashed;color:var(--muted)}
 .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
 .setgroup{display:flex;flex-direction:column;gap:14px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
@@ -222,6 +223,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
           <div class="setgroup">
             <h3>Gravações</h3>
             <div class="field"><label for="cfGap">Intervalo de arrumação (quando há gravação)</label><select id="cfGap"><option value="0">Sem intervalo</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option><option value="150">2h30</option><option value="180">3 horas</option></select></div>
+            <label class="field" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="cfUmaAg"> No site, uma reunião de qualquer pessoa da equipe fecha o horário (com o intervalo)</label>
             <div class="field"><label for="cfGapR">Intervalo entre reuniões da mesma pessoa</label><select id="cfGapR"><option value="0">Sem intervalo</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option></select></div>
             <div class="field"><span class="flabel">Durações oferecidas</span><div class="checks" id="cfDurs"></div></div>
             <div class="two">
@@ -840,11 +842,19 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     $('avSrc').textContent = closed ? `Fechado · ${closed.reason}` : !open ? 'Dia sem funcionamento' : S.override ? 'Ajustado para este dia' : 'Seguindo o padrão da semana';
     const ag = $('avGrid'); ag.innerHTML = '';
     for (let h = s.open_hour; h < s.close_hour; h++) {
-      const occ = live.filter(blocks).find(b => h * 60 < b.start_min + b.duration_min && (h + 1) * 60 > b.start_min);
+      // 033: com "uma agenda só para o site", qualquer reunião da equipe fecha o horário; o intervalo também aparece
+      const umaAg = s.site_uma_agenda !== false;
+      const conta = live.filter(b => blocks(b) || (umaAg && b.kind === 'reuniao'));
+      const ini = h * 60, fim = (h + 1) * 60;
+      const occ = conta.find(b => ini < b.start_min + b.duration_min && fim > b.start_min);
+      const gapDe = b => b.kind === 'gravacao' ? (s.gap_min || 0) : (s.gap_reuniao_min ?? 60);
+      const itv = !occ && conta.find(b => { const g = gapDe(b); return g > 0 && ini < b.start_min + b.duration_min + g && fim + g > b.start_min; });
       const on = hours.includes(h);
-      const bt = document.createElement('button'); bt.className = 'av' + (occ ? ' bk2' : on ? ' on' : '');
-      bt.innerHTML = `${String(h).padStart(2,'0')}:00<small>${occ ? (occ.kind === 'gravacao' ? 'Gravação' : 'Reunião') : on ? 'Liberado' : 'Fechado'}</small>`;
-      bt.disabled = !!occ || !!closed || !open;
+      const quem = b => b.kind === 'reuniao' && b.responsavel ? ' · ' + String(nomeResp(b.responsavel) || '').split(' ')[0] : '';
+      const bt = document.createElement('button'); bt.className = 'av' + (occ ? ' bk2' : itv ? ' itv' : on ? ' on' : '');
+      bt.innerHTML = `${String(h).padStart(2,'0')}:00<small>${occ ? (occ.kind === 'gravacao' ? 'Gravação' : 'Reunião' + quem(occ)) : itv ? 'Intervalo' : on ? 'Liberado' : 'Fechado'}</small>`;
+      if (itv) bt.title = 'Fica no intervalo de ' + (itv.kind === 'gravacao' ? 'arrumação da gravação' : 'descanso entre reuniões') + ': o site não oferece este horário.';
+      bt.disabled = !!occ || !!itv || !!closed || !open;
       bt.onclick = async () => { const cur = [...hours]; const i = cur.indexOf(h); if (i >= 0) cur.splice(i, 1); else { cur.push(h); cur.sort((a, b) => a - b); } await setOverride(cur); };
       ag.appendChild(bt);
     }
@@ -1306,7 +1316,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     $('cfOpen').innerHTML = hopt(6, 12, D.s.open_hour); $('cfClose').innerHTML = hopt(14, 23, D.s.close_hour);
     $('cfDays').innerHTML = [1,2,3,4,5,6,0].map(d => `<label><input type="checkbox" value="${d}" ${D.s.days.includes(d) ? 'checked' : ''}>${WD[d]}</label>`).join('');
     $('cfDurs').innerHTML = [30,60,90,120,180,240,300,360].map(m => `<label><input type="checkbox" value="${m}" ${D.s.durations_min.includes(m) ? 'checked' : ''}>${durTxt(m)}</label>`).join('');
-    $('cfGap').value = D.s.gap_min; $('cfGapR').value = D.s.gap_reuniao_min ?? 60; $('cfStep').value = D.s.step_min; $('cfNotice').value = D.s.notice_hours;
+    $('cfGap').value = D.s.gap_min; $('cfGapR').value = D.s.gap_reuniao_min ?? 60; $('cfUmaAg').checked = D.s.site_uma_agenda !== false; $('cfStep').value = D.s.step_min; $('cfNotice').value = D.s.notice_hours;
     $('cfAgr').value = String(D.s.agradecimento_min == null ? 60 : D.s.agradecimento_min);
     { const M = D.s.msg_textos || {}; $('cfMsgPedido').value = M.pedido || ''; $('cfMsgConfirmacao').value = M.confirmacao || ''; $('cfMsgLembrete').value = M.lembrete || ''; $('cfMsgFaltaPouco').value = M.falta_pouco || ''; $('cfMsgCancelamento').value = M.cancelamento || ''; }
     { const T = D.s.msg_agradecimento || {}; $('cfTxtGravacao').value = T.gravacao || ''; $('cfTxtOnline').value = T.online || ''; $('cfTxtVisita').value = T.visita || ''; $('cfTxtReserva').value = T.reserva || ''; }
@@ -1364,7 +1374,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
   $('cfSave').onclick = async () => {
     const days = [...$('cfDays').querySelectorAll('input:checked')].map(i => +i.value), durs = [...$('cfDurs').querySelectorAll('input:checked')].map(i => +i.value).sort((a, b) => a - b);
     if (!days.length) return toast('Marque pelo menos um dia.'); if (!durs.length) return toast('Marque pelo menos uma duração.');
-    const s = { open_hour: +$('cfOpen').value, close_hour: +$('cfClose').value, days, durations_min: durs, gap_min: +$('cfGap').value, gap_reuniao_min: +$('cfGapR').value, step_min: +$('cfStep').value,
+    const s = { open_hour: +$('cfOpen').value, close_hour: +$('cfClose').value, days, durations_min: durs, gap_min: +$('cfGap').value, gap_reuniao_min: +$('cfGapR').value, site_uma_agenda: $('cfUmaAg').checked, step_min: +$('cfStep').value,
       notice_hours: +$('cfNotice').value,
       agradecimento_min: +$('cfAgr').value,
       msg_textos: { pedido: $('cfMsgPedido').value.trim(), confirmacao: $('cfMsgConfirmacao').value.trim(), lembrete: $('cfMsgLembrete').value.trim(), falta_pouco: $('cfMsgFaltaPouco').value.trim(), cancelamento: $('cfMsgCancelamento').value.trim() },
