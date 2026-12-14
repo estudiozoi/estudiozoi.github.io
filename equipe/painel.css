@@ -347,3 +347,6 @@ details.mais[open] summary::before{transform:rotate(90deg)}
 /* ficha: contexto do atendimento (origem, plano de interesse, última conversa do WhatsApp) */
 .fctx{display:grid;gap:6px;margin:12px 0 4px;padding:10px 12px;border:1px solid rgba(244,241,234,.14);border-radius:12px;background:rgba(31,69,201,.10);font-size:13px}
 .fctx div{display:flex;gap:8px;flex-wrap:wrap}.fctx span{color:var(--muted)}.fctx b{font-weight:500}
+
+/* 14/12/2026: observações internas em várias linhas, com alça para aumentar */
+textarea.obsint{min-height:96px;resize:vertical;font:400 14px/1.5 Inter,sans-serif;white-space:pre-wrap}
