@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="zoi-versao" content="2026-12-16-1">
+<meta name="zoi-versao" content="2026-12-16-3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel da equipe · ZOÍ</title>
@@ -1804,11 +1804,16 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
   }
   const kLinhaServ = (n = '', d = '') => `<div class="stack kserv" style="gap:6px;border-left:3px solid var(--linha);padding-left:10px"><input type="text" data-s="n" placeholder="Serviço (ex.: Automação de atendimento no WhatsApp)" value="${esc(n)}"><textarea data-s="d" placeholder="O que está incluído neste serviço" style="min-height:64px">${esc(d)}</textarea></div>`;
   const kLinhaEtapa = (a = '', b = '') => `<div class="two ketapa"><input type="text" data-e="a" placeholder="Quando (ex.: Semanas 1 e 2)" value="${esc(a)}"><input type="text" data-e="b" placeholder="O que acontece" value="${esc(b)}"></div>`;
+  // modelos prontos do contrato (16/12/2026): escolher no topo do formulário; tudo continua editável
+  const K_MODELOS = {"automacao": {"nome": "Automação de atendimento no WhatsApp", "servicos": [["Automação de atendimento no WhatsApp", "Implantação e gestão de atendimento automático 24 horas no WhatsApp, com assistente de inteligência artificial treinada com as regras e informações da CONTRATANTE; respostas a dúvidas frequentes, apresentação de produtos e serviços e orçamento guiado; passagem do cliente para a equipe com ficha completa (nome, contato, interesse e resumo da conversa); avisos e acompanhamento depois da venda; retomada de orçamentos parados; registro da origem de cada contato (campanha, Instagram, site); painel da equipe; treinamento da equipe. Mensalmente: manutenção, ajustes, novos fluxos e relatório de atendimento."]], "semanas": 6, "min": 3, "dias": 30, "aviso": 30, "etapas": [["Semana 1", "Reunião de início; entrega das informações do negócio (produtos, preços, regras, perguntas frequentes) e dos acessos."], ["Semanas 2 e 3", "Estrutura: número de atendimento, central de atendimento, inteligência artificial e identidade da assistente."], ["Semanas 3 e 4", "Fluxos de atendimento e orçamento, ficha para a equipe e links por origem."], ["Semanas 5 e 6", "Avisos, retomada, painel e testes internos; treinamento da equipe e entrada no ar gradual."]], "cond": "Os custos das plataformas (WhatsApp, inteligência artificial e mensagens) estão incluídos na mensalidade."}, "completo": {"nome": "Pacote completo: automação + Instagram + Meta", "servicos": [["Automação de atendimento no WhatsApp", "Implantação e gestão de atendimento automático 24 horas no WhatsApp, com assistente de inteligência artificial treinada com as regras e informações da CONTRATANTE; respostas a dúvidas frequentes, apresentação de produtos e serviços e orçamento guiado; passagem do cliente para a equipe com ficha completa (nome, contato, interesse e resumo da conversa); avisos e acompanhamento depois da venda; retomada de orçamentos parados; registro da origem de cada contato (campanha, Instagram, site); painel da equipe; treinamento da equipe. Mensalmente: manutenção, ajustes, novos fluxos e relatório de atendimento."], ["Gestão de redes sociais: Instagram com criativos", "Acompanhamento mensal do perfil da CONTRATANTE no Instagram, com orientação do que publicar e reforçar; produção de vídeos, Reels e peças criativas para o perfil e para os anúncios; um dia por mês de gravação e fotos na sede da CONTRATANTE."], ["Gestão de campanhas na Meta", "Criação, publicação, acompanhamento e ajuste das campanhas de tráfego pago no Instagram e no Facebook, com estratégia, públicos, testes e criativos; um link rastreado por anúncio, ligando cada contato à campanha que o trouxe; relatório mensal com custo por conversa, custo por venda e resultados por anúncio. A verba dos anúncios é paga pela CONTRATANTE diretamente à Meta."]], "semanas": 8, "min": 3, "dias": 30, "aviso": 30, "etapas": [["Semana 1", "Reunião de início; entrega das informações do negócio (produtos, preços, regras, perguntas frequentes) e dos acessos."], ["Semanas 2 e 3", "Estrutura: contas, número de atendimento, central de atendimento, inteligência artificial e identidade da assistente."], ["Semanas 3 a 5", "Atendimento e orçamento guiado; ficha para a equipe; links por origem. Instagram: primeiro dia de gravação. Meta: plano de campanhas."], ["Semanas 5 e 6", "Pós-venda, avisos, retomada, painel e testes internos. Primeiros Reels e criativos. Campanhas no ar com verba de teste."], ["Semanas 7 e 8", "Treinamento da equipe e entrada no ar gradual do atendimento. Leitura, ajuste e primeiro relatório das campanhas."]], "cond": "Os custos das plataformas (WhatsApp, inteligência artificial e mensagens) estão incluídos na mensalidade.\nA verba dos anúncios na Meta não está incluída e é paga pela CONTRATANTE diretamente à Meta."}};
+  // planos do estúdio (iguais ao robô / estudiozoi.com.br/planos): valor vem preenchido e pode ser negociado
+  const K_ESTUDIO = {"start-gravacao": {"nome": "ZOÍ Start · só gravação", "valor": 450, "mensal": false, "min": 0, "desc": "1 gravação de até 1 hora. Entrega: arquivos brutos na hora, com vídeo e áudio separados, sem edição.", "diaria": false}, "start-editado": {"nome": "ZOÍ Start · com edição completa", "valor": 597, "mensal": false, "min": 0, "desc": "1 gravação de até 1 hora. Entrega: episódio com edição completa (corte dinâmico entre as câmeras, cortes, transições, áudio tratado, vinheta do cliente, legendas e GC), pronto para publicar.", "diaria": false}, "ritmo-2": {"nome": "ZOÍ Ritmo · quinzenal", "valor": 897, "mensal": true, "min": 0, "desc": "2 gravações por mês, de até 1 hora cada, com edição completa em todos os episódios (corte dinâmico entre as câmeras, cortes, transições, áudio tratado, vinheta do cliente, legendas e GC).", "diaria": false}, "ritmo-4": {"nome": "ZOÍ Ritmo · semanal", "valor": 1597, "mensal": true, "min": 0, "desc": "4 gravações por mês, de até 1 hora cada, com edição completa em todos os episódios (corte dinâmico entre as câmeras, cortes, transições, áudio tratado, vinheta do cliente, legendas e GC).", "diaria": false}, "360": {"nome": "ZOÍ 360°", "valor": 2297, "mensal": true, "min": 0, "desc": "4 gravações por mês, de até 1 hora cada, com edição completa, capa de cada episódio e 8 cortes verticais legendados por mês (9:16).", "diaria": false}, "signature": {"nome": "ZOÍ Signature", "valor": 3997, "mensal": true, "min": 3, "desc": "4 gravações por mês, de até 1 hora cada, com edição avançada (edição completa mais imagens de apoio, elementos gráficos e trilha sonora), capa de cada episódio, 20 cortes verticais legendados por mês (9:16), publicação no YouTube e no Spotify, reunião mensal de cronograma, recepção dos convidados e acompanhamento da pauta no set.", "diaria": false}, "diaria": {"nome": "Diária de estúdio · 8 horas", "valor": 1000, "mensal": false, "min": 0, "desc": "Uso exclusivo do estúdio por 8 horas, no dia agendado, para gravar com a equipe da própria CONTRATANTE. Não inclui operação, captação nem edição.", "diaria": true}};
   $('kNovo').onclick = () => {
     const f = $('kForm'); if (!f.hidden) { f.hidden = true; return; }
     const val = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
     f.innerHTML = `<div class="stack" style="margin-top:14px;border-top:1px solid var(--linha);padding-top:14px">
       <h3>Preparar contrato · projeto sob medida</h3>
+      <div class="field"><label for="kModelo">Começar de um modelo</label><select id="kModelo"><option value="">Em branco</option><optgroup label="Projetos e Conexões">${Object.entries(K_MODELOS).map(([k, m]) => `<option value="${k}">${esc(m.nome)}</option>`).join('')}</optgroup><optgroup label="Estúdio ZOÍ · gravação">${Object.entries(K_ESTUDIO).map(([k, m]) => `<option value="e:${k}">${esc(m.nome)} · ${kReais(m.valor)}${m.mensal ? '/mês' : ''}</option>`).join('')}</optgroup></select><p class="hint" id="kModeloDica">O modelo preenche serviços, etapas e condições. Depois é só pôr cliente, WhatsApp e valores (e ajustar o que precisar).</p></div>
       <div class="two"><div class="field"><label for="kCli">Cliente (nome que aparece no contrato)</label><input type="text" id="kCli" list="kCliLista" placeholder="Ex.: Promocional Fitness"><datalist id="kCliLista">${S.clients.filter(c => !c.archived).map(c => `<option value="${esc(c.company || c.name)}">`).join('')}</datalist></div>
         <div class="field"><label for="kCont">Quem recebe (primeiro nome)</label><input type="text" id="kCont" placeholder="Ex.: Hemerson"></div></div>
       <div class="two"><div class="field"><label for="kTel">WhatsApp do cliente (o mesmo da conversa na Lailla)</label><input type="tel" id="kTel" placeholder="(27) 99999-9999"></div>
@@ -1830,6 +1835,24 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     $('kMaisS').onclick = () => $('kServs').insertAdjacentHTML('beforeend', kLinhaServ());
     $('kMaisE').onclick = () => $('kEtapas').insertAdjacentHTML('beforeend', kLinhaEtapa());
     $('kFechar').onclick = () => { f.hidden = true; };
+    const kSoProjeto = on => ['kDias', 'kAviso', 'kSem', 'kEtapas', 'kCond', 'kProp'].forEach(id => { $(id).closest('.field').hidden = !on; }); $('kMaisS').hidden = !on;
+    $('kModelo').onchange = () => {
+      const v = $('kModelo').value, est = v.startsWith('e:') ? K_ESTUDIO[v.slice(2)] : null, m = K_MODELOS[v];
+      kSoProjeto(!est);
+      $('kModeloDica').textContent = est ? 'Contrato de gravação com as regras do estúdio (agendamento, remarcação, hora extra, entrega). O valor vem da tabela e pode ser negociado; o texto do plano também pode ser ajustado.'
+        : 'O modelo preenche serviços, etapas e condições. Depois é só pôr cliente, WhatsApp e valores (e ajustar o que precisar).';
+      if (est) {
+        $('kServs').innerHTML = kLinhaServ(est.nome, est.desc);
+        const br = est.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+        $('kImp').value = est.mensal ? '' : br; $('kMen').value = est.mensal ? br : ''; $('kMin').value = est.min || 0;
+        return;
+      }
+      if (!m) { $('kServs').innerHTML = kLinhaServ(); $('kEtapas').innerHTML = kLinhaEtapa(); $('kCond').value = ''; $('kSem').value = ''; return; }
+      $('kServs').innerHTML = m.servicos.map(x => kLinhaServ(x[0], x[1])).join('');
+      $('kEtapas').innerHTML = m.etapas.map(x => kLinhaEtapa(x[0], x[1])).join('');
+      $('kCond').value = m.cond || ''; $('kSem').value = m.semanas || '';
+      $('kMin').value = m.min; $('kDias').value = m.dias; $('kAviso').value = m.aviso;
+    };
     $('kCli').onchange = () => { const v = $('kCli').value.trim().toLowerCase(), c = S.clients.find(x => (x.company || x.name || '').toLowerCase() === v);
       if (c) { if (!$('kTel').value && c.phone) $('kTel').value = kTel(c.phone); if (!$('kCont').value) $('kCont').value = (c.name || '').split(' ')[0]; $('kCli').dataset.id = c.id; } else delete $('kCli').dataset.id; };
     $('kSalvar').onclick = async () => {
@@ -1839,13 +1862,16 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       const imp = kNum($('kImp').value), men = kNum($('kMen').value), tel = kFone($('kTel').value), cli = $('kCli').value.trim();
       const falta = [];
       if (cli.length < 2) falta.push('o cliente'); if (!/^55\d{10,11}$/.test(tel)) falta.push('o WhatsApp com DDD'); if (!servicos.length) falta.push('pelo menos um serviço');
+      const mv = $('kModelo').value, estId = mv.startsWith('e:') ? mv.slice(2) : '';
+      if (estId && imp && men) falta.push('só um valor (único ou mensalidade) no contrato de gravação');
       if (!imp && !men) falta.push('um valor (único ou mensalidade)'); if (!$('kVal').value) falta.push('a validade');
       if (falta.length) { er.textContent = 'Falta ' + falta.join(', ') + '.'; return; }
       const dados = { servicos, etapas, implantacao: imp, mensal: men, primeiraMensalidadeDias: Number($('kDias').value) || 30, minimoMeses: men ? Number($('kMin').value) || 0 : 0,
         avisoDias: Number($('kAviso').value) || 30, semanas: Number($('kSem').value) || 0, condicoes: $('kCond').value.trim(), proposta: $('kProp').value.trim() };
+      if (estId) dados.plano = { id: estId, nome: servicos[0][0], desc: servicos[0][1], valor: men || imp, mensal: !!men, minimoMeses: men ? Number($('kMin').value) || 0 : 0, diaria: estId === 'diaria' };
       $('kSalvar').disabled = true;
       const { data, error } = await db.from('contratos').insert({ cliente: cli, contato: $('kCont').value.trim(), telefone: tel, client_id: $('kCli').dataset.id || null,
-        modelo: 'projeto', dados, validade: $('kVal').value }).select().single();
+        modelo: estId ? 'estudio' : 'projeto', dados, validade: $('kVal').value }).select().single();
       $('kSalvar').disabled = false;
       if (error) { er.textContent = 'Não deu para salvar: ' + error.message; return; }
       $('kPronto').innerHTML = `<div class="box" style="border-color:var(--ok);margin-top:6px"><b>Contrato preparado.</b>
