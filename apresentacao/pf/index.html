@@ -55,12 +55,13 @@ p{margin:0;font-size:24px;line-height:1.45;color:var(--texto)}
 .passos .msg{font-size:24px;line-height:1.35;background:#E7E1D4;border-radius:14px;padding:12px 16px;color:var(--noite)}
 
 html,body{margin:0;background:#0A1422;height:100%;overflow:hidden;font-family:Inter,Arial,sans-serif}
-#palco{position:fixed;inset:0;display:grid;place-items:center}
-#deck{width:1920px;height:1080px;position:relative;transform-origin:center;flex:none}
+#palco{position:fixed;inset:0;overflow:hidden}
+#deck{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center}
 #deck>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
 #deck>section.on{display:flex}
 section:not(.on) .fade{animation:none}
-#nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(14,28,47,.82);color:#F4F1EA;border-radius:999px;padding:6px 10px;font-size:14px;z-index:9;backdrop-filter:blur(6px)}
+#nav{position:fixed;right:14px;bottom:14px;opacity:.35;transition:opacity .2s;display:flex;gap:10px;align-items:center;background:rgba(14,28,47,.82);color:#F4F1EA;border-radius:999px;padding:6px 10px;font-size:14px;z-index:9;backdrop-filter:blur(6px)}
+#nav:hover,#nav:focus-within{opacity:1}
 #nav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px}
 #nav button:hover,#nav button:focus-visible{background:rgba(244,241,234,.14)}
 #nav span{min-width:60px;text-align:center}
@@ -322,7 +323,7 @@ section:not(.on) .fade{animation:none}
 </section>
 
 <section id="proximos" class="verde">
-<img src="img/zoi.png" alt="Logo ZOÍ" style="position:absolute;right:96px;top:72px;width:254px;height:180px;object-fit:contain">
+<img src="img/zoi-verde.png" alt="Logo ZOÍ" style="position:absolute;right:96px;top:72px;width:254px;height:180px;object-fit:contain">
 <p class="olho">Próximos passos</p>
 <h2 style="max-width:1300px">Para começar</h2>
 <ol class="lista" style="margin-top:48px;font-size:30px;color:#F4F1EA;max-width:1400px">
@@ -339,7 +340,7 @@ section:not(.on) .fade{animation:none}
 <nav id="nav" aria-label="Navegação dos slides"><button id="ant" aria-label="Slide anterior">‹</button><span id="pos">1 / 16</span><button id="prox" aria-label="Próximo slide">›</button><button id="tela" aria-label="Tela cheia">⛶</button></nav>
 <script>
 const S=[...document.querySelectorAll('#deck>section')],deck=document.getElementById('deck'),pos=document.getElementById('pos');let i=0;
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+k+')';}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='translate(-50%,-50%) scale('+k+')';}
 function ir(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));pos.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
 document.getElementById('ant').onclick=()=>ir(i-1);document.getElementById('prox').onclick=()=>ir(i+1);
 document.getElementById('tela').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
