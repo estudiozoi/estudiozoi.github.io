@@ -66,6 +66,14 @@ section:not(.on) .fade{animation:none}
 #nav button:hover,#nav button:focus-visible{background:rgba(244,241,234,.14)}
 #nav span{min-width:60px;text-align:center}
 @media print{html,body{overflow:visible;height:auto;background:#fff}#palco{position:static;display:block}#deck{transform:none!important;width:auto;height:auto}#deck>section{position:relative;display:flex!important;page-break-after:always}#nav{display:none}@page{size:1920px 1080px;margin:0}}
+.tab{width:100%;border-collapse:collapse;margin-top:40px;font-size:26px}
+.tab th{background:var(--noite);color:var(--marmore);font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:18px 24px}
+.tab td{background:var(--branco);border-bottom:2px solid var(--areia);padding:20px 24px;vertical-align:top;color:var(--noite);line-height:1.35}
+.tab td small{display:block;font-size:21px;color:var(--texto);margin-top:4px}
+.tab .v{text-align:right;white-space:nowrap}
+.tab tr.tot td{background:var(--esmeralda);color:var(--marmore);font-weight:600;border:0}
+.srv{display:inline-block;align-self:flex-start;background:var(--esmeralda);color:var(--marmore);font-size:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;border-radius:6px;margin-bottom:18px}
+.botao{display:inline-block;background:var(--coral-texto);color:#fff;font-size:26px;font-weight:600;padding:20px 36px;border-radius:999px;text-decoration:none}
 </style></head><body>
 <div id="palco"><div id="deck">
 <section id="capa" class="escuro" data-transition="fade">
@@ -387,8 +395,87 @@ section:not(.on) .fade{animation:none}
 <div class="rodape"><span>ZOÍ · Inteligência e Conexões Empresariais</span><span>Raydan Moreira · (27) 99288-2694</span></div>
 </section>
 
+<section id="orcamento">
+<p class="olho">Orçamento · 16/12/2026 · válido até 23/12/2026</p>
+<h2>Três serviços, cada um com o seu valor</h2>
+<table class="tab">
+<tr><th>Serviço</th><th class="v">Implantação</th><th class="v">Mensal</th></tr>
+<tr><td><b>1. Automação de atendimento no WhatsApp</b><small>Assistente 24 h, orçamento com a arte na hora, pós-venda, painel e origem por campanha</small></td><td class="v">R$ 6.400,00</td><td class="v">R$ 1.900,00</td></tr>
+<tr><td><b>2. Gestão de redes sociais: Instagram com criativos</b><small>Acompanhamento do perfil, vídeos, Reels, criativos e um dia por mês na fábrica</small></td><td class="v">—</td><td class="v">R$ 1.500,00</td></tr>
+<tr><td><b>3. Gestão de campanhas na Meta</b><small>Criação, publicação, acompanhamento e ajuste das campanhas, com relatório de vendas por anúncio</small></td><td class="v">—</td><td class="v">R$ 1.500,00</td></tr>
+<tr class="tot"><td>Total</td><td class="v">R$ 6.400,00</td><td class="v">R$ 4.900,00/mês</td></tr>
+</table>
+<p class="sub" style="margin-top:28px">A implantação é paga uma vez, no fechamento. A verba dos anúncios é paga pela Promocional Fitness direto à Meta e não entra nestes valores.</p>
+</section>
+
+<section id="orc-whatsapp" style="padding:96px 128px">
+<span class="srv">Serviço 1 · Implantação R$ 6.400,00 · Mensal R$ 1.900,00</span>
+<h2 style="font-size:52px">Automação de atendimento no WhatsApp</h2>
+<div class="cards c4" style="margin-top:36px;gap:20px">
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Estrutura própria</h3><p style="font-size:20px">Conta Google, central ZOÍ Conecta, IA dedicada, banco de dados e robô, no nome da Promocional Fitness.</p></div>
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Assistente 24 horas</h3><p style="font-size:20px">Atende a qualquer hora, com o jeito da marca, seguindo a tabela e as regras da empresa.</p></div>
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Orçamento com a arte</h3><p style="font-size:20px">Modelo, logo e cores na conversa, e a garrafa pronta com a marca do cliente na hora.</p></div>
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Passagem ao vendedor</h3><p style="font-size:20px">Ficha completa com arte, quantidade, prazo, cidade e origem, para o vendedor só fechar.</p></div>
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Pós-venda</h3><p style="font-size:20px">Etapa do pedido, aviso a cada mudança e casos especiais direto para quem resolve.</p></div>
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Nenhum orçamento esfria</h3><p style="font-size:20px">Retomada de quem sumiu, lembrete para a equipe e campanhas de recompra.</p></div>
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Origem e painel</h3><p style="font-size:20px">Um link por origem e painel da equipe com cada lead, etapa e próximo passo.</p></div>
+<div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Treinamento</h3><p style="font-size:20px">Equipe treinada em cada etapa, sem parar o atendimento de hoje.</p></div>
+</div>
+<div class="cards c2" style="margin-top:20px;gap:20px">
+<div class="card" style="padding:26px;gap:8px;border-top-color:var(--esmeralda)"><h3 style="font-size:25px">Implantação em cerca de 3 semanas</h3><p style="font-size:20px">Semana 1: estrutura e regras · Semanas 2 e 3: atendimento e orçamento · Semana 4: painel e pós-venda.</p></div>
+<div class="card" style="padding:26px;gap:8px;border-top-color:var(--esmeralda)"><h3 style="font-size:25px">Todo mês</h3><p style="font-size:20px">Gestão e manutenção do sistema, mudanças estratégicas (novos fluxos, Lista VIP, Black Friday) e relatório de atendimento.</p></div>
+</div>
+</section>
+
+<section id="orc-redes-meta">
+<div class="cards c2" style="margin-top:0;gap:40px;flex:1">
+<div style="display:flex;flex-direction:column">
+<span class="srv">Serviço 2 · Mensal R$ 1.500,00</span>
+<h2 style="font-size:48px">Gestão de redes sociais: Instagram com criativos</h2>
+<div class="card" style="margin-top:32px;gap:20px">
+<div><h3 style="font-size:26px">Acompanhamento do Instagram</h3><p style="font-size:22px">Leitura mensal do perfil e dos resultados, com o que publicar e o que reforçar.</p></div>
+<div><h3 style="font-size:26px">Vídeos e criativos</h3><p style="font-size:22px">Reels, bastidores da produção e peças para o perfil e para os anúncios.</p></div>
+<div><h3 style="font-size:26px">Um dia por mês na fábrica</h3><p style="font-size:22px">Gravação e fotos que alimentam o conteúdo do mês inteiro.</p></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<span class="srv">Serviço 3 · Mensal R$ 1.500,00</span>
+<h2 style="font-size:48px">Gestão de campanhas na Meta</h2>
+<div class="card" style="margin-top:32px;gap:20px">
+<div><h3 style="font-size:26px">Gestão das campanhas</h3><p style="font-size:22px">A ZOÍ cria, publica, acompanha e ajusta as campanhas no Instagram e no Facebook.</p></div>
+<div><h3 style="font-size:26px">Anúncio ligado à venda</h3><p style="font-size:22px">Cada anúncio leva ao WhatsApp com a sua marcação, e cada pedido fica ligado à campanha.</p></div>
+<div><h3 style="font-size:26px">Relatório mensal</h3><p style="font-size:22px">Custo por conversa e por pedido, vendas por anúncio e o plano do mês seguinte.</p></div>
+</div>
+<p class="sub" style="margin-top:20px;font-size:22px">A verba dos anúncios é paga pela Promocional Fitness direto à Meta.</p>
+</div>
+</div>
+</section>
+
+<section id="orc-condicoes" class="verde">
+<p class="olho">Condições</p>
+<h2>Para fechar</h2>
+<div class="cards c2" style="margin-top:48px">
+<div><h3 style="color:#F4F1EA;font-size:28px;margin-bottom:16px">Condições</h3>
+<ul class="lista" style="color:#F4F1EA">
+<li>Validade: 7 dias (até 23/12/2026).</li>
+<li>Implantação paga no fechamento, por Pix ou boleto.</li>
+<li>Mensalidade por Pix ou boleto, a partir do mês em que o sistema entra no ar.</li>
+<li>Todas as contas e dados no nome da Promocional Fitness.</li>
+</ul></div>
+<div><h3 style="color:#F4F1EA;font-size:28px;margin-bottom:16px">Por conta da Promocional Fitness</h3>
+<ul class="lista" style="color:#F4F1EA">
+<li>Verba dos anúncios, paga direto à Meta.</li>
+<li>Tabela de preços, regras de prazo, frete e pedido mínimo.</li>
+<li>Acesso ao Instagram, à conta de anúncios e ao WhatsApp.</li>
+<li>Um responsável para aprovar regras, mensagens e criativos.</li>
+</ul></div>
+</div>
+<div style="margin-top:44px"><a class="botao" href="https://estudiozoi.com.br/apresentacao/pf/ZOI-Orcamento-Promocional-Fitness.pdf" target="_blank" rel="noopener">Baixar o orçamento em PDF</a></div>
+<div class="rodape"><span>ZOÍ · Inteligência e Conexões Empresariais</span><span>Raydan Moreira · (27) 99288-2694</span></div>
+</section>
+
 </div></div>
-<nav id="nav" aria-label="Navegação dos slides"><button id="ant" aria-label="Slide anterior">‹</button><span id="pos">1 / 19</span><button id="prox" aria-label="Próximo slide">›</button><button id="tela" aria-label="Tela cheia">⛶</button></nav>
+<nav id="nav" aria-label="Navegação dos slides"><button id="ant" aria-label="Slide anterior">‹</button><span id="pos">1 / 23</span><button id="prox" aria-label="Próximo slide">›</button><button id="tela" aria-label="Tela cheia">⛶</button></nav>
 <script>
 const S=[...document.querySelectorAll('#deck>section')],deck=document.getElementById('deck'),pos=document.getElementById('pos');let i=0;
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='translate(-50%,-50%) scale('+k+')';}
@@ -397,6 +484,6 @@ document.getElementById('ant').onclick=()=>ir(i-1);document.getElementById('prox
 document.getElementById('tela').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();ir(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key))ir(i-1);else if(e.key==='Home')ir(0);else if(e.key==='End')ir(S.length-1)});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)ir(i+(dx<0?1:-1));x0=null});
-document.getElementById('palco').addEventListener('click',e=>{if(e.clientX>innerWidth*0.6)ir(i+1);else if(e.clientX<innerWidth*0.4)ir(i-1)});
+document.getElementById('palco').addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.clientX>innerWidth*0.6)ir(i+1);else if(e.clientX<innerWidth*0.4)ir(i-1)});
 addEventListener('resize',fit);fit();ir((parseInt(location.hash.slice(1))||1)-1);
 </script></body></html>
