@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Proposta · Promocional Fitness · ZOÍ</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0E1C2F;--marmore:#F4F1EA;--areia:#DED8CC;--coral:#FF4D2E;--coral-texto:#BA3318;--esmeralda:#0D3B30;--texto:#46505E;--texto-claro:#C9D2DC;--branco:#FBFAF6}
+section{padding:128px;background:var(--marmore);color:var(--noite);font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column;box-sizing:border-box}
+section.escuro{background:var(--noite);color:var(--marmore)}
+section.verde{background:var(--esmeralda);color:var(--marmore)}
+h1,h2,h3{font-family:'Noto Serif Display',Georgia,serif;font-weight:400;margin:0}
+h1{font-size:96px;line-height:1.05;font-weight:300}
+h2{font-size:60px;line-height:1.1}
+h3{font-size:30px;line-height:1.2;font-family:'Inter',Arial,sans-serif;font-weight:600}
+p{margin:0;font-size:24px;line-height:1.45;color:var(--texto)}
+.escuro p,.verde p{color:var(--texto-claro)}
+.olho{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-texto);margin-bottom:24px}
+.escuro .olho,.verde .olho{color:var(--coral)}
+.lead{font-size:30px;line-height:1.4;color:var(--texto);max-width:1300px;margin-top:28px}
+.escuro .lead,.verde .lead{color:var(--texto-claro)}
+.cards{display:grid;gap:28px;margin-top:56px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:1fr 1fr 1fr 1fr}
+.card{background:var(--branco);border-radius:20px;padding:36px 36px 40px;display:flex;flex-direction:column;gap:14px;border-top:4px solid var(--noite)}
+.escuro .card{background:#16283F;border-top-color:var(--coral)}
+.escuro .card h3{color:var(--marmore)}
+.card .num{font-family:'Noto Serif Display',Georgia,serif;font-size:60px;line-height:1;color:var(--noite)}
+.escuro .card .num{color:var(--marmore)}
+.card .tag{font-size:24px;font-weight:600;color:var(--coral-texto)}
+.linha{display:flex;gap:28px;align-items:flex-start}
+.rodape{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;font-size:24px;color:#7A8290}
+.escuro .rodape,.verde .rodape{color:#8E9BAA}
+.lista{margin:0;padding:0 0 0 28px;font-size:26px;line-height:1.5;color:var(--texto)}
+.lista li{margin-bottom:10px}
+.escuro .lista{color:var(--texto-claro)}
+.preco{font-family:'Noto Serif Display',Georgia,serif;font-size:96px;font-weight:300;line-height:1;color:var(--noite)}
+.escuro .preco{color:var(--marmore)}
+.sub{font-size:24px;color:var(--texto)}
+.escuro .sub{color:var(--texto-claro)}
+.fade{animation:sobe .7s ease-out both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:36px;flex:1}
+.tel{background:#E7E1D4;border-radius:28px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.tel .passo{font-size:24px;font-weight:600;color:var(--noite);margin-bottom:4px}
+.bolha{font-size:24px;line-height:1.35;padding:12px 18px;border-radius:18px;max-width:86%;color:var(--noite);background:var(--branco)}
+.bolha.eu{align-self:flex-end;background:var(--noite);color:var(--marmore)}
+.bolha img{display:block;border-radius:10px}
+.selo{display:inline-block;font-size:24px;font-weight:600;padding:6px 16px;border-radius:999px;background:var(--noite);color:var(--marmore)}
+.selo.futuro{background:var(--areia);color:var(--noite)}
+.passos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:40px}
+.passos .card{border-top:4px solid var(--coral)}
+.passos .msg{font-size:24px;line-height:1.35;background:#E7E1D4;border-radius:14px;padding:12px 16px;color:var(--noite)}
+
+html,body{margin:0;background:#0A1422;height:100%;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#palco{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center;flex:none}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#deck>section.on{display:flex}
+section:not(.on) .fade{animation:none}
+#nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(14,28,47,.82);color:#F4F1EA;border-radius:999px;padding:6px 10px;font-size:14px;z-index:9;backdrop-filter:blur(6px)}
+#nav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+#nav button:hover,#nav button:focus-visible{background:rgba(244,241,234,.14)}
+#nav span{min-width:60px;text-align:center}
+@media print{html,body{overflow:visible;height:auto;background:#fff}#palco{position:static;display:block}#deck{transform:none!important;width:auto;height:auto}#deck>section{position:relative;display:flex!important;page-break-after:always}#nav{display:none}@page{size:1920px 1080px;margin:0}}
+</style></head><body>
+<div id="palco"><div id="deck">
+<section id="capa" class="escuro" data-transition="fade">
+<img src="img/zoi.png" alt="Logo ZOÍ" style="position:absolute;right:96px;top:72px;width:254px;height:180px;object-fit:contain">
+<div style="margin-top:auto">
+<p class="olho fade">Proposta · Promocional Fitness</p>
+<h1 class="fade d1" style="max-width:1400px">Todo lead atendido na hora, do primeiro “oi” ao pedido entregue</h1>
+<p class="lead fade d2">Atendimento inteligente no WhatsApp, orçamento com a arte pronta na conversa e conteúdo que faz as campanhas renderem mais.</p>
+</div>
+<div class="rodape"><span>ZOÍ · Inteligência e Conexões Empresariais</span><span>Vitória · ES · dezembro de 2026</span></div>
+</section>
+
+<section id="ponto">
+<p class="olho">Ponto de partida</p>
+<h2 style="max-width:1400px">Uma marca forte, que vende 100% pelo WhatsApp</h2>
+<div class="cards c3">
+<div class="card fade"><span class="num">54,5 mil</span><h3>seguidores no Instagram</h3><p>Mais de 1.500 posts e campanhas fortes, como a Lista VIP da Black Friday.</p></div>
+<div class="card fade d1"><span class="num">100%</span><h3>das vendas por orçamento</h3><p>Modelo, quantidade, cores de copo, tampa e sobretampa, logo, prazo e frete: tudo passa pela conversa.</p></div>
+<div class="card fade d2"><span class="num">24 h</span><h3>de anúncios rodando</h3><p>O tráfego pago traz gente a qualquer hora, inclusive à noite e no fim de semana.</p></div>
+</div>
+<p class="lead" style="margin-top:48px">O desafio: responder rápido, com o mesmo cuidado, a cada pessoa que chega, e não deixar nenhum orçamento esfriar.</p>
+</section>
+
+<section id="visao" class="verde" data-transition="fade">
+<p class="olho">O que vamos construir</p>
+<h1 class="fade" style="max-width:1500px;margin-top:auto">Um fluxo único de atendimento, onde todo lead e todo cliente é recebido, entendido e levado à pessoa certa</h1>
+<p class="lead fade d1" style="margin-bottom:auto">Seja para comprar, acompanhar um pedido ou tirar uma dúvida: comercial e atendimento ao cliente no mesmo lugar, 24 horas, com o jeito da Promocional Fitness.</p>
+</section>
+
+<section id="fluxo" style="padding:96px 128px 96px">
+<p class="olho" style="margin-bottom:12px">Fluxograma do atendimento</p>
+<h2 style="font-size:48px">De onde a pessoa vier, ela entra no mesmo caminho</h2>
+<svg aria-label="Fluxograma: anúncios, Instagram, site e recompra chegam ao WhatsApp ZOÍ Conecta, onde a assistente identifica quem é e encaminha para comercial (orçamento com arte e ficha para o vendedor), pedido em andamento (status e avisos) ou dúvidas (resposta ou pessoa certa). Por baixo, painel da equipe, retomada, origem por campanha e memória das conversas." viewBox="0 0 1664 700" width="1664" height="700" style="margin-top:28px" font-family="Inter, Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0E1C2F"/></marker></defs>
+<text x="0" y="22" font-size="20" font-weight="600" fill="#BA3318" letter-spacing="2">ENTRADAS</text>
+<g font-size="23" fill="#0E1C2F">
+<rect x="0" y="44" width="300" height="84" rx="14" fill="#FBFAF6" stroke="#DED8CC" stroke-width="2"/><text x="24" y="94">Anúncios (tráfego)</text>
+<rect x="0" y="148" width="300" height="84" rx="14" fill="#FBFAF6" stroke="#DED8CC" stroke-width="2"/><text x="24" y="198">Instagram (bio, direct)</text>
+<rect x="0" y="252" width="300" height="84" rx="14" fill="#FBFAF6" stroke="#DED8CC" stroke-width="2"/><text x="24" y="302">Site e “Minha lista”</text>
+<rect x="0" y="356" width="300" height="84" rx="14" fill="#FBFAF6" stroke="#DED8CC" stroke-width="2"/><text x="24" y="406">Recompra e indicação</text>
+</g>
+<g stroke="#0E1C2F" stroke-width="2.5" fill="none" marker-end="url(#ponta)">
+<path d="M300 86 C340 86 340 240 376 240"/><path d="M300 190 C340 190 340 240 376 240"/><path d="M300 294 C340 294 340 240 376 240"/><path d="M300 398 C340 398 340 240 376 240"/>
+</g>
+<rect x="380" y="110" width="330" height="260" rx="20" fill="#0E1C2F"/>
+<text x="404" y="160" font-size="20" font-weight="600" fill="#FF4D2E" letter-spacing="2">ZOÍ CONECTA</text>
+<text x="404" y="200" font-size="27" font-weight="600" fill="#F4F1EA">WhatsApp 24 h</text>
+<text x="404" y="246" font-size="21" fill="#C9D2DC">A assistente reconhece</text>
+<text x="404" y="276" font-size="21" fill="#C9D2DC">quem é: lead novo, cliente,</text>
+<text x="404" y="306" font-size="21" fill="#C9D2DC">pedido em andamento</text>
+<text x="404" y="336" font-size="21" fill="#C9D2DC">e de onde veio.</text>
+<g stroke="#0E1C2F" stroke-width="2.5" fill="none" marker-end="url(#ponta)">
+<path d="M710 200 C750 200 750 86 786 86"/><path d="M710 240 L786 240"/><path d="M710 280 C750 280 750 394 786 394"/>
+</g>
+<text x="790" y="22" font-size="20" font-weight="600" fill="#BA3318" letter-spacing="2">O QUE A PESSOA QUER</text>
+<g font-size="24" font-weight="600" fill="#0E1C2F">
+<rect x="790" y="44" width="280" height="84" rx="14" fill="#DED8CC"/><text x="814" y="94">Quero comprar</text>
+<rect x="790" y="198" width="280" height="84" rx="14" fill="#DED8CC"/><text x="814" y="248">Meu pedido</text>
+<rect x="790" y="352" width="280" height="84" rx="14" fill="#DED8CC"/><text x="814" y="402">Dúvida ou outro</text>
+</g>
+<g stroke="#0E1C2F" stroke-width="2.5" fill="none" marker-end="url(#ponta)"><path d="M1070 86 L1146 86"/><path d="M1070 240 L1146 240"/><path d="M1070 394 L1146 394"/></g>
+<text x="1150" y="22" font-size="20" font-weight="600" fill="#BA3318" letter-spacing="2">RESULTADO</text>
+<g font-size="21" fill="#46505E">
+<rect x="1150" y="34" width="514" height="112" rx="14" fill="#FBFAF6" stroke="#0E1C2F" stroke-width="2"/>
+<text x="1174" y="72" font-weight="600" fill="#0E1C2F" font-size="23">Comercial</text><text x="1174" y="102">Orçamento guiado + arte pronta na hora;</text><text x="1174" y="130">ficha completa para o vendedor fechar.</text>
+<rect x="1150" y="186" width="514" height="112" rx="14" fill="#FBFAF6" stroke="#0E1C2F" stroke-width="2"/>
+<text x="1174" y="224" font-weight="600" fill="#0E1C2F" font-size="23">Atendimento ao cliente</text><text x="1174" y="254">Status, prazo e arte aprovada;</text><text x="1174" y="282">aviso automático a cada etapa.</text>
+<rect x="1150" y="338" width="514" height="112" rx="14" fill="#FBFAF6" stroke="#0E1C2F" stroke-width="2"/>
+<text x="1174" y="376" font-weight="600" fill="#0E1C2F" font-size="23">Dúvidas</text><text x="1174" y="406">Resposta na hora ou passagem para a</text><text x="1174" y="434">pessoa certa, com todo o histórico.</text>
+</g>
+<path d="M545 370 L545 500" stroke="#0E1C2F" stroke-width="2.5" stroke-dasharray="6 6" fill="none" marker-end="url(#ponta)"/>
+<rect x="0" y="508" width="1664" height="150" rx="20" fill="#0D3B30"/>
+<text x="32" y="556" font-size="20" font-weight="600" fill="#FF4D2E" letter-spacing="2">POR TRÁS, O TEMPO TODO</text>
+<g font-size="22" fill="#F4F1EA">
+<text x="32" y="604">● Painel da equipe com cada lead e etapa</text>
+<text x="32" y="638">● Retomada de quem pediu orçamento e sumiu</text>
+<text x="850" y="604">● Origem por campanha: qual anúncio vende</text>
+<text x="850" y="638">● Memória das conversas e avisos para a equipe</text>
+</g>
+</svg>
+</section>
+
+<section id="comercial">
+<p class="olho">Comercial</p>
+<div class="linha" style="gap:72px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column">
+<h2>O orçamento vira uma conversa guiada, com a arte pronta na hora</h2>
+<ol class="lista" style="margin-top:40px">
+<li>A pessoa escolhe o modelo pela foto.</li>
+<li>Manda a logo como foto, ali mesmo.</li>
+<li>Escolhe a cor do copo, da tampa e da sobretampa.</li>
+<li>Recebe na hora a garrafa com a marca dela.</li>
+<li>Informa quantidade, prazo e cidade para o frete.</li>
+<li>O vendedor recebe a ficha completa, com a arte, e fecha.</li>
+</ol>
+<p style="margin-top:auto">A assistente nunca inventa preço ou prazo: segue a tabela e as regras da Promocional Fitness.</p>
+</div>
+<img src="img/garrafa-vermelha.jpg" alt="Coqueteleira Prime gerada na demonstração, com copo vermelho, tampa preta e sobretampa amarela, com a logo aplicada" style="width:520px;height:684px;object-fit:cover;border-radius:24px">
+</div>
+</section>
+
+<section id="exemplo1">
+<p class="olho" style="margin-bottom:12px">Exemplo real · parte 1 de 3</p>
+<div class="linha" style="justify-content:space-between;align-items:center">
+<h2 style="font-size:48px">Um pedido do começo ao fim: a escolha</h2>
+<span class="selo">Já funciona: teste de 16/12</span>
+</div>
+<div class="tels">
+<div class="tel fade">
+<p class="passo">1 · O modelo</p>
+<p class="bolha eu">Oi! Quero coqueteleiras com a logo do meu time ⚽</p>
+<p class="bolha">Olá! 👋 Aqui você vê na hora como fica a coqueteleira com a sua marca.</p>
+<div class="bolha"><img src="img/cartela-modelos.jpg" alt="Cartela com os três modelos: Monster 1L, Prime 600ml e Power Pack 500ml" style="width:220px;height:220px;object-fit:cover"></div>
+<p class="bolha">Qual modelo? Responda só com o número.</p>
+<p class="bolha eu">1</p>
+</div>
+<div class="tel fade d1">
+<p class="passo">2 · A logo</p>
+<p class="bolha">Boa escolha 👍 Agora me manda a sua logo como foto 📸</p>
+<div class="bolha eu"><img src="img/logo-cliente.jpg" alt="Escudo do time Bola Sabida FC enviado como foto" style="width:150px;height:147px;object-fit:contain"></div>
+<p class="bolha">Recebi ✅ Agora as cores, uma peça de cada vez.</p>
+<div class="bolha"><img src="img/cartela-cores.jpg" alt="Cartela com as 17 cores numeradas" style="width:160px;height:207px;object-fit:cover"></div>
+</div>
+<div class="tel fade d2">
+<p class="passo">3 · As cores</p>
+<p class="bolha">Cor do copo?</p>
+<p class="bolha eu">8</p>
+<p class="bolha">Cor da tampa?</p>
+<p class="bolha eu">4</p>
+<p class="bolha">Cor da sobretampa?</p>
+<p class="bolha eu">8</p>
+<p class="bolha">⏳ Anotado! Estou montando a sua coqueteleira…</p>
+</div>
+</div>
+</section>
+
+<section id="exemplo2">
+<p class="olho" style="margin-bottom:12px">Exemplo real · parte 2 de 3</p>
+<h2 style="font-size:48px">Segundos depois, a garrafa com a marca dele</h2>
+<div class="linha" style="gap:56px;margin-top:36px;flex:1">
+<img src="img/garrafa-teste.jpg" alt="Coqueteleira Monster 1L com copo branco natural, tampa azul BB e sobretampa branca, com o escudo do Bola Sabida FC aplicado" style="width:500px;height:658px;object-fit:contain;background:#FBFAF6;border-radius:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<div class="linha" style="gap:12px"><span class="selo">Já funciona</span></div>
+<p class="bolha" style="max-width:100%">Ficaria assim 👇 <b>Monster 1L</b> · copo Branco Natural, tampa Azul BB e sobretampa Branco Natural.</p>
+<div class="linha" style="gap:12px;margin-top:18px"><span class="selo futuro">Na implantação</span></div>
+<p class="bolha">Quantas unidades você precisa?</p>
+<p class="bolha eu">200</p>
+<p class="bolha">Para quando, e qual a cidade da entrega?</p>
+<p class="bolha eu">Até 20 de janeiro, Vitória - ES</p>
+<p class="bolha">Perfeito! Já passei tudo para o nosso comercial, que te manda o orçamento em instantes 🤝</p>
+</div>
+</div>
+</section>
+
+<section id="exemplo3">
+<p class="olho" style="margin-bottom:12px">Exemplo real · parte 3 de 3</p>
+<div class="linha" style="justify-content:space-between;align-items:center">
+<h2 style="font-size:48px">Do orçamento à entrega, ninguém fica sem notícia</h2>
+<span class="selo futuro">Na implantação</span>
+</div>
+<div class="passos">
+<div class="card fade"><span class="tag">1 · Ficha para o vendedor</span><p class="msg">🛒 Novo orçamento: Bola Sabida FC · Monster 1L · 200 un. · copo Branco, tampa Azul BB · até 20/01 · Vitória · veio do anúncio de Black Friday</p></div>
+<div class="card fade d1"><span class="tag">2 · Orçamento e retomada</span><p class="msg">Oi! Conseguiu ver o orçamento? Se quiser, ajusto a quantidade ou as cores 😊</p><p>Sai sozinho no dia seguinte, se a pessoa não respondeu.</p></div>
+<div class="card fade d2"><span class="tag">3 · Arte aprovada</span><p class="msg">✅ Arte aprovada! O seu pedido entrou na fila de produção.</p></div>
+<div class="card fade d2"><span class="tag">4 · Em produção</span><p class="msg">🏭 As suas coqueteleiras estão sendo produzidas. Previsão de envio: [data].</p></div>
+<div class="card fade d3"><span class="tag">5 · Enviado</span><p class="msg">📦 Pedido enviado! Código de rastreio: [código].</p></div>
+<div class="card fade d4"><span class="tag">6 · Pós-venda e recompra</span><p class="msg">Chegou tudo certo? 😊</p><p>Meses depois: convite para a Lista VIP e para repor o estoque.</p></div>
+</div>
+</section>
+
+<section id="posvenda">
+<p class="olho">Atendimento ao cliente</p>
+<h2 style="max-width:1400px">Quem já comprou também é atendido com o mesmo cuidado</h2>
+<div class="cards c3">
+<div class="card fade"><h3>Pedido em andamento</h3><p>A assistente reconhece o cliente e informa a etapa: arte aprovada, em produção, enviado.</p></div>
+<div class="card fade d1"><h3>Avisos automáticos</h3><p>Mensagem a cada mudança de etapa, sem ninguém da equipe precisar lembrar.</p></div>
+<div class="card fade d2"><h3>A pessoa certa</h3><p>Reclamação, troca ou caso especial vai direto para quem resolve, com o histórico da conversa.</p></div>
+</div>
+<div class="cards c2" style="margin-top:28px">
+<div class="card fade d3"><h3>Dúvidas frequentes</h3><p>Prazo, frete, pedido mínimo, formas de pagamento e tipos de arquivo respondidos na hora, a qualquer hora.</p></div>
+<div class="card fade d4"><h3>Recompra e campanhas</h3><p>Lista VIP, Black Friday e lembrete para quem comprou há meses, sempre com a origem registrada.</p></div>
+</div>
+</section>
+
+<section id="acompanha" class="escuro">
+<p class="olho">Nenhum orçamento esfria</p>
+<h2 style="max-width:1400px">A equipe enxerga tudo, e o sistema cobra o que ficou parado</h2>
+<div class="cards c4">
+<div class="card fade"><h3>Painel da equipe</h3><p>Cada lead e cliente com etapa, arte, conversa resumida e próximo passo.</p></div>
+<div class="card fade d1"><h3>Retomada</h3><p>Quem pediu orçamento e sumiu recebe um contato no dia seguinte e alguns dias depois.</p></div>
+<div class="card fade d2"><h3>Origem por campanha</h3><p>Cada anúncio leva uma mensagem própria: dá para saber qual campanha traz venda.</p></div>
+<div class="card fade d3"><h3>Vigia</h3><p>Cliente esperando resposta da equipe? O responsável recebe um lembrete no WhatsApp.</p></div>
+</div>
+<p class="lead" style="margin-top:56px">Tudo isso já roda na operação da própria ZOÍ: o que vamos implantar foi testado no dia a dia.</p>
+</section>
+
+<section id="conteudo">
+<p class="olho">Instagram e conteúdo</p>
+<h2 style="max-width:1450px">Conteúdo da fábrica para as campanhas renderem mais</h2>
+<div class="cards c2">
+<div class="card fade"><h3>Acompanhamento do Instagram</h3><p>Leitura mensal do perfil e dos resultados, com o que publicar e o que reforçar, junto do que a equipe já faz.</p></div>
+<div class="card fade d1"><h3>Vídeos e criativos</h3><p>Reels, bastidores da produção e peças para anúncios, criados quando for preciso.</p></div>
+<div class="card fade d2"><h3>Um dia por mês na fábrica</h3><p>Ida à Promocional Fitness para gravar e fotografar material que sirva o mês inteiro.</p></div>
+<div class="card fade d3"><h3>Estratégia para o tráfego</h3><p>Criativos e mensagens pensados para performar melhor. A gestão do tráfego pago continua com a Promocional Fitness.</p></div>
+</div>
+<p class="lead" style="margin-top:44px">Anúncio, conteúdo e atendimento falando a mesma língua: cada campanha chega a um WhatsApp pronto para vender.</p>
+</section>
+
+<section id="estrutura">
+<p class="olho">O que será usado</p>
+<h2>Estrutura própria, no nome da Promocional Fitness</h2>
+<div class="cards c3" style="margin-top:48px">
+<div class="card"><span class="tag">01</span><h3>Conta Google exclusiva</h3><p>Base de todos os cadastros, agenda, arquivos e artes.</p></div>
+<div class="card"><span class="tag">02</span><h3>ZOÍ Conecta</h3><p>Central de atendimento no WhatsApp, com fluxos e assistente 24 h.</p></div>
+<div class="card"><span class="tag">03</span><h3>Inteligência artificial dedicada</h3><p>Conta de IA só da Promocional Fitness, treinada com o jeito da marca.</p></div>
+<div class="card"><span class="tag">04</span><h3>Banco de dados em nuvem</h3><p>Leads, clientes, pedidos e conversas guardados com segurança.</p></div>
+<div class="card"><span class="tag">05</span><h3>Robô de automação</h3><p>Gera a arte, envia orçamentos, avisos e retomadas.</p></div>
+<div class="card"><span class="tag">06</span><h3>Painel da equipe</h3><p>Acesso pelo celular e pelo computador, com cada etapa do lead.</p></div>
+</div>
+</section>
+
+<section id="etapas">
+<p class="olho">Etapas</p>
+<h2>Do fechamento ao sistema rodando</h2>
+<div class="cards c4" style="margin-top:56px">
+<div class="card fade"><span class="tag">Semana 1</span><h3>Estrutura</h3><p>Contas, cadastros, número do WhatsApp, identidade da assistente e regras de preço e prazo.</p></div>
+<div class="card fade d1"><span class="tag">Semanas 2 e 3</span><h3>Atendimento e orçamento</h3><p>Assistente 24 h, orçamento guiado com a arte na hora, passagem para o vendedor e origem por campanha.</p></div>
+<div class="card fade d2"><span class="tag">Semana 4</span><h3>Painel e pós-venda</h3><p>Painel da equipe, etapas do pedido, avisos automáticos e retomada de quem sumiu.</p></div>
+<div class="card fade d3"><span class="tag">Todo mês</span><h3>Conteúdo e gestão</h3><p>Dia na fábrica, vídeos e criativos, ajustes no sistema e melhorias a partir dos resultados.</p></div>
+</div>
+<p class="lead" style="margin-top:48px">A equipe é treinada em cada etapa, e o sistema entra no ar aos poucos, sem parar o atendimento de hoje.</p>
+</section>
+
+<section id="investimento" class="escuro">
+<p class="olho">Investimento</p>
+<h2>Duas partes, simples de entender</h2>
+<div class="cards c2" style="margin-top:64px">
+<div class="card fade" style="gap:20px"><span class="tag" style="color:#FF4D2E">Implantação · valor único</span><span class="preco">R$ 6.400</span><p>Pago no fechamento. Cobre a montagem de toda a estrutura, as contas, as integrações e os custos operacionais de colocar o sistema no ar.</p></div>
+<div class="card fade d1" style="gap:20px"><span class="tag" style="color:#FF4D2E">Mensalidade</span><span class="preco">R$ 4.900<span style="font-size:40px"> /mês</span></span><p>Gestão do sistema, Instagram, vídeos e criativos, um dia por mês na fábrica e estratégia para as campanhas.</p></div>
+</div>
+<p class="sub" style="margin-top:40px">O investimento em tráfego pago continua por conta da Promocional Fitness, que já gerencia as campanhas.</p>
+</section>
+
+<section id="inclui">
+<p class="olho">O que a mensalidade inclui</p>
+<h2>Um time dedicado ao sistema e à marca</h2>
+<div class="cards c3" style="margin-top:48px">
+<div class="card"><h3>Gestão do sistema</h3><p>Atualizações, manutenção e ajustes sempre que precisar, com acompanhamento das conversas e dos resultados.</p></div>
+<div class="card"><h3>Mudanças estratégicas</h3><p>Novos fluxos, campanhas e regras conforme o negócio muda, para atender melhor e fechar mais.</p></div>
+<div class="card"><h3>Instagram</h3><p>Acompanhamento do perfil e orientação do que publicar, junto do que a equipe já faz.</p></div>
+<div class="card"><h3>Vídeos e criativos</h3><p>Reels, bastidores e peças para anúncios, quando for preciso.</p></div>
+<div class="card"><h3>Um dia por mês na fábrica</h3><p>Gravação e fotos que alimentam o conteúdo do mês inteiro.</p></div>
+<div class="card"><h3>Estratégia para o tráfego</h3><p>Criativos e mensagens para as campanhas performarem melhor.</p></div>
+</div>
+</section>
+
+<section id="proximos" class="verde">
+<img src="img/zoi.png" alt="Logo ZOÍ" style="position:absolute;right:96px;top:72px;width:254px;height:180px;object-fit:contain">
+<p class="olho">Próximos passos</p>
+<h2 style="max-width:1300px">Para começar</h2>
+<ol class="lista" style="margin-top:48px;font-size:30px;color:#F4F1EA;max-width:1400px">
+<li>Fechamento e pagamento da implantação.</li>
+<li>Entrega da tabela de preços, das regras de prazo e frete e das perguntas mais comuns.</li>
+<li>Criação das contas e do número de atendimento.</li>
+<li>Primeira versão no ar em cerca de 3 semanas, com a equipe treinada.</li>
+<li>Primeiro dia de gravação na fábrica.</li>
+</ol>
+<div class="rodape"><span>ZOÍ · Inteligência e Conexões Empresariais</span><span>Raydan Moreira · (27) 99288-2694</span></div>
+</section>
+
+</div></div>
+<nav id="nav" aria-label="Navegação dos slides"><button id="ant" aria-label="Slide anterior">‹</button><span id="pos">1 / 16</span><button id="prox" aria-label="Próximo slide">›</button><button id="tela" aria-label="Tela cheia">⛶</button></nav>
+<script>
+const S=[...document.querySelectorAll('#deck>section')],deck=document.getElementById('deck'),pos=document.getElementById('pos');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+k+')';}
+function ir(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));pos.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('ant').onclick=()=>ir(i-1);document.getElementById('prox').onclick=()=>ir(i+1);
+document.getElementById('tela').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();ir(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key))ir(i-1);else if(e.key==='Home')ir(0);else if(e.key==='End')ir(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)ir(i+(dx<0?1:-1));x0=null});
+document.getElementById('palco').addEventListener('click',e=>{if(e.clientX>innerWidth*0.6)ir(i+1);else if(e.clientX<innerWidth*0.4)ir(i-1)});
+addEventListener('resize',fit);fit();ir((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
