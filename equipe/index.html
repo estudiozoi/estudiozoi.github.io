@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="zoi-versao" content="2026-12-16-4">
+<meta name="zoi-versao" content="2026-12-16-5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel da equipe · ZOÍ</title>
@@ -1788,10 +1788,11 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
         <p class="hint" style="margin:6px 0 10px">${esc((x.servicos || []).map(s => s[0]).join(' · '))}${val ? ' · ' + esc(val) : ''}${c.telefone ? ' · WhatsApp ' + esc(kTel(c.telefone)) : ''}</p>
         <div class="row">
           ${c.status !== 'assinado' && c.status !== 'cancelado' ? `<button class="btn ghost sm" data-ka="link">Copiar link do aceite</button>` : ''}
-          ${c.codigo ? `<a class="btn ghost sm" href="${K_SITE}?c=${encodeURIComponent(c.codigo)}" target="_blank" rel="noopener">Ver contrato</a>` : `<a class="btn ghost sm" href="${K_SITE}?p=${c.id}" target="_blank" rel="noopener">Ver como o cliente vê</a>`}
+          ${c.codigo ? `<a class="btn ghost sm" href="${K_SITE}?c=${encodeURIComponent(c.codigo)}" target="_blank" rel="noopener">Ver contrato</a>` : `<a class="btn ghost sm" href="${K_SITE}?p=${c.id}&previa=1" target="_blank" rel="noopener">Ver contrato completo</a><a class="btn ghost sm" href="${K_SITE}?p=${c.id}" target="_blank" rel="noopener">Ver como o cliente vê</a>`}
           ${c.pdf ? `<a class="btn ghost sm" href="${esc(c.pdf)}" target="_blank" rel="noopener">PDF${c.status === 'assinado' ? ' assinado' : ''}</a>` : ''}
           ${c.status === 'enviado' ? `<button class="btn ghost sm" data-ka="reenviar">Liberar para enviar de novo</button>` : ''}
           ${c.status !== 'assinado' && c.status !== 'cancelado' ? `<button class="btn danger sm" data-ka="cancelar">Cancelar</button>` : ''}
+          <button class="btn danger sm" data-ka="excluir">Excluir</button>
         </div></div>`;
     }).join('') : '<p class="hint">Nenhum contrato preparado ainda.</p>';
     $('kLista').querySelectorAll('[data-ka]').forEach(b => b.onclick = async () => {
@@ -1800,6 +1801,10 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       if (a === 'reenviar') { await db.from('contratos').update({ status: 'preparado' }).eq('id', id); toast('Pronto: pode enviar o fluxo de novo.'); return loadContratos(); }
       if (a === 'cancelar') { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Confirmar cancelamento'; return; }
         await db.from('contratos').update({ status: 'cancelado' }).eq('id', id); toast('Contrato cancelado.'); return loadContratos(); }
+      if (a === 'excluir') { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Confirmar exclusão (não volta)'; return; }
+        const { error } = await db.from('contratos').delete().eq('id', id);
+        if (error) { toast('Não deu para excluir: ' + error.message); return; }
+        toast('Contrato excluído da lista.'); return loadContratos(); }
     });
   }
   const kLinhaServ = (n = '', d = '') => `<div class="stack kserv" style="gap:6px;border-left:3px solid var(--linha);padding-left:10px"><input type="text" data-s="n" placeholder="Serviço (ex.: Automação de atendimento no WhatsApp)" value="${esc(n)}"><textarea data-s="d" placeholder="O que está incluído neste serviço" style="min-height:64px">${esc(d)}</textarea></div>`;
@@ -1874,7 +1879,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
         modelo: estId ? 'estudio' : 'projeto', dados, validade: $('kVal').value }).select().single();
       $('kSalvar').disabled = false;
       if (error) { er.textContent = 'Não deu para salvar: ' + error.message; return; }
-      $('kPronto').innerHTML = `<div class="box" style="border-color:var(--ok);margin-top:6px"><b>Contrato preparado.</b>
+      $('kPronto').innerHTML = `<div class="box" style="border-color:var(--ok);margin-top:6px"><b>Contrato preparado.</b> <a class="linkbtn" href="${K_SITE}?p=${data.id}&previa=1" target="_blank" rel="noopener">Ver contrato completo antes de enviar</a>
         <p class="hint" style="margin:6px 0 10px">Agora, na Lailla, abra a conversa de ${esc(kTel(tel))} → ⋮ → <b>Enviar fluxo</b> → <b>ZOÍ · Enviar contrato</b>. Ou copie o link e mande na conversa.</p>
         <div class="row"><button class="btn sm" id="kCp" type="button">Copiar link do aceite</button><a class="btn ghost sm" href="${K_SITE}?p=${data.id}" target="_blank" rel="noopener">Ver como o cliente vê</a></div></div>`;
       $('kCp').onclick = () => kCopia(K_SITE + '?p=' + data.id, 'Link do aceite copiado.');

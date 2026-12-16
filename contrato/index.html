@@ -183,6 +183,14 @@ async function contrato(c){
     }catch(e){er.textContent='Sem conexão. Tente de novo.';ass.disabled=false;ass.textContent='Assinar contrato';}};
 }
 
-if(q.get('c')) contrato(q.get('c')); else if(q.get('p')) aceite(q.get('p')); else falha('Link incompleto. Peça o link do contrato à ZOÍ.');
+// prévia para a equipe (painel → "Ver contrato completo")
+async function previa(p){
+  let d; try{d=await robo({contrato:'previa',p});}catch(e){return falha('Não conseguimos carregar a prévia. Verifique a internet e tente de novo.');}
+  if(!d.ok) return falha(d.erro||'Contrato não encontrado.');
+  app.innerHTML=`<div class="olho">Prévia para a equipe</div><h1>Assim fica o contrato</h1>
+  <p>Os dados do contratante entram quando o cliente preencher o aceite. Para mudar algo, cancele ou exclua no painel e prepare de novo.</p>
+  <div class="card"><div id="doc">${d.html}</div></div>`;
+}
+if(q.get('c')) contrato(q.get('c')); else if(q.get('p')&&q.get('previa')) previa(q.get('p')); else if(q.get('p')) aceite(q.get('p')); else falha('Link incompleto. Peça o link do contrato à ZOÍ.');
 </script>
 </body></html>
