@@ -74,6 +74,14 @@ section:not(.on) .fade{animation:none}
 .tab tr.tot td{background:var(--esmeralda);color:var(--marmore);font-weight:600;border:0}
 .srv{display:inline-block;align-self:flex-start;background:var(--esmeralda);color:var(--marmore);font-size:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;border-radius:6px;margin-bottom:18px}
 .botao{display:inline-block;background:var(--coral-texto);color:#fff;font-size:26px;font-weight:600;padding:20px 36px;border-radius:999px;text-decoration:none}
+.gantt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:24px;font-size:19px}
+.gantt th{background:var(--noite);color:var(--marmore);font-size:16px;font-weight:600;letter-spacing:.06em;padding:9px 6px;text-align:center}
+.gantt th:first-child{text-align:left;padding-left:14px}
+.gantt td{border:1px solid #E2DCCF;height:36px;padding:0 6px;background:var(--branco)}
+.gantt td.gn{color:var(--noite);padding-left:14px}
+.gantt td.gs{background:var(--areia);font-weight:600;color:var(--noite);padding-left:14px;height:34px}
+.gantt td.gb{background:var(--esmeralda);color:var(--marmore);text-align:center;font-size:16px;font-weight:600;border-color:var(--esmeralda)}
+.gantt td.gc{background:#E7E1D4;color:var(--noite);text-align:center;font-size:16px;font-weight:600}
 </style></head><body>
 <div id="palco"><div id="deck">
 <section id="capa" class="escuro" data-transition="fade">
@@ -321,14 +329,14 @@ section:not(.on) .fade{animation:none}
 
 <section id="campanhas">
 <p class="olho">Gestão de campanhas no Instagram (Meta) · o que fazemos de início</p>
-<h2 style="font-size:52px;max-width:1600px">Primeiro mês: cada anúncio ligado a uma conversa e a um pedido</h2>
+<h2 style="font-size:52px;max-width:1600px">Primeiros dois meses: cada anúncio ligado a uma conversa e a um pedido</h2>
 <div class="cards c3" style="margin-top:44px">
-<div class="card"><span class="tag">Semana 1</span><h3>Diagnóstico</h3><p>Acesso à conta de anúncios e leitura do pixel e das campanhas que já rodaram: o que trouxe conversa e o que só gastou.</p></div>
-<div class="card"><span class="tag">Semana 1</span><h3>Um link por anúncio</h3><p>Cada anúncio abre o WhatsApp com a sua marcação. O atendimento sabe de onde a pessoa veio.</p></div>
-<div class="card"><span class="tag">Semana 2</span><h3>Públicos</h3><p>Quem já segue e engaja, times e assessorias esportivas, academias e eventos, e quem conversou e não fechou.</p></div>
-<div class="card"><span class="tag">Semana 2</span><h3>Criativos</h3><p>Reels curtos com a garrafa personalizada pronta e o convite "monte a sua pelo WhatsApp".</p></div>
-<div class="card"><span class="tag">Semanas 3 e 4</span><h3>Campanhas no ar</h3><p>A ZOÍ sobe as campanhas com verba de teste combinada. O que não traz conversa sai; o que traz recebe mais.</p></div>
-<div class="card"><span class="tag">Todo mês</span><h3>Leitura e ajuste</h3><p>Custo por conversa e por pedido, vendas por anúncio e o plano do mês seguinte.</p></div>
+<div class="card"><span class="tag">Semanas 1 e 2</span><h3>Diagnóstico</h3><p>Acesso à conta de anúncios e leitura do pixel e das campanhas que já rodaram: o que trouxe conversa e o que só gastou.</p></div>
+<div class="card"><span class="tag">Semanas 3 e 4</span><h3>Um link por anúncio</h3><p>Cada anúncio abre o WhatsApp com a sua marcação. O atendimento sabe de onde a pessoa veio.</p></div>
+<div class="card"><span class="tag">Semanas 3 e 4</span><h3>Públicos</h3><p>Quem já segue e engaja, times e assessorias esportivas, academias e eventos, e quem conversou e não fechou.</p></div>
+<div class="card"><span class="tag">Semanas 5 e 6</span><h3>Criativos</h3><p>Do dia na fábrica: Reels curtos com a garrafa personalizada pronta e o convite "monte a sua pelo WhatsApp".</p></div>
+<div class="card"><span class="tag">Semanas 5 e 6</span><h3>Campanhas no ar</h3><p>A ZOÍ sobe as campanhas com verba de teste combinada. O que não traz conversa sai; o que traz recebe mais.</p></div>
+<div class="card"><span class="tag">Semanas 7 e 8 · todo mês</span><h3>Leitura e ajuste</h3><p>Custo por conversa e por pedido, vendas por anúncio e o plano do mês seguinte.</p></div>
 </div>
 <p class="lead" style="margin-top:36px;font-size:28px">Gestão incluída na mensalidade: a ZOÍ cria, publica, acompanha e ajusta os anúncios. A verba é paga pela Promocional Fitness direto à Meta.</p>
 </section>
@@ -347,15 +355,16 @@ section:not(.on) .fade{animation:none}
 </section>
 
 <section id="etapas">
-<p class="olho">Etapas</p>
-<h2>Do fechamento ao sistema rodando</h2>
-<div class="cards c4" style="margin-top:56px">
-<div class="card fade"><span class="tag">Semana 1</span><h3>Estrutura</h3><p>Contas, cadastros, número do WhatsApp, identidade da assistente e regras de preço e prazo.</p></div>
-<div class="card fade d1"><span class="tag">Semanas 2 e 3</span><h3>Atendimento e orçamento</h3><p>Assistente 24 h, orçamento guiado com a arte na hora, passagem para o vendedor e origem por campanha.</p></div>
-<div class="card fade d2"><span class="tag">Semana 4</span><h3>Painel e pós-venda</h3><p>Painel da equipe, etapas do pedido, avisos automáticos e retomada de quem sumiu.</p></div>
-<div class="card fade d3"><span class="tag">Todo mês</span><h3>Conteúdo e gestão</h3><p>Dia na fábrica, vídeos e criativos, ajustes no sistema e melhorias a partir dos resultados.</p></div>
+<p class="olho">Etapas · implantação do atendimento</p>
+<h2>Do fechamento ao sistema rodando, em 8 semanas</h2>
+<div class="cards" style="grid-template-columns:repeat(5,1fr);gap:22px;margin-top:56px">
+<div class="card fade" style="padding:30px"><span class="tag">Semana 1</span><h3 style="font-size:27px">Início</h3><p style="font-size:22px">Reunião de início, tabela de preços, regras de prazo e frete e acessos.</p></div>
+<div class="card fade d1" style="padding:30px"><span class="tag">Semanas 2 e 3</span><h3 style="font-size:27px">Estrutura</h3><p style="font-size:22px">Contas, número de atendimento, central e identidade da assistente.</p></div>
+<div class="card fade d2" style="padding:30px"><span class="tag">Semanas 3 a 5</span><h3 style="font-size:27px">Atendimento e orçamento</h3><p style="font-size:22px">Assistente 24 h, orçamento com a arte, ficha do vendedor e links por origem.</p></div>
+<div class="card fade d3" style="padding:30px"><span class="tag">Semanas 5 e 6</span><h3 style="font-size:27px">Pós-venda e painel</h3><p style="font-size:22px">Etapas do pedido, avisos, retomada, painel e testes internos.</p></div>
+<div class="card fade d4" style="padding:30px"><span class="tag">Semanas 7 e 8</span><h3 style="font-size:27px">Entrada no ar</h3><p style="font-size:22px">Equipe treinada e atendimento entrando aos poucos, com ajustes de perto.</p></div>
 </div>
-<p class="lead" style="margin-top:48px">A equipe é treinada em cada etapa, e o sistema entra no ar aos poucos, sem parar o atendimento de hoje.</p>
+<p class="lead" style="margin-top:48px">Prazos com folga, para nada ser feito às pressas, e sem parar o atendimento de hoje.</p>
 </section>
 
 <section id="investimento" class="escuro">
@@ -389,7 +398,7 @@ section:not(.on) .fade{animation:none}
 <li>Fechamento e pagamento da implantação.</li>
 <li>Entrega da tabela de preços, das regras de prazo e frete e das perguntas mais comuns.</li>
 <li>Criação das contas e do número de atendimento.</li>
-<li>Primeira versão no ar em cerca de 3 semanas, com a equipe treinada.</li>
+<li>Atendimento automático no ar até a semana 8, com a equipe treinada.</li>
 <li>Primeiro dia de gravação na fábrica.</li>
 </ol>
 <div class="rodape"><span>ZOÍ · Inteligência e Conexões Empresariais</span><span>Raydan Moreira · (27) 99288-2694</span></div>
@@ -397,19 +406,21 @@ section:not(.on) .fade{animation:none}
 
 <section id="orcamento">
 <p class="olho">Orçamento · 16/12/2026 · válido até 23/12/2026</p>
-<h2>Três serviços, cada um com o seu valor</h2>
-<table class="tab">
-<tr><th>Serviço</th><th class="v">Implantação</th><th class="v">Mensal</th></tr>
-<tr><td><b>1. Automação de atendimento no WhatsApp</b><small>Assistente 24 h, orçamento com a arte na hora, pós-venda, painel e origem por campanha</small></td><td class="v">R$ 6.400,00</td><td class="v">R$ 1.900,00</td></tr>
-<tr><td><b>2. Gestão de redes sociais: Instagram com criativos</b><small>Acompanhamento do perfil, vídeos, Reels, criativos e um dia por mês na fábrica</small></td><td class="v">—</td><td class="v">R$ 1.500,00</td></tr>
-<tr><td><b>3. Gestão de campanhas na Meta</b><small>Criação, publicação, acompanhamento e ajuste das campanhas, com relatório de vendas por anúncio</small></td><td class="v">—</td><td class="v">R$ 1.500,00</td></tr>
-<tr class="tot"><td>Total</td><td class="v">R$ 6.400,00</td><td class="v">R$ 4.900,00/mês</td></tr>
-</table>
-<p class="sub" style="margin-top:28px">A implantação é paga uma vez, no fechamento. A verba dos anúncios é paga pela Promocional Fitness direto à Meta e não entra nestes valores.</p>
+<h2>O que está incluído</h2>
+<div class="cards c3" style="margin-top:44px">
+<div class="card"><span class="srv" style="margin:0">1</span><h3>Automação de atendimento no WhatsApp</h3><p>Assistente 24 h, orçamento com a arte na hora, passagem ao vendedor, pós-venda, retomada, origem por campanha e painel.</p></div>
+<div class="card"><span class="srv" style="margin:0">2</span><h3>Gestão de redes sociais: Instagram com criativos</h3><p>Acompanhamento do perfil, vídeos, Reels, criativos e um dia por mês de gravação na fábrica.</p></div>
+<div class="card"><span class="srv" style="margin:0">3</span><h3>Gestão de campanhas na Meta</h3><p>Criação, publicação, acompanhamento e ajuste das campanhas, com cada anúncio ligado à venda e relatório mensal.</p></div>
+</div>
+<div class="cards c2" style="margin-top:28px">
+<div class="card" style="flex-direction:row;align-items:baseline;justify-content:space-between"><span class="tag">Implantação · valor único</span><span class="preco" style="font-size:64px">R$ 6.400</span></div>
+<div class="card" style="flex-direction:row;align-items:baseline;justify-content:space-between;background:var(--esmeralda);border-top-color:var(--coral)"><span class="tag" style="color:#F4F1EA">Mensalidade · os três serviços</span><span class="preco" style="font-size:64px;color:#F4F1EA">R$ 4.900<span style="font-size:30px">/mês</span></span></div>
+</div>
+<p class="sub" style="margin-top:22px">A verba dos anúncios é paga pela Promocional Fitness direto à Meta e não entra nestes valores.</p>
 </section>
 
 <section id="orc-whatsapp" style="padding:96px 128px">
-<span class="srv">Serviço 1 · Implantação R$ 6.400,00 · Mensal R$ 1.900,00</span>
+<span class="srv">Serviço 1 · o que é entregue</span>
 <h2 style="font-size:52px">Automação de atendimento no WhatsApp</h2>
 <div class="cards c4" style="margin-top:36px;gap:20px">
 <div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Estrutura própria</h3><p style="font-size:20px">Conta Google, central ZOÍ Conecta, IA dedicada, banco de dados e robô, no nome da Promocional Fitness.</p></div>
@@ -422,7 +433,7 @@ section:not(.on) .fade{animation:none}
 <div class="card" style="padding:26px;gap:8px"><h3 style="font-size:25px">Treinamento</h3><p style="font-size:20px">Equipe treinada em cada etapa, sem parar o atendimento de hoje.</p></div>
 </div>
 <div class="cards c2" style="margin-top:20px;gap:20px">
-<div class="card" style="padding:26px;gap:8px;border-top-color:var(--esmeralda)"><h3 style="font-size:25px">Implantação em cerca de 3 semanas</h3><p style="font-size:20px">Semana 1: estrutura e regras · Semanas 2 e 3: atendimento e orçamento · Semana 4: painel e pós-venda.</p></div>
+<div class="card" style="padding:26px;gap:8px;border-top-color:var(--esmeralda)"><h3 style="font-size:25px">Implantação em 8 semanas, com folga</h3><p style="font-size:20px">Início · estrutura · atendimento e orçamento · pós-venda e painel · treinamento e entrada no ar.</p></div>
 <div class="card" style="padding:26px;gap:8px;border-top-color:var(--esmeralda)"><h3 style="font-size:25px">Todo mês</h3><p style="font-size:20px">Gestão e manutenção do sistema, mudanças estratégicas (novos fluxos, Lista VIP, Black Friday) e relatório de atendimento.</p></div>
 </div>
 </section>
@@ -430,25 +441,52 @@ section:not(.on) .fade{animation:none}
 <section id="orc-redes-meta">
 <div class="cards c2" style="margin-top:0;gap:40px;flex:1">
 <div style="display:flex;flex-direction:column">
-<span class="srv">Serviço 2 · Mensal R$ 1.500,00</span>
-<h2 style="font-size:48px">Gestão de redes sociais: Instagram com criativos</h2>
-<div class="card" style="margin-top:32px;gap:20px">
+<span class="srv">Serviço 2</span>
+<h2 style="font-size:44px">Gestão de redes sociais: Instagram com criativos</h2>
+<div class="card" style="margin-top:24px;gap:16px">
 <div><h3 style="font-size:26px">Acompanhamento do Instagram</h3><p style="font-size:22px">Leitura mensal do perfil e dos resultados, com o que publicar e o que reforçar.</p></div>
 <div><h3 style="font-size:26px">Vídeos e criativos</h3><p style="font-size:22px">Reels, bastidores da produção e peças para o perfil e para os anúncios.</p></div>
 <div><h3 style="font-size:26px">Um dia por mês na fábrica</h3><p style="font-size:22px">Gravação e fotos que alimentam o conteúdo do mês inteiro.</p></div>
+<div><h3 style="font-size:26px">Início</h3><p style="font-size:22px">Semanas 1 e 2: diagnóstico e plano · Semanas 3 e 4: primeiro dia na fábrica · Semanas 5 e 6: primeiros Reels e criativos.</p></div>
 </div>
 </div>
 <div style="display:flex;flex-direction:column">
-<span class="srv">Serviço 3 · Mensal R$ 1.500,00</span>
-<h2 style="font-size:48px">Gestão de campanhas na Meta</h2>
-<div class="card" style="margin-top:32px;gap:20px">
+<span class="srv">Serviço 3</span>
+<h2 style="font-size:44px">Gestão de campanhas na Meta</h2>
+<div class="card" style="margin-top:24px;gap:16px">
 <div><h3 style="font-size:26px">Gestão das campanhas</h3><p style="font-size:22px">A ZOÍ cria, publica, acompanha e ajusta as campanhas no Instagram e no Facebook.</p></div>
 <div><h3 style="font-size:26px">Anúncio ligado à venda</h3><p style="font-size:22px">Cada anúncio leva ao WhatsApp com a sua marcação, e cada pedido fica ligado à campanha.</p></div>
 <div><h3 style="font-size:26px">Relatório mensal</h3><p style="font-size:22px">Custo por conversa e por pedido, vendas por anúncio e o plano do mês seguinte.</p></div>
+<div><h3 style="font-size:26px">Início</h3><p style="font-size:22px">Semanas 1 e 2: diagnóstico · 3 e 4: plano · 5 e 6: campanhas no ar · 7 e 8: ajuste e 1º relatório.</p></div>
 </div>
-<p class="sub" style="margin-top:20px;font-size:22px">A verba dos anúncios é paga pela Promocional Fitness direto à Meta.</p>
+
 </div>
 </div>
+</section>
+
+<section id="orc-cronograma" style="padding:80px 128px">
+<p class="olho" style="margin-bottom:12px">Cronograma · 8 semanas, com folga</p>
+<h2 style="font-size:50px">As três frentes, semana a semana</h2>
+<table class="gantt">
+<tr><th style="width:24%">Etapa</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th>S7</th><th>S8</th><th>Depois</th></tr>
+<tr><td class="gs" colspan="10">1. Automação de atendimento no WhatsApp</td></tr>
+<tr><td class="gn">Início e informações</td><td class="gb" colspan="1">Início</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Estrutura</td><td></td><td class="gb" colspan="2">Estrutura</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Atendimento e orçamento</td><td></td><td></td><td class="gb" colspan="3">Atendimento e orçamento</td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Pós-venda e painel</td><td></td><td></td><td></td><td></td><td class="gb" colspan="2">Pós-venda e painel</td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Treinamento e entrada no ar</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gb" colspan="2">Entrada no ar</td><td class="gc" colspan="1">Mensal</td></tr>
+<tr><td class="gs" colspan="10">2. Instagram com criativos</td></tr>
+<tr><td class="gn">Diagnóstico e plano</td><td class="gb" colspan="2">Diagnóstico</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Primeiro dia na fábrica</td><td></td><td></td><td class="gb" colspan="2">Dia na fábrica</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Primeiros Reels e criativos</td><td></td><td></td><td></td><td></td><td class="gb" colspan="2">Entregas</td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Rotina mensal</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gc" colspan="3">Todo mês</td></tr>
+<tr><td class="gs" colspan="10">3. Gestão de campanhas na Meta</td></tr>
+<tr><td class="gn">Acesso e diagnóstico</td><td class="gb" colspan="2">Diagnóstico</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Plano de campanhas</td><td></td><td></td><td class="gb" colspan="2">Plano</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Campanhas no ar</td><td></td><td></td><td></td><td></td><td class="gb" colspan="2">No ar</td><td></td><td></td><td></td></tr>
+<tr><td class="gn">Ajuste e relatório</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="gb" colspan="2">Ajuste</td><td class="gc" colspan="1">Mensal</td></tr>
+</table>
+<p class="sub" style="margin-top:16px;font-size:21px">As semanas contam a partir do fechamento e da entrega das informações e dos acessos. As campanhas atuais continuam rodando até a nova estrutura entrar no ar.</p>
 </section>
 
 <section id="orc-condicoes" class="verde">
@@ -458,8 +496,8 @@ section:not(.on) .fade{animation:none}
 <div><h3 style="color:#F4F1EA;font-size:28px;margin-bottom:16px">Condições</h3>
 <ul class="lista" style="color:#F4F1EA">
 <li>Validade: 7 dias (até 23/12/2026).</li>
-<li>Implantação paga no fechamento, por Pix ou boleto.</li>
-<li>Mensalidade por Pix ou boleto, a partir do mês em que o sistema entra no ar.</li>
+<li>Implantação de R$ 6.400 paga no fechamento, por Pix ou boleto.</li>
+<li>Mensalidade de R$ 4.900 por Pix ou boleto; a primeira vence 30 dias depois do fechamento.</li>
 <li>Todas as contas e dados no nome da Promocional Fitness.</li>
 </ul></div>
 <div><h3 style="color:#F4F1EA;font-size:28px;margin-bottom:16px">Por conta da Promocional Fitness</h3>
@@ -475,7 +513,7 @@ section:not(.on) .fade{animation:none}
 </section>
 
 </div></div>
-<nav id="nav" aria-label="Navegação dos slides"><button id="ant" aria-label="Slide anterior">‹</button><span id="pos">1 / 23</span><button id="prox" aria-label="Próximo slide">›</button><button id="tela" aria-label="Tela cheia">⛶</button></nav>
+<nav id="nav" aria-label="Navegação dos slides"><button id="ant" aria-label="Slide anterior">‹</button><span id="pos">1 / 24</span><button id="prox" aria-label="Próximo slide">›</button><button id="tela" aria-label="Tela cheia">⛶</button></nav>
 <script>
 const S=[...document.querySelectorAll('#deck>section')],deck=document.getElementById('deck'),pos=document.getElementById('pos');let i=0;
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='translate(-50%,-50%) scale('+k+')';}
