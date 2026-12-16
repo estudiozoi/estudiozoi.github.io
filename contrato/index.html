@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contrato · ZOÍ</title>
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Display:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0E1C2F;--marmore:#F4F1EA;--areia:#DED8CC;--coral:#FF4D2E;--coral-t:#BA3318;--esm:#0D3B30;--texto:#46505E;--branco:#FBFAF6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--marmore);color:var(--noite);font-size:16px;line-height:1.5}
+header{background:var(--noite);color:var(--marmore);padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+header svg{height:34px}
+header span{font-size:13px;color:#C9D2DC;letter-spacing:.06em;text-transform:uppercase}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15;margin:4px 0 10px}
+.olho{color:var(--esm);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.card{background:var(--branco);border:1px solid var(--areia);border-radius:16px;padding:20px;margin-top:18px}
+.card h2{font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:22px;margin:0 0 10px}
+.serv{margin:6px 0 0;padding-left:20px}.serv li{margin:4px 0}
+.valores{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.valores div{flex:1;min-width:200px;border:1px solid var(--areia);border-radius:12px;padding:12px 14px}
+.valores small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--texto)}
+.valores b{font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:24px}
+.valores .v{background:var(--esm);color:var(--marmore);border-color:var(--esm)}.valores .v small{color:#CFE3DA}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;padding:12px 14px;border:1px solid #CFC8BA;border-radius:10px;background:#fff;color:var(--noite)}
+input:focus{outline:2px solid var(--esm);outline-offset:1px}
+.duas{display:flex;gap:12px}.duas>div{flex:1}
+@media(max-width:560px){.duas{flex-direction:column;gap:0}}
+.bt{display:inline-block;border:0;border-radius:999px;font:inherit;font-weight:600;padding:14px 26px;cursor:pointer;text-decoration:none;text-align:center}
+.bt.p{background:var(--coral-t);color:#fff}.bt.s{background:transparent;color:var(--noite);border:1.5px solid var(--noite)}
+.bt[disabled]{opacity:.55;cursor:wait}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.erro{color:var(--coral-t);font-weight:600;margin-top:12px;min-height:1px}
+.ok{background:var(--esm);color:var(--marmore);border-radius:16px;padding:20px;margin-top:18px}
+.ok h2{font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:24px;margin:0 0 6px}
+.nota{font-size:13px;color:var(--texto);margin-top:10px}
+#doc{max-height:60vh;overflow:auto;border:1px solid var(--areia);border-radius:12px;padding:18px;background:#fff;font-size:14px}
+#doc h1{font-size:22px}#doc h2{font-size:14px;font-family:Inter,Arial,sans-serif;font-weight:700;margin:16px 0 4px}
+#doc p{margin:0 0 8px;text-align:justify}#doc table{border-collapse:collapse;width:100%;margin:6px 0 10px}#doc td{border:1px solid var(--areia);padding:6px 8px;vertical-align:top;font-size:13px}
+#doc .reg{border:2px solid var(--esm);border-radius:10px;padding:12px 14px;margin-top:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.chk input{width:20px;height:20px;margin-top:2px}
+.carregando{color:var(--texto);margin-top:30px}
+footer{text-align:center;font-size:12px;color:var(--texto);padding:0 16px 30px}footer span{color:var(--coral-t)}
+.oculto{display:none}
+</style></head><body>
+<header>
+  <svg viewBox="20 -80 424 300" aria-label="ZOÍ"><g fill="none" stroke="#F4F1EA" stroke-width="13"><path d="M40 64.5H150L40 215.5H150"/><path d="M186 215.5H232A77 77 0 1 1 284 215.5H330"/><path d="M366 60V220"/></g><path fill="#FF4D2E" d="M354 52L421 -55L440 -42Z"/></svg>
+  <span>Contrato</span>
+</header>
+<main id="app"><p class="carregando">Carregando…</p></main>
+<footer>ZOÍ · Inteligência e Conexões Empresariais · Vitória - ES · estudiozoi.com.br<br><span>Vida em movimento.</span></footer>
+<script>
+const ROBO='https://script.google.com/macros/s/AKfycbwmLe9g7TyspUujy95pEuhGmzuT9R8X_Amo7MTIZZqiB-g3J5iPgnoOy1WGoJeF3FII/exec';
+const WHATS='https://wa.me/5527997065496';
+const app=document.getElementById('app'), q=new URLSearchParams(location.search);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function robo(corpo){
+  const r=await fetch(ROBO,{method:'POST',body:JSON.stringify(corpo)});
+  return r.json();
+}
+function falha(msg){app.innerHTML=`<div class="card"><h2>Ops</h2><p>${esc(msg)}</p><div class="acoes"><a class="bt p" href="${WHATS}">Falar com a ZOÍ no WhatsApp</a></div></div>`;}
+const mCnpj=v=>v.replace(/\D/g,'').slice(0,14).replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');
+const mCpf=v=>v.replace(/\D/g,'').slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+const mCep=v=>v.replace(/\D/g,'').slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');
+const mTel=v=>{const d=v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);return d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d;};
+function mascara(id,f){const el=document.getElementById(id);el.addEventListener('input',()=>{el.value=f(el.value)});}
+
+// ---------- 1. aceite da proposta ----------
+async function aceite(p){
+  let d; try{d=await robo({contrato:'proposta',p});}catch(e){return falha('Não conseguimos carregar a proposta. Verifique a internet e tente de novo.');}
+  if(!d.ok) return falha(d.erro||'Proposta não encontrada.');
+  if(d.vencida) return falha(`Esta proposta venceu em ${d.validade}. Fale com a ZOÍ para renová-la.`);
+  app.innerHTML=`
+  <div class="olho">Aceite da proposta</div>
+  <h1>${esc(d.cliente)}, vamos começar</h1>
+  <p>Preencha os dados da empresa para gerarmos o contrato. Ele chega no seu WhatsApp para você ler, baixar e, se quiser seguir, assinar ali mesmo.</p>
+  <div class="card"><h2>O que está incluído</h2>
+    <ul class="serv">${d.servicos.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <div class="valores"><div><small>Implantação · valor único</small><b>${esc(d.implantacao)}</b></div><div class="v"><small>Mensalidade</small><b>${esc(d.mensal)}/mês</b></div></div>
+    <p class="nota">Implantação em ${d.semanas} semanas, com folga. Proposta válida até ${esc(d.validade)}.</p>
+  </div>
+  <form class="card" id="f" novalidate>
+    <h2>Dados do contratante</h2>
+    <label for="razao">Razão social</label><input type="text" id="razao" autocomplete="organization" required>
+    <div class="duas"><div><label for="cnpj">CNPJ</label><input type="text" id="cnpj" inputmode="numeric" required></div>
+      <div><label for="cep">CEP</label><input type="text" id="cep" inputmode="numeric" autocomplete="postal-code" required></div></div>
+    <label for="endereco">Endereço (rua, número e bairro)</label><input type="text" id="endereco" autocomplete="street-address" required>
+    <label for="cidade">Cidade e estado</label><input type="text" id="cidade" placeholder="Ex.: Piúma - ES" required>
+    <h2 style="margin-top:22px">Quem assina pela empresa</h2>
+    <label for="rep">Nome completo</label><input type="text" id="rep" autocomplete="name" required>
+    <div class="duas"><div><label for="cpf">CPF</label><input type="text" id="cpf" inputmode="numeric" required></div>
+      <div><label for="cargo">Cargo (opcional)</label><input type="text" id="cargo" placeholder="Ex.: Sócio-diretor"></div></div>
+    <div class="duas"><div><label for="email">E-mail</label><input type="email" id="email" autocomplete="email" required></div>
+      <div><label for="tel">WhatsApp</label><input type="tel" id="tel" inputmode="numeric" autocomplete="tel" placeholder="(27) 99999-9999" required></div></div>
+    <p class="nota">O contrato e o código de assinatura chegam neste WhatsApp. Seus dados são usados só para este contrato.</p>
+    <div class="erro" id="erro"></div>
+    <div class="acoes"><button class="bt p" id="enviar" type="submit">Gerar meu contrato</button></div>
+  </form>`;
+  mascara('cnpj',mCnpj);mascara('cpf',mCpf);mascara('cep',mCep);mascara('tel',mTel);
+  document.getElementById('f').addEventListener('submit',async ev=>{
+    ev.preventDefault();const b=document.getElementById('enviar'),er=document.getElementById('erro');er.textContent='';
+    const v=id=>document.getElementById(id).value.trim();
+    b.disabled=true;b.textContent='Gerando o contrato…';
+    try{
+      const r=await robo({contrato:'gerar',p,razao:v('razao'),cnpj:v('cnpj'),cep:v('cep'),endereco:v('endereco'),cidade:v('cidade'),rep:v('rep'),cpf:v('cpf'),cargo:v('cargo'),email:v('email'),tel:v('tel')});
+      if(!r.ok){er.textContent=r.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Gerar meu contrato';return;}
+      location.href='?c='+encodeURIComponent(r.c)+'&novo=1';
+    }catch(e){er.textContent='Sem conexão com o servidor. Tente de novo.';b.disabled=false;b.textContent='Gerar meu contrato';}
+  });
+}
+
+// ---------- 2. contrato: ler, baixar e assinar ----------
+async function contrato(c){
+  let d; try{d=await robo({contrato:'ver',c});}catch(e){return falha('Não conseguimos carregar o contrato. Verifique a internet e tente de novo.');}
+  if(!d.ok) return falha(d.erro||'Contrato não encontrado.');
+  const assinado=d.situacao==='assinado';
+  app.innerHTML=`
+  <div class="olho">${assinado?'Contrato assinado':'Seu contrato'}</div>
+  <h1>${assinado?'Tudo certo, contrato assinado':'Leia com calma e assine quando quiser'}</h1>
+  ${q.get('novo')&&!assinado?'<p>Também mandamos este link no seu WhatsApp.</p>':''}
+  ${assinado?`<div class="ok"><h2>Assinado em ${esc(d.assinado)}</h2><p style="color:#CFE3DA;margin:0">A cópia assinada também foi enviada no seu WhatsApp. Próximo passo: a ZOÍ envia a cobrança da implantação e marca a reunião de início.</p></div>`:''}
+  <div class="card"><div id="doc">${d.html}</div>
+    <div class="acoes"><a class="bt s" href="${esc(d.pdf)}" target="_blank" rel="noopener">Baixar em PDF</a></div></div>
+  ${assinado?'':`
+  <div class="card" id="assinar"><h2>Assinar o contrato</h2>
+    <p>Vamos enviar um código de 6 números para o WhatsApp <b>${esc(d.tel)}</b>, de ${esc(d.rep)}.</p>
+    <div class="acoes"><button class="bt s" id="pedir" type="button">Enviar código no WhatsApp</button></div>
+    <div id="passo2" class="oculto">
+      <div class="duas"><div><label for="cod">Código recebido</label><input type="text" id="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+        <div><label for="cpf">CPF de quem assina</label><input type="text" id="cpf" inputmode="numeric"></div></div>
+      <label class="chk"><input type="checkbox" id="aceite"><span>Li e concordo com este contrato e com a assinatura eletrônica.</span></label>
+      <div class="acoes"><button class="bt p" id="ass" type="button">Assinar contrato</button></div>
+    </div>
+    <div class="erro" id="erro"></div>
+  </div>`}`;
+  if(assinado) return;
+  mascara('cpf',mCpf);
+  const er=document.getElementById('erro'),pedir=document.getElementById('pedir');
+  pedir.onclick=async()=>{er.textContent='';pedir.disabled=true;pedir.textContent='Enviando…';
+    try{const r=await robo({contrato:'codigo',c});
+      if(!r.ok){er.textContent=r.erro;pedir.disabled=false;pedir.textContent='Enviar código no WhatsApp';return;}
+      document.getElementById('passo2').classList.remove('oculto');pedir.textContent='Código enviado · pedir outro';
+      setTimeout(()=>{pedir.disabled=false},60000);document.getElementById('cod').focus();
+    }catch(e){er.textContent='Sem conexão. Tente de novo.';pedir.disabled=false;pedir.textContent='Enviar código no WhatsApp';}};
+  const ass=document.getElementById('ass');
+  ass.onclick=async()=>{er.textContent='';
+    const cod=document.getElementById('cod').value.replace(/\D/g,''),cpf=document.getElementById('cpf').value,ac=document.getElementById('aceite').checked;
+    if(cod.length!==6){er.textContent='Digite o código de 6 números.';return;}
+    if(!ac){er.textContent='Marque que leu e concorda com o contrato.';return;}
+    ass.disabled=true;ass.textContent='Assinando…';
+    try{const r=await robo({contrato:'assinar',c,cod,cpf,aceite:true,ua:navigator.userAgent});
+      if(!r.ok){er.textContent=r.erro;ass.disabled=false;ass.textContent='Assinar contrato';return;}
+      location.href='?c='+encodeURIComponent(c);
+    }catch(e){er.textContent='Sem conexão. Tente de novo.';ass.disabled=false;ass.textContent='Assinar contrato';}};
+}
+
+if(q.get('c')) contrato(q.get('c')); else if(q.get('p')) aceite(q.get('p')); else falha('Link incompleto. Peça o link do contrato à ZOÍ.');
+</script>
+</body></html>
