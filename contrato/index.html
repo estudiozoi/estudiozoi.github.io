@@ -43,6 +43,11 @@ input:focus{outline:2px solid var(--esm);outline-offset:1px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.chk input{width:20px;height:20px;margin-top:2px}
 .carregando{color:var(--texto);margin-top:30px}
 footer{text-align:center;font-size:12px;color:var(--texto);padding:0 16px 30px}footer span{color:var(--coral-t)}
+.planos{display:flex;flex-direction:column;gap:10px}
+.plano{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--areia);border-radius:12px;padding:12px 14px;margin:0;font-weight:400;cursor:pointer}
+.plano:has(input:checked){border-color:var(--esm);background:#EEF3F0}.plano input{width:20px;height:20px;margin-top:3px;flex:none}
+.plano b{font-weight:600}.plano em{font-style:normal;color:var(--esm);font-weight:700;margin-left:4px}.plano small{display:block;color:var(--texto);font-size:13px;margin-top:2px}
+.tipo{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:4px}.tipo label{display:flex;gap:8px;align-items:center;font-weight:500;margin:6px 0}.tipo input{width:18px;height:18px}
 .oculto{display:none}
 </style></head><body>
 <header>
@@ -67,31 +72,47 @@ const mCep=v=>v.replace(/\D/g,'').slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');
 const mTel=v=>{const d=v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);return d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d;};
 function mascara(id,f){const el=document.getElementById(id);el.addEventListener('input',()=>{el.value=f(el.value)});}
 
-// ---------- 1. aceite da proposta ----------
+// ---------- 1. aceite da proposta (proposta fixa, contrato preparado pela equipe ou plano do estúdio) ----------
 async function aceite(p){
   let d; try{d=await robo({contrato:'proposta',p});}catch(e){return falha('Não conseguimos carregar a proposta. Verifique a internet e tente de novo.');}
   if(!d.ok) return falha(d.erro||'Proposta não encontrada.');
   if(d.vencida) return falha(`Esta proposta venceu em ${d.validade}. Fale com a ZOÍ para renová-la.`);
-  app.innerHTML=`
+  const est=d.modelo==='estudio';
+  const valores=[];
+  if(d.implantacao) valores.push(`<div><small>${esc(d.rotuloUnico)}</small><b>${esc(d.implantacao)}</b></div>`);
+  if(d.mensal) valores.push(`<div class="v"><small>Mensalidade</small><b>${esc(d.mensal)}/mês</b></div>`);
+  const nota=[d.semanas?`Prazo de ${d.semanas} semanas, com folga.`:'',d.validade?`Proposta válida até ${esc(d.validade)}.`:''].filter(Boolean).join(' ');
+  const topo=est?`
+  <div class="olho">Contrato de gravação</div>
+  <h1>Grave no Estúdio ZOÍ</h1>
+  <p>Escolha o plano que você fechou com a ZOÍ e preencha os dados. O contrato chega no seu WhatsApp para você ler, baixar e, se quiser seguir, assinar ali mesmo.</p>
+  <div class="card"><h2>Plano</h2>
+    <div class="planos">${d.planos.map(x=>`<label class="plano"><input type="radio" name="plano" value="${esc(x.id)}"><span><b>${esc(x.nome)}</b> <em>${esc(x.valor)}</em><small>${esc(x.desc)}</small></span></label>`).join('')}</div>
+    <p class="nota">Condições completas em <a href="/planos" target="_blank" rel="noopener">estudiozoi.com.br/planos</a>.</p>
+  </div>`:`
   <div class="olho">Aceite da proposta</div>
-  <h1>${esc(d.cliente)}, vamos começar</h1>
-  <p>Preencha os dados da empresa para gerarmos o contrato. Ele chega no seu WhatsApp para você ler, baixar e, se quiser seguir, assinar ali mesmo.</p>
+  <h1>${esc(d.contato||d.cliente)}, vamos começar</h1>
+  <p>Preencha os dados para gerarmos o contrato. Ele chega no seu WhatsApp para você ler, baixar e, se quiser seguir, assinar ali mesmo.</p>
   <div class="card"><h2>O que está incluído</h2>
     <ul class="serv">${d.servicos.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-    <div class="valores"><div><small>Implantação · valor único</small><b>${esc(d.implantacao)}</b></div><div class="v"><small>Mensalidade</small><b>${esc(d.mensal)}/mês</b></div></div>
-    <p class="nota">Implantação em ${d.semanas} semanas, com folga. Proposta válida até ${esc(d.validade)}.</p>
-  </div>
+    ${valores.length?`<div class="valores">${valores.join('')}</div>`:''}
+    ${nota?`<p class="nota">${nota}</p>`:''}
+  </div>`;
+  app.innerHTML=topo+`
   <form class="card" id="f" novalidate>
     <h2>Dados do contratante</h2>
-    <label for="razao">Razão social</label><input type="text" id="razao" autocomplete="organization" required>
-    <div class="duas"><div><label for="cnpj">CNPJ</label><input type="text" id="cnpj" inputmode="numeric" required></div>
-      <div><label for="cep">CEP</label><input type="text" id="cep" inputmode="numeric" autocomplete="postal-code" required></div></div>
+    <div class="tipo"><label><input type="radio" name="tipo" value="empresa" ${est?'':'checked'}> Empresa (CNPJ)</label><label><input type="radio" name="tipo" value="pessoa" ${est?'checked':''}> Pessoa física (CPF)</label></div>
+    <div id="emp">
+      <label for="razao">Razão social</label><input type="text" id="razao" autocomplete="organization">
+      <label for="cnpj">CNPJ</label><input type="text" id="cnpj" inputmode="numeric">
+    </div>
+    <div class="duas"><div><label for="cep">CEP</label><input type="text" id="cep" inputmode="numeric" autocomplete="postal-code" required></div>
+      <div><label for="cidade">Cidade e estado</label><input type="text" id="cidade" placeholder="Ex.: Vitória - ES" required></div></div>
     <label for="endereco">Endereço (rua, número e bairro)</label><input type="text" id="endereco" autocomplete="street-address" required>
-    <label for="cidade">Cidade e estado</label><input type="text" id="cidade" placeholder="Ex.: Piúma - ES" required>
-    <h2 style="margin-top:22px">Quem assina pela empresa</h2>
+    <h2 style="margin-top:22px" id="tit-rep">Quem assina pela empresa</h2>
     <label for="rep">Nome completo</label><input type="text" id="rep" autocomplete="name" required>
     <div class="duas"><div><label for="cpf">CPF</label><input type="text" id="cpf" inputmode="numeric" required></div>
-      <div><label for="cargo">Cargo (opcional)</label><input type="text" id="cargo" placeholder="Ex.: Sócio-diretor"></div></div>
+      <div id="cargo-box"><label for="cargo">Cargo (opcional)</label><input type="text" id="cargo" placeholder="Ex.: Sócio-diretor"></div></div>
     <div class="duas"><div><label for="email">E-mail</label><input type="email" id="email" autocomplete="email" required></div>
       <div><label for="tel">WhatsApp</label><input type="tel" id="tel" inputmode="numeric" autocomplete="tel" placeholder="(27) 99999-9999" required></div></div>
     <p class="nota">O contrato e o código de assinatura chegam neste WhatsApp. Seus dados são usados só para este contrato.</p>
@@ -99,12 +120,18 @@ async function aceite(p){
     <div class="acoes"><button class="bt p" id="enviar" type="submit">Gerar meu contrato</button></div>
   </form>`;
   mascara('cnpj',mCnpj);mascara('cpf',mCpf);mascara('cep',mCep);mascara('tel',mTel);
+  const tipo=()=>document.querySelector('input[name=tipo]:checked').value;
+  const ajusta=()=>{const pe=tipo()==='pessoa';document.getElementById('emp').classList.toggle('oculto',pe);document.getElementById('cargo-box').classList.toggle('oculto',pe);
+    document.getElementById('tit-rep').textContent=pe?'Seus dados':'Quem assina pela empresa';};
+  document.querySelectorAll('input[name=tipo]').forEach(x=>x.addEventListener('change',ajusta));ajusta();
   document.getElementById('f').addEventListener('submit',async ev=>{
     ev.preventDefault();const b=document.getElementById('enviar'),er=document.getElementById('erro');er.textContent='';
     const v=id=>document.getElementById(id).value.trim();
+    const pl=document.querySelector('input[name=plano]:checked');
+    if(est&&!pl){er.textContent='Escolha o plano.';return;}
     b.disabled=true;b.textContent='Gerando o contrato…';
     try{
-      const r=await robo({contrato:'gerar',p,razao:v('razao'),cnpj:v('cnpj'),cep:v('cep'),endereco:v('endereco'),cidade:v('cidade'),rep:v('rep'),cpf:v('cpf'),cargo:v('cargo'),email:v('email'),tel:v('tel')});
+      const r=await robo({contrato:'gerar',p,tipo:tipo(),plano:pl?pl.value:'',razao:v('razao'),cnpj:v('cnpj'),cep:v('cep'),endereco:v('endereco'),cidade:v('cidade'),rep:v('rep'),cpf:v('cpf'),cargo:v('cargo'),email:v('email'),tel:v('tel')});
       if(!r.ok){er.textContent=r.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Gerar meu contrato';return;}
       location.href='?c='+encodeURIComponent(r.c)+'&novo=1';
     }catch(e){er.textContent='Sem conexão com o servidor. Tente de novo.';b.disabled=false;b.textContent='Gerar meu contrato';}
@@ -120,7 +147,7 @@ async function contrato(c){
   <div class="olho">${assinado?'Contrato assinado':'Seu contrato'}</div>
   <h1>${assinado?'Tudo certo, contrato assinado':'Leia com calma e assine quando quiser'}</h1>
   ${q.get('novo')&&!assinado?'<p>Também mandamos este link no seu WhatsApp.</p>':''}
-  ${assinado?`<div class="ok"><h2>Assinado em ${esc(d.assinado)}</h2><p style="color:#CFE3DA;margin:0">A cópia assinada também foi enviada no seu WhatsApp. Próximo passo: a ZOÍ envia a cobrança da implantação e marca a reunião de início.</p></div>`:''}
+  ${assinado?`<div class="ok"><h2>Assinado em ${esc(d.assinado)}</h2><p style="color:#CFE3DA;margin:0">A cópia assinada também foi enviada no seu WhatsApp, com o próximo passo.</p></div>`:''}
   <div class="card"><div id="doc">${d.html}</div>
     <div class="acoes"><a class="bt s" href="${esc(d.pdf)}" target="_blank" rel="noopener">Baixar em PDF</a></div></div>
   ${assinado?'':`

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="zoi-versao" content="2026-12-14-2">
+<meta name="zoi-versao" content="2026-12-16-1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel da equipe · ZOÍ</title>
@@ -129,6 +129,7 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
       <button role="tab" data-tab="inicio" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Início</span></button>
       <button role="tab" data-tab="agenda" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></button>
       <button role="tab" data-tab="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.3c2.2.2 3.9 1.8 4.4 4.7"/></svg><span>Clientes</span></button>
+      <button role="tab" data-tab="contratos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5Z"/><path d="M14 3.5V8h4"/><path d="M9 12.5h6M9 16h4"/></svg><span>Contratos</span></button>
       <button role="tab" data-tab="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Ajustes</span></button>
     </nav>
 
@@ -210,6 +211,15 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
         <div id="cLista" class="clista"></div>
       </div>
       <div id="cFicha" hidden></div>
+    </div>
+
+    <div id="t-contratos" class="stack" hidden>
+      <div class="box">
+        <div class="row between"><h3>Contratos</h3><button class="btn sm" id="kNovo">Preparar contrato</button></div>
+        <p class="hint" style="margin-top:6px">Projeto sob medida: prepare aqui e envie pela Lailla (conversa do cliente → ⋮ → <b>Enviar fluxo</b> → <b>ZOÍ · Enviar contrato</b>). Planos do estúdio: envie o fluxo <b>ZOÍ · Contrato de gravação</b> (o cliente escolhe o plano) ou <button class="linkbtn" id="kEstudio" type="button">copie o link</button>.</p>
+        <div id="kForm" hidden></div>
+        <div id="kLista" class="stack" style="margin-top:14px;gap:10px"></div>
+      </div>
     </div>
 
     <div id="t-config" class="stack" hidden>
@@ -1755,10 +1765,102 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
     $('rcTxt').value = ''; toast('Recado publicado para a equipe.'); loadInicio();
   };
 
+  // ---------- contratos (16/12/2026): preparar no painel, enviar pela Lailla, acompanhar até a assinatura ----------
+  const K_SITE = 'https://estudiozoi.com.br/contrato/';
+  const kReais = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const kNum = v => Number(String(v || '').replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')) || 0;
+  const kFone = v => { const d = String(v || '').replace(/\D/g, ''); return !d ? '' : d.length <= 11 ? '55' + d : d; };
+  const kTel = v => { const d = kFone(v).slice(2); return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d; };
+  const K_ST = { preparado: ['wait', 'Preparado · falta enviar'], enviado: ['wait', 'Enviado · cliente ainda não preencheu'], gerado: ['wait', 'Aguardando assinatura'], assinado: ['ok', 'Assinado'], cancelado: ['bad', 'Cancelado'] };
+  const kCopia = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg || 'Link copiado.'), () => toast(t));
+  $('kEstudio').onclick = () => kCopia(K_SITE + '?p=estudio', 'Link do contrato de gravação copiado.');
+  async function loadContratos() {
+    const { data, error } = await db.from('contratos').select('*').order('created_at', { ascending: false }).limit(60);
+    if (error) { $('kLista').innerHTML = `<p class="hint">Não deu para carregar os contratos (${esc(error.message)}).</p>`; return; }
+    $('kLista').innerHTML = (data || []).length ? data.map(c => {
+      const st = K_ST[c.status] || ['', c.status], x = c.dados || {};
+      const val = [x.implantacao ? (x.mensal ? 'Implantação ' : '') + kReais(x.implantacao) : '', x.mensal ? kReais(x.mensal) + '/mês' : ''].filter(Boolean).join(' + ');
+      const quando = c.assinado_em ? 'assinado em ' + new Date(c.assinado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+        : c.enviado_em ? 'enviado em ' + new Date(c.enviado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+        : 'preparado em ' + new Date(c.created_at).toLocaleDateString('pt-BR') + ' · válido até ' + c.validade.split('-').reverse().join('/');
+      return `<div class="box" style="padding:14px 16px" data-k="${c.id}">
+        <div class="row between"><div><b>${esc(c.cliente)}</b>${c.contratante && c.contratante !== c.cliente ? ' · ' + esc(c.contratante) : ''} <span class="pill ${st[0]}">${st[1]}</span></div><span class="hint">${esc(quando)}</span></div>
+        <p class="hint" style="margin:6px 0 10px">${esc((x.servicos || []).map(s => s[0]).join(' · '))}${val ? ' · ' + esc(val) : ''}${c.telefone ? ' · WhatsApp ' + esc(kTel(c.telefone)) : ''}</p>
+        <div class="row">
+          ${c.status !== 'assinado' && c.status !== 'cancelado' ? `<button class="btn ghost sm" data-ka="link">Copiar link do aceite</button>` : ''}
+          ${c.codigo ? `<a class="btn ghost sm" href="${K_SITE}?c=${encodeURIComponent(c.codigo)}" target="_blank" rel="noopener">Ver contrato</a>` : `<a class="btn ghost sm" href="${K_SITE}?p=${c.id}" target="_blank" rel="noopener">Ver como o cliente vê</a>`}
+          ${c.pdf ? `<a class="btn ghost sm" href="${esc(c.pdf)}" target="_blank" rel="noopener">PDF${c.status === 'assinado' ? ' assinado' : ''}</a>` : ''}
+          ${c.status === 'enviado' ? `<button class="btn ghost sm" data-ka="reenviar">Liberar para enviar de novo</button>` : ''}
+          ${c.status !== 'assinado' && c.status !== 'cancelado' ? `<button class="btn danger sm" data-ka="cancelar">Cancelar</button>` : ''}
+        </div></div>`;
+    }).join('') : '<p class="hint">Nenhum contrato preparado ainda.</p>';
+    $('kLista').querySelectorAll('[data-ka]').forEach(b => b.onclick = async () => {
+      const id = b.closest('[data-k]').dataset.k, a = b.dataset.ka;
+      if (a === 'link') return kCopia(K_SITE + '?p=' + id, 'Link do aceite copiado. Cole na conversa do cliente.');
+      if (a === 'reenviar') { await db.from('contratos').update({ status: 'preparado' }).eq('id', id); toast('Pronto: pode enviar o fluxo de novo.'); return loadContratos(); }
+      if (a === 'cancelar') { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Confirmar cancelamento'; return; }
+        await db.from('contratos').update({ status: 'cancelado' }).eq('id', id); toast('Contrato cancelado.'); return loadContratos(); }
+    });
+  }
+  const kLinhaServ = (n = '', d = '') => `<div class="stack kserv" style="gap:6px;border-left:3px solid var(--linha);padding-left:10px"><input type="text" data-s="n" placeholder="Serviço (ex.: Automação de atendimento no WhatsApp)" value="${esc(n)}"><textarea data-s="d" placeholder="O que está incluído neste serviço" style="min-height:64px">${esc(d)}</textarea></div>`;
+  const kLinhaEtapa = (a = '', b = '') => `<div class="two ketapa"><input type="text" data-e="a" placeholder="Quando (ex.: Semanas 1 e 2)" value="${esc(a)}"><input type="text" data-e="b" placeholder="O que acontece" value="${esc(b)}"></div>`;
+  $('kNovo').onclick = () => {
+    const f = $('kForm'); if (!f.hidden) { f.hidden = true; return; }
+    const val = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+    f.innerHTML = `<div class="stack" style="margin-top:14px;border-top:1px solid var(--linha);padding-top:14px">
+      <h3>Preparar contrato · projeto sob medida</h3>
+      <div class="two"><div class="field"><label for="kCli">Cliente (nome que aparece no contrato)</label><input type="text" id="kCli" list="kCliLista" placeholder="Ex.: Promocional Fitness"><datalist id="kCliLista">${S.clients.filter(c => !c.archived).map(c => `<option value="${esc(c.company || c.name)}">`).join('')}</datalist></div>
+        <div class="field"><label for="kCont">Quem recebe (primeiro nome)</label><input type="text" id="kCont" placeholder="Ex.: Hemerson"></div></div>
+      <div class="two"><div class="field"><label for="kTel">WhatsApp do cliente (o mesmo da conversa na Lailla)</label><input type="tel" id="kTel" placeholder="(27) 99999-9999"></div>
+        <div class="field"><label for="kVal">Proposta válida até</label><input type="date" id="kVal" value="${val}"></div></div>
+      <div class="field"><span class="flabel">Serviços</span><div id="kServs" class="stack" style="gap:10px">${kLinhaServ()}</div><button class="linkbtn" type="button" id="kMaisS" style="align-self:flex-start">+ outro serviço</button></div>
+      <div class="two"><div class="field"><label for="kImp">Valor único ou implantação (R$)</label><input type="text" id="kImp" inputmode="decimal" placeholder="Ex.: 6.400,00 (deixe vazio se não houver)"></div>
+        <div class="field"><label for="kMen">Mensalidade (R$)</label><input type="text" id="kMen" inputmode="decimal" placeholder="Ex.: 4.900,00 (deixe vazio se não houver)"></div></div>
+      <div class="two"><div class="field"><label for="kDias">1ª mensalidade vence em (dias após assinar)</label><input type="number" id="kDias" value="30" min="0"></div>
+        <div class="field"><label for="kMin">Permanência mínima (meses; 0 = sem)</label><input type="number" id="kMin" value="3" min="0"></div></div>
+      <div class="two"><div class="field"><label for="kAviso">Aviso para encerrar (dias)</label><input type="number" id="kAviso" value="30" min="0"></div>
+        <div class="field"><label for="kSem">Prazo de entrega/implantação (semanas; vazio = a combinar)</label><input type="number" id="kSem" min="0"></div></div>
+      <div class="field"><span class="flabel">Etapas (opcional)</span><div id="kEtapas" class="stack" style="gap:8px">${kLinhaEtapa()}</div><button class="linkbtn" type="button" id="kMaisE" style="align-self:flex-start">+ outra etapa</button></div>
+      <div class="field"><label for="kCond">Condições específicas (opcional, uma por linha)</label><textarea id="kCond" placeholder="Ex.: A ida mensal à sede do cliente está incluída."></textarea></div>
+      <div class="field"><label for="kProp">Link da proposta (opcional)</label><input type="text" id="kProp" placeholder="https://estudiozoi.com.br/apresentacao/..."></div>
+      <p class="hint" id="kErro" style="color:var(--bad)"></p>
+      <div class="row"><button class="btn" id="kSalvar">Preparar contrato</button><button class="btn ghost" id="kFechar" type="button">Fechar</button></div>
+      <div id="kPronto"></div></div>`;
+    f.hidden = false;
+    $('kMaisS').onclick = () => $('kServs').insertAdjacentHTML('beforeend', kLinhaServ());
+    $('kMaisE').onclick = () => $('kEtapas').insertAdjacentHTML('beforeend', kLinhaEtapa());
+    $('kFechar').onclick = () => { f.hidden = true; };
+    $('kCli').onchange = () => { const v = $('kCli').value.trim().toLowerCase(), c = S.clients.find(x => (x.company || x.name || '').toLowerCase() === v);
+      if (c) { if (!$('kTel').value && c.phone) $('kTel').value = kTel(c.phone); if (!$('kCont').value) $('kCont').value = (c.name || '').split(' ')[0]; $('kCli').dataset.id = c.id; } else delete $('kCli').dataset.id; };
+    $('kSalvar').onclick = async () => {
+      const er = $('kErro'); er.textContent = '';
+      const servicos = [...document.querySelectorAll('#kServs .kserv')].map(x => [x.querySelector('[data-s=n]').value.trim(), x.querySelector('[data-s=d]').value.trim()]).filter(x => x[0]);
+      const etapas = [...document.querySelectorAll('#kEtapas .ketapa')].map(x => [x.querySelector('[data-e=a]').value.trim(), x.querySelector('[data-e=b]').value.trim()]).filter(x => x[0] && x[1]);
+      const imp = kNum($('kImp').value), men = kNum($('kMen').value), tel = kFone($('kTel').value), cli = $('kCli').value.trim();
+      const falta = [];
+      if (cli.length < 2) falta.push('o cliente'); if (!/^55\d{10,11}$/.test(tel)) falta.push('o WhatsApp com DDD'); if (!servicos.length) falta.push('pelo menos um serviço');
+      if (!imp && !men) falta.push('um valor (único ou mensalidade)'); if (!$('kVal').value) falta.push('a validade');
+      if (falta.length) { er.textContent = 'Falta ' + falta.join(', ') + '.'; return; }
+      const dados = { servicos, etapas, implantacao: imp, mensal: men, primeiraMensalidadeDias: Number($('kDias').value) || 30, minimoMeses: men ? Number($('kMin').value) || 0 : 0,
+        avisoDias: Number($('kAviso').value) || 30, semanas: Number($('kSem').value) || 0, condicoes: $('kCond').value.trim(), proposta: $('kProp').value.trim() };
+      $('kSalvar').disabled = true;
+      const { data, error } = await db.from('contratos').insert({ cliente: cli, contato: $('kCont').value.trim(), telefone: tel, client_id: $('kCli').dataset.id || null,
+        modelo: 'projeto', dados, validade: $('kVal').value }).select().single();
+      $('kSalvar').disabled = false;
+      if (error) { er.textContent = 'Não deu para salvar: ' + error.message; return; }
+      $('kPronto').innerHTML = `<div class="box" style="border-color:var(--ok);margin-top:6px"><b>Contrato preparado.</b>
+        <p class="hint" style="margin:6px 0 10px">Agora, na Lailla, abra a conversa de ${esc(kTel(tel))} → ⋮ → <b>Enviar fluxo</b> → <b>ZOÍ · Enviar contrato</b>. Ou copie o link e mande na conversa.</p>
+        <div class="row"><button class="btn sm" id="kCp" type="button">Copiar link do aceite</button><a class="btn ghost sm" href="${K_SITE}?p=${data.id}" target="_blank" rel="noopener">Ver como o cliente vê</a></div></div>`;
+      $('kCp').onclick = () => kCopia(K_SITE + '?p=' + data.id, 'Link do aceite copiado.');
+      $('kSalvar').hidden = true; loadContratos();
+    };
+  };
+
   // ---------- abas ----------
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
     document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    ['inicio','agenda','clientes','config'].forEach(t => $('t-' + t).hidden = t !== b.dataset.tab);
+    ['inicio','agenda','clientes','contratos','config'].forEach(t => $('t-' + t).hidden = t !== b.dataset.tab);
+    if (b.dataset.tab === 'contratos') loadContratos();
     if (b.dataset.tab === 'inicio') loadInicio();
     if (b.dataset.tab === 'clientes') loadClientes();
     if (b.dataset.tab === 'config') { renderConfig(); db.from('pacotes').select('*').order('ordem').then(({ data }) => { S.pacotes = data || []; renderPacotes(); }); }
